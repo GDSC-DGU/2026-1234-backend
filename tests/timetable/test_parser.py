@@ -106,6 +106,76 @@ def test_guess_floor(number: str | None, floor: int | None) -> None:
     assert guess_floor(number) == floor
 
 
+# 수강신청목록 엑셀 복사본 (이슈 #16 스크린샷 행. 머리글 이름은 추정)
+COURSE_LIST_HEADER = (
+    "번호\t학수번호\t교과목명\t분반\t이수구분\t영역\t학점\t강의시간\t강의실\t교수\t캠퍼스\n"
+)
+COURSE_LIST_ROWS = (
+    "4\tcsc\t테스트4\t01\t전공\t전문\t3.0\t"
+    "월 9교시(17:00) ~ 10교시(18:25), 수 9.5교시(17:30) ~ 10.5교시(18:50)\t"
+    "5145(신공학관(기숙사) 401-5145 강의실)\t교수자4\t서울\n"
+    "5\tcsc\t테스트5\t01\t전공\t전문\t3.0\t화, 목 5교시(13:00) ~ 6교시(14:30)\t"
+    "P401(정보문화관P 407-203 강의실_스마트)\t교수자5\t서울\n"
+)
+COURSE_LIST_EXPECTED = [
+    ("MON", "17:00", "18:25", "테스트4"),
+    ("TUE", "13:00", "14:30", "테스트5"),
+    ("WED", "17:30", "18:50", "테스트4"),
+    ("THU", "13:00", "14:30", "테스트5"),
+]
+
+
+def test_course_list_with_header() -> None:
+    text = "수강신청목록\n" + COURSE_LIST_HEADER + COURSE_LIST_ROWS
+    result = parse_pasted_timetable(text)
+
+    assert summary(text) == COURSE_LIST_EXPECTED
+    assert result.warnings == []
+
+
+def test_course_list_without_header() -> None:
+    assert summary(COURSE_LIST_ROWS) == COURSE_LIST_EXPECTED
+
+
+def test_course_list_room_details() -> None:
+    courses = parse_pasted_timetable(COURSE_LIST_HEADER + COURSE_LIST_ROWS).courses
+    monday, tuesday = courses[0], courses[1]
+
+    assert monday.weeks is None
+    assert monday.room == "5145(신공학관(기숙사) 401-5145 강의실)"
+    assert (monday.room_number, monday.building_name) == ("5145", "신공학관")
+    assert (tuesday.room_number, tuesday.building_name) == ("P401", "정보문화관P")
+
+
+def test_course_list_name_with_space_in_one_cell() -> None:
+    text = "1\tcsc 테스트1\t01\t전공\t3.0\t금 1교시(09:00) ~ 2교시(10:15)\t301(혜화관 402-301)\n"
+
+    assert summary(text) == [("FRI", "09:00", "10:15", "csc 테스트1")]
+
+
+def test_course_list_row_without_time_is_warned() -> None:
+    text = (
+        COURSE_LIST_HEADER
+        + "1\tcsc\t원격수업\t01\t전공\t전문\t3.0\t\t\t교수자1\t서울\n"
+        + "2\tcsc\t테스트2\t01\t전공\t전문\t3.0\t월 1교시(09:00) ~ 2교시(10:15)\t\t교수자2\t서울\n"
+        + "합계\t\t\t\t\t\t6.0\n"
+    )
+    result = parse_pasted_timetable(text)
+
+    assert [c.name for c in result.courses] == ["테스트2"]
+    assert result.courses[0].room is None
+    assert len(result.warnings) == 1
+    assert "시간이 없어" in result.warnings[0]
+
+
+def test_course_list_invalid_time_is_warned() -> None:
+    text = "1\tcsc\t과목\t01\t월 3교시(11:00) ~ 2교시(10:00), 수 1교시(09:00) ~ 2교시(10:15)\t\n"
+    result = parse_pasted_timetable(text)
+
+    assert summary(text) == [("WED", "09:00", "10:15", "과목")]
+    assert any("올바르지 않아" in w for w in result.warnings)
+
+
 @pytest.mark.parametrize("time", ["15:00-14:30", "10:00-10:00", "24:00-24:30", "09:60-10:30"])
 def test_invalid_time_row_is_skipped(time: str) -> None:
     cell = '"과목\n301(혜화관 402-301 강의실)"'
