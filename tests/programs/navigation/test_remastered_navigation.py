@@ -8,7 +8,9 @@ import pytest
 from httpx import AsyncClient
 
 from app.programs.navigation import service
+from app.programs.navigation.formatter import FLAT_WALK_KCAL_PER_SECOND, format_route_response
 from app.programs.navigation.repository import STATIC_DIR, get_engine
+from app.programs.navigation.search import search_places
 
 pytestmark = pytest.mark.anyio
 
@@ -199,3 +201,34 @@ def test_snap_location_projects_arbitrary_indoor_coordinate_onto_corridor() -> N
     assert snapped.building_id == 21
     assert snapped.nearest_node_id in engine.graph.nodes
     assert snapped.distance_px < 30.0
+
+
+@pytest.mark.parametrize(
+    ("query", "first"),
+    [("사회과학관 205호", "사회과학관 2층"), ("경영관 205호", "경영관 2층")],
+)
+def test_room_fallback_puts_typed_wing_first(query: str, first: str) -> None:
+    # 동이 나뉜 건물은 입력한 동 이름이 들어간 층을 먼저 보여 준다 (이름순이면 경영관이 늘 먼저)
+    items = search_places(get_engine().graph, query)["items"]
+
+    assert items[0]["name"] == first
+
+
+@pytest.mark.parametrize("query", ["·", "-", " - ", "()"])
+def test_separator_only_query_returns_nothing(query: str) -> None:
+    assert search_places(get_engine().graph, query)["items"] == []
+
+
+def test_same_node_rooms_have_kcal_matching_walk_time() -> None:
+    # 같은 복도 노드를 쓰는 옆 강의실(혜화관 103호 → 105호)은 간선이 없어도
+    # 시간·칼로리를 함께 보정한다
+    graph = get_engine().graph
+    src = next(p for p in graph.places.values() if p.name == "혜화관 103호")
+    dst = next(p for p in graph.places.values() if p.name == "혜화관 105호")
+    assert src.node_id == dst.node_id
+
+    summary = format_route_response(graph, src, dst, [])["summary"]
+
+    assert summary["totalSeconds"] >= 5
+    assert summary["totalKcal"] == round(summary["totalSeconds"] * FLAT_WALK_KCAL_PER_SECOND, 1)
+    assert summary["totalKcal"] > 0

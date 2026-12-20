@@ -17,6 +17,9 @@ from typing import Any
 from app.programs.navigation.graph import CampusGraph, GraphEdge, PlaceRecord
 from app.programs.navigation.pathfinder import STAIR_TYPES
 
+# 평지(FLAT) 간선 데이터의 칼로리/시간 비율 (edges.json 기준 1초당 약 0.0667kcal)
+FLAT_WALK_KCAL_PER_SECOND = 1 / 15
+
 
 @dataclass(frozen=True, slots=True)
 class AnnotatedEdge:
@@ -80,11 +83,13 @@ def _classify_action(graph: CampusGraph, edge: GraphEdge) -> str:
 
 
 def _turn_hint(graph: CampusGraph, group: list[AnnotatedEdge]) -> str | None:
-    """연속 보행 구간 내 가장 뚜렷한 방향 전환(좌/우회전) 힌트를 계산한다."""
+    """연속 보행 구간에서 처음 나오는 뚜렷한 방향 전환(좌/우회전)을 돌려준다.
+
+    안내 문구가 "우회전 후 X까지 이동"이므로, 구간 중간의 더 급한 회전이 아니라
+    걷기 시작한 뒤 처음 만나는 회전을 알려 줘야 실제 동선과 맞는다.
+    """
     if len(group) < 2:
         return None
-    best_angle = 0.0
-    best_dir: str | None = None
     for prev_item, next_item in zip(group, group[1:], strict=False):
         a = graph.nodes[prev_item.edge.from_node_id]
         b = graph.nodes[prev_item.edge.to_node_id]
@@ -97,12 +102,11 @@ def _turn_hint(graph: CampusGraph, group: list[AnnotatedEdge]) -> str | None:
             continue
         dot = max(-1.0, min(1.0, (v1x * v2x + v1y * v2y) / (len1 * len2)))
         angle_deg = math.degrees(math.acos(dot))
-        if 45.0 <= angle_deg <= 145.0 and angle_deg > best_angle:
+        if 45.0 <= angle_deg <= 145.0:
             # 지도 좌표계는 y가 아래로 증가하므로 cross > 0이면 우회전, cross < 0이면 좌회전
             cross = v1x * v2y - v1y * v2x
-            best_angle = angle_deg
-            best_dir = "우회전" if cross > 0 else "좌회전"
-    return best_dir
+            return "우회전" if cross > 0 else "좌회전"
+    return None
 
 
 def _build_single_point_segment(graph: CampusGraph, place: PlaceRecord) -> list[dict[str, Any]]:
@@ -351,10 +355,13 @@ def format_route_response(
     baseline_edges: list[GraphEdge] | None = None,
 ) -> dict[str, Any]:
     total_seconds = round(sum(e.seconds for e in path_edges))
+    total_kcal = round(sum(e.kcal for e in path_edges), 1)
     if not path_edges and src.id != dst.id and src.floor == dst.floor:
         # 같은 복도 노드를 공유하는 인접 강의실 사이 도보 시간 보정 (약 0.25m/px, 보행 1.2m/s)
         walk_px = math.hypot(dst.x - src.x, dst.y - src.y)
         total_seconds = max(5, round(walk_px * 0.21))
+        # 시간만 있고 칼로리가 0이면 요약이 어긋나므로 평지 보행 기준으로 함께 보정한다
+        total_kcal = round(total_seconds * FLAT_WALK_KCAL_PER_SECOND, 1)
 
     saved_seconds: int | None = None
     if baseline_edges is not None:
@@ -388,7 +395,7 @@ def format_route_response(
             "from": {"id": src.id, "name": src.name},
             "to": {"id": dst.id, "name": dst.name},
             "totalSeconds": total_seconds,
-            "totalKcal": round(sum(e.kcal for e in path_edges), 1),
+            "totalKcal": total_kcal,
             "floorChanges": floor_changes,
             "usesRoad": any(e.is_road for e in path_edges),
             "usesShortcut": any(e.is_shortcut for e in path_edges),

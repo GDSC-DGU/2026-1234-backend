@@ -1,11 +1,16 @@
 from dataclasses import dataclass
-from typing import Annotated, Any, Literal
+from typing import TYPE_CHECKING, Annotated, Any, Literal
 
 from pydantic import BaseModel, Field
-from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth.models import User
 from app.common.schemas import CamelModel
+
+if TYPE_CHECKING:
+    # 타입 검사 때만 import한다. 실제로 import하면 공용 스키마만 써도 auth 모델과
+    # DB 엔진(app.core.database)까지 따라 올라와 DATABASE_URL이 필요해진다.
+    from sqlalchemy.ext.asyncio import AsyncSession
+
+    from app.auth.models import User
 
 # ---- tool 함수가 받는 문맥 ----
 
@@ -18,8 +23,8 @@ class ToolContext:
     채팅에서 부르면 둘 다 들어 있고, AI 서비스가 /api/v1/skills로 부르면 둘 다 None이다.
     """
 
-    user: User | None = None
-    session: AsyncSession | None = None
+    user: "User | None" = None
+    session: "AsyncSession | None" = None
 
 
 # ---- tool 함수가 반환하는 결과 ----
