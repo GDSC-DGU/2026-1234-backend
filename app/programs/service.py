@@ -13,6 +13,7 @@ from app.programs.schemas import (
     InvokeNeedClarificationResponse,
     InvokeOkResponse,
     InvokeResponse,
+    ToolContext,
     ToolError,
     ToolInfo,
     ToolNeedClarification,
@@ -41,7 +42,9 @@ async def invoke_tool(
     name: str,
     arguments: dict[str, Any],
     default_timeout: float,
+    context: ToolContext | None = None,
 ) -> InvokeResponse:
+    """tool을 실행한다. context는 ToolContext를 받는 tool에만 넘긴다 (없으면 빈 문맥)."""
     registered = registry.get(name)
     if registered is None:
         raise NotFoundException("TOOL_NOT_FOUND", f"'{name}' tool이 없습니다.")
@@ -54,7 +57,12 @@ async def invoke_tool(
 
     timeout = registered.timeout if registered.timeout is not None else default_timeout
     try:
-        result = await asyncio.wait_for(registered.func(args), timeout=timeout)
+        call = (
+            registered.func(args, context or ToolContext())
+            if registered.wants_context
+            else registered.func(args)
+        )
+        result = await asyncio.wait_for(call, timeout=timeout)
     except TimeoutError:
         return _error("TOOL_TIMEOUT", f"{timeout}초 안에 끝나지 않았습니다.")
     except ToolError as exc:

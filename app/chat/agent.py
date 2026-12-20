@@ -24,6 +24,7 @@ from app.programs.schemas import (
     InvokeErrorResponse,
     InvokeNeedClarificationResponse,
     InvokeOkResponse,
+    ToolContext,
 )
 
 logger = logging.getLogger(__name__)
@@ -36,6 +37,7 @@ SYSTEM_PROMPT = """\
 너는 동국대학교 서울캠퍼스 학생을 돕는 챗봇이다.
 
 - 학식 메뉴, 학교 공지, 캠퍼스 길안내처럼 학교 정보가 필요한 질문은 제공된 tool로 확인하고 답한다.
+- "내 수업", "다음 수업", "오늘 수업"처럼 사용자 시간표가 필요한 질문은 timetable tool로 확인한다.
 - tool 결과에 없는 사실(메뉴, 날짜, 장소, 시간 등)은 지어내지 않는다.
 - 확인할 수 없으면 확인할 수 없다고 말한다.
 - tool 결과의 status가 need_clarification이면 candidates를 보여 주며 사용자에게 되묻는다.
@@ -148,6 +150,7 @@ class AgentAiClient:
         tool_timeout_seconds: float,
         max_steps: int = DEFAULT_MAX_STEPS,
         today: Callable[[], dt.date] = _today_kst,
+        context: ToolContext | None = None,
     ) -> None:
         self._llm = llm
         self._registry = registry
@@ -155,6 +158,8 @@ class AgentAiClient:
         self._tool_timeout = tool_timeout_seconds
         self._max_steps = max_steps
         self._today = today
+        # 질문한 사용자와 DB 세션. 시간표처럼 사용자마다 다른 tool에 넘긴다.
+        self._context = context or ToolContext()
 
     def tool_specs(self) -> list[ToolSpec]:
         return [
@@ -193,7 +198,12 @@ class AgentAiClient:
             return ToolResult(call.id, call.name, _dump(body), is_error=True)
         try:
             response = await programs_service.invoke_tool(
-                self._registry, self._store, call.name, call.arguments, self._tool_timeout
+                self._registry,
+                self._store,
+                call.name,
+                call.arguments,
+                self._tool_timeout,
+                self._context,
             )
         except NotFoundException:
             body = {

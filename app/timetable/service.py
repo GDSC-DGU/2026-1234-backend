@@ -1,6 +1,7 @@
 import math
 import re
 from datetime import datetime, timedelta, timezone
+from typing import Any
 
 from fastapi import status
 from pydantic import ValidationError
@@ -10,6 +11,7 @@ from app.auth.models import User
 from app.common.exceptions import AppException, NotFoundException
 from app.programs.navigation import service as navigation
 from app.programs.navigation.schemas import RouteMode
+from app.programs.schemas import ToolContext, ToolError, ToolOk
 from app.timetable import repository
 from app.timetable.models import TimetableCourse
 from app.timetable.parser import parse_pasted_timetable, parse_room
@@ -17,6 +19,8 @@ from app.timetable.schemas import (
     MAX_COURSES,
     Course,
     CourseInput,
+    GetCoursesInput,
+    GetNextCourseInput,
     NextCourseResponse,
     NextOrigin,
     OriginSource,
@@ -389,3 +393,97 @@ async def next_course(
         route_error=route_error,
         message=" · ".join(parts),
     )
+
+
+# ---- 채팅 tool (LLM이 부른다. 입구는 tools.py) ----
+
+NO_TIMETABLE_NOTE = (
+    "등록된 시간표가 없다. 시간표 화면에서 직접 입력하거나 nDRIMS 엑셀을 붙여넣어 "
+    "등록할 수 있다고 짧게 안내한다."
+)
+
+
+def _owner(ctx: ToolContext) -> tuple[AsyncSession, User]:
+    if ctx.user is None or ctx.session is None:
+        raise ToolError("LOGIN_REQUIRED", "로그인한 사용자의 채팅에서만 시간표를 볼 수 있습니다.")
+    return ctx.session, ctx.user
+
+
+def _course_llm(course: Course) -> dict[str, Any]:
+    return {
+        "name": course.name,
+        "day": f"{DAY_KO[course.day]}요일",
+        "startTime": course.start_time,
+        "endTime": course.end_time,
+        "building": course.building_name,
+        "room": course.room_number,
+        "floor": navigation.floor_label(course.floor) if course.floor is not None else None,
+        # 길안내 장소 이름. navigation_find_route의 도착지로 그대로 쓸 수 있다.
+        "placeName": course.location.place_name if course.location else None,
+    }
+
+
+def _sort_key(course: Course) -> tuple[int, int]:
+    return DAYS.index(course.day), _minutes(course.start_time)
+
+
+async def courses_tool(ctx: ToolContext, args: GetCoursesInput) -> ToolOk:
+    """내 시간표 수업 목록. 날짜를 주면 그 요일 수업만."""
+    session, user = _owner(ctx)
+    courses = (await get_timetable(session, user)).courses
+    if not courses:
+        return ToolOk(llm={"courses": [], "note": NO_TIMETABLE_NOTE})
+
+    day = DAYS[args.date.weekday()] if args.date else None
+    picked = sorted((c for c in courses if day is None or c.day == day), key=_sort_key)
+    llm: dict[str, Any] = {
+        "date": args.date.isoformat() if args.date else None,
+        "day": f"{DAY_KO[day]}요일" if day else "전체",
+        "courses": [_course_llm(c) for c in picked],
+    }
+    if not picked:
+        llm["note"] = "이 요일에는 수업이 없다."
+    return ToolOk(llm=llm)
+
+
+async def next_course_tool(ctx: ToolContext, args: GetNextCourseInput, now: datetime) -> ToolOk:
+    """지금 수업·다음 수업과, 지금·직전 수업 강의실에서 출발하는 경로."""
+    session, user = _owner(ctx)
+    result = await next_course(session, user, now, avoid_stairs=args.avoid_stairs)
+    if result.next is None:
+        return ToolOk(llm={"next": None, "note": NO_TIMETABLE_NOTE})
+
+    route = result.route
+    notes = []
+    if route is not None:
+        notes.append("지도와 경로선은 화면 카드로 함께 보여 준다. 답변에는 걸리는 시간만 쓴다.")
+    elif result.origin is None and result.route_error is None:
+        notes.append(
+            "출발지를 몰라 경로가 없다. 길을 물었다면 지금 어디인지 묻고, "
+            "답을 받으면 next.placeName을 도착지로 navigation_find_route를 부른다."
+        )
+    llm: dict[str, Any] = {
+        "now": result.now.isoformat(timespec="minutes"),
+        "current": _course_llm(result.current) if result.current else None,
+        "next": _course_llm(result.next),
+        "startsInMinutes": result.starts_in_minutes,
+        "origin": (
+            {"placeName": result.origin.place_name, "source": result.origin.source}
+            if result.origin
+            else None
+        ),
+        "route": (
+            {
+                "totalSeconds": route.summary.total_seconds,
+                "steps": [{"text": step.text, "seconds": step.seconds} for step in route.steps],
+            }
+            if route
+            else None
+        ),
+        "routeError": result.route_error,
+        "summary": result.message,
+    }
+    if notes:
+        llm["note"] = " ".join(notes)
+    # 화면 카드는 GET /api/v1/timetables/me/next 응답과 같은 형식이다.
+    return ToolOk(llm=llm, ui=result.model_dump(mode="json", by_alias=True))

@@ -1,8 +1,10 @@
 import pytest
 from pydantic import BaseModel, Field
 
+from app.programs import service
 from app.programs.registry import ToolRegistry, load_programs
-from app.programs.schemas import ToolOk
+from app.programs.result_store import MemoryResultStore
+from app.programs.schemas import InvokeOkResponse, ToolContext, ToolOk
 
 
 class HelloInput(BaseModel):
@@ -96,6 +98,49 @@ def test_function_without_model_hint_is_rejected() -> None:
         registry.register("demo_no_hint", "힌트 없음", no_hint)
     with pytest.raises(TypeError):
         registry.register("demo_dict_hint", "dict 힌트", dict_hint)
+
+
+async def hello_with_context(args: HelloInput, ctx: ToolContext) -> ToolOk:
+    return ToolOk(llm={"greeting": f"안녕, {args.name}", "hasSession": ctx.session is not None})
+
+
+def test_tool_can_ask_for_context() -> None:
+    registry = ToolRegistry()
+    registry.register("demo_hello", "인사한다", hello)
+    registry.register("demo_ctx", "문맥 받기", hello_with_context)
+
+    assert registry.get("demo_hello").wants_context is False  # type: ignore[union-attr]
+    registered = registry.get("demo_ctx")
+    assert registered is not None and registered.wants_context is True
+    assert registered.input_model is HelloInput  # 입력 스키마는 첫 번째 인자에서만 만든다
+
+
+def test_function_with_three_arguments_is_rejected() -> None:
+    registry = ToolRegistry()
+
+    async def three_args(args: HelloInput, ctx: ToolContext, extra: int) -> ToolOk:
+        return ToolOk(llm={})
+
+    with pytest.raises(TypeError):
+        registry.register("demo_three", "인자 세 개", three_args)
+
+
+@pytest.mark.anyio
+async def test_invoke_passes_context_only_to_tools_that_want_it() -> None:
+    registry = ToolRegistry()
+    registry.register("demo_hello", "인사한다", hello)
+    registry.register("demo_ctx", "문맥 받기", hello_with_context)
+    store = MemoryResultStore(ttl_seconds=60, max_items=10)
+    context = ToolContext(session=object())  # type: ignore[arg-type]  # 들어왔는지만 본다
+
+    plain = await service.invoke_tool(registry, store, "demo_hello", {"name": "a"}, 5, context)
+    given = await service.invoke_tool(registry, store, "demo_ctx", {"name": "a"}, 5, context)
+    missing = await service.invoke_tool(registry, store, "demo_ctx", {"name": "a"}, 5)
+
+    assert isinstance(plain, InvokeOkResponse) and plain.llm == {"greeting": "안녕, a"}
+    assert isinstance(given, InvokeOkResponse) and given.llm["hasSession"] is True
+    # 문맥 없이 부르면(AI 서비스 경로) 빈 ToolContext가 들어간다
+    assert isinstance(missing, InvokeOkResponse) and missing.llm["hasSession"] is False
 
 
 def test_function_with_two_arguments_is_rejected() -> None:

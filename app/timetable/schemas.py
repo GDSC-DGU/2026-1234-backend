@@ -1,7 +1,8 @@
+import datetime as dt
 from datetime import datetime
 from typing import Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from app.common.schemas import CamelModel
 from app.programs.navigation.schemas import RoomLocation, RouteResponse
@@ -109,3 +110,19 @@ class NextCourseResponse(CamelModel):
         )
     )
     message: str = Field(description="화면에 그대로 보여 줄 수 있는 한 줄 요약")
+
+
+# ---- 채팅 tool 입력 (LLM이 채운다) ----
+
+
+class GetCoursesInput(BaseModel):
+    date: dt.date | None = Field(
+        None,
+        description="이 날짜(YYYY-MM-DD)의 요일 수업만 본다. 비우면 일주일 시간표 전체",
+    )
+
+
+class GetNextCourseInput(BaseModel):
+    avoid_stairs: bool = Field(
+        False, description="계단을 피한다 (휠체어, 무거운 짐 등). 사용자가 원할 때만 true"
+    )

@@ -7,20 +7,22 @@ from typing import Any, TypeVar, get_type_hints
 
 from pydantic import BaseModel
 
-from app.programs.schemas import ToolResult
+from app.programs.schemas import ToolContext, ToolResult
 
 # 프로그램의 tools.py를 여기에 한 줄씩 추가한다.
 PROGRAM_MODULES: list[str] = [
     "app.programs.cafeteria.tools",
     "app.programs.notice.tools",
     "app.programs.navigation.tools",
+    "app.timetable.tools",
 ]
 
 # <프로그램>_<기능>. OpenAI·Claude tool 이름 규칙(영문·숫자·_·-, 64자 이하) 안에 들어간다.
 TOOL_NAME_PATTERN = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)+$")
 TOOL_NAME_MAX_LENGTH = 64
 
-ToolFunc = Callable[[Any], Awaitable[ToolResult]]
+# (args) 또는 (args, ctx: ToolContext)를 받는 async 함수
+ToolFunc = Callable[..., Awaitable[ToolResult]]
 F = TypeVar("F", bound=ToolFunc)
 
 
@@ -31,6 +33,7 @@ class RegisteredTool:
     input_model: type[BaseModel]
     func: ToolFunc
     timeout: float | None
+    wants_context: bool = False  # 두 번째 인자로 ToolContext를 받는지
 
     def input_schema(self) -> dict[str, Any]:
         return self.input_model.model_json_schema()
@@ -49,12 +52,14 @@ class ToolRegistry:
             raise ValueError(f"이미 등록된 tool 이름입니다: {name}")
         if not inspect.iscoroutinefunction(func):
             raise TypeError(f"tool 함수는 async def여야 합니다: {name}")
+        input_model, wants_context = _inspect_params(name, func)
         registered = RegisteredTool(
             name=name,
             description=description,
-            input_model=_find_input_model(name, func),
+            input_model=input_model,
             func=func,
             timeout=timeout,
+            wants_context=wants_context,
         )
         self._tools[name] = registered
         return registered
@@ -73,14 +78,18 @@ class ToolRegistry:
         return list(self._tools.values())
 
 
-def _find_input_model(name: str, func: ToolFunc) -> type[BaseModel]:
+def _inspect_params(name: str, func: ToolFunc) -> tuple[type[BaseModel], bool]:
+    """(입력 모델, ToolContext를 받는지). 인자는 (args) 또는 (args, ctx: ToolContext)만 된다."""
     params = list(inspect.signature(func).parameters)
-    if len(params) != 1:
-        raise TypeError(f"tool 함수는 인자를 하나만 받아야 합니다: {name}")
-    model = get_type_hints(func).get(params[0])
+    if len(params) not in (1, 2):
+        raise TypeError(f"tool 함수는 (args) 또는 (args, ctx)만 받아야 합니다: {name}")
+    hints = get_type_hints(func)
+    model = hints.get(params[0])
     if not (inspect.isclass(model) and issubclass(model, BaseModel)):
         raise TypeError(f"tool 함수의 인자에는 Pydantic 모델 타입 힌트가 필요합니다: {name}")
-    return model
+    if len(params) == 2 and hints.get(params[1]) is not ToolContext:
+        raise TypeError(f"tool 함수의 두 번째 인자는 ToolContext여야 합니다: {name}")
+    return model, len(params) == 2
 
 
 default_registry = ToolRegistry()

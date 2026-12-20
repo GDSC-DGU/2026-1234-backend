@@ -1,8 +1,26 @@
+from dataclasses import dataclass
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth.models import User
 from app.common.schemas import CamelModel
+
+# ---- tool 함수가 받는 문맥 ----
+
+
+@dataclass(frozen=True)
+class ToolContext:
+    """tool을 부른 사람과 DB 세션. 내 시간표처럼 사용자마다 다른 데이터를 볼 때 쓴다.
+
+    tool 함수가 두 번째 인자로 `ctx: ToolContext`를 받으면 넘겨준다.
+    채팅에서 부르면 둘 다 들어 있고, AI 서비스가 /api/v1/skills로 부르면 둘 다 None이다.
+    """
+
+    user: User | None = None
+    session: AsyncSession | None = None
+
 
 # ---- tool 함수가 반환하는 결과 ----
 
