@@ -22,7 +22,7 @@
       "totalKcal": 7.4,
       "floorChanges": 0,
       "usesRoad": true,
-      "usesShortcut": false,
+      "usesShortcut": true,
       "savedSeconds": null
     },
     "segments": [
@@ -75,13 +75,13 @@
         "floor": -1,
         "floorImageUrl": "/static/floor/culture_b1.png",
         "floorImageBounds": {
-          "x": 2297,
-          "y": 2582,
-          "width": 254,
-          "height": 510
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 254.0,
+          "height": 510.0
         },
-        "isShortcut": false,
-        "name": null,
+        "isShortcut": true,
+        "name": "문화관-학술관 지하통로",
         "points": [
           {
             "nodeId": 9,
@@ -177,7 +177,7 @@
       {
         "index": 6,
         "action": "WALK",
-        "text": "가든쿡 문화관 입구까지 이동 (약 7초)",
+        "text": "★ 문화관-학술관 지하통로를 따라 가든쿡 문화관 입구까지 이동 (약 7초)",
         "position": {
           "x": 2519.0,
           "y": 2803.0

@@ -92,10 +92,10 @@
         "floor": 1,
         "floorImageUrl": "/static/floor/main_hall_1.png",
         "floorImageBounds": {
-          "x": 1017,
-          "y": 2394,
-          "width": 251,
-          "height": 324
+          "x": 1017.0,
+          "y": 2394.0,
+          "width": 251.0,
+          "height": 324.0
         },
         "isShortcut": false,
         "name": null,
@@ -134,10 +134,10 @@
         "floor": 2,
         "floorImageUrl": "/static/floor/main_hall_2.png",
         "floorImageBounds": {
-          "x": 1017,
-          "y": 2394,
-          "width": 251,
-          "height": 324
+          "x": 1017.0,
+          "y": 2394.0,
+          "width": 251.0,
+          "height": 324.0
         },
         "isShortcut": false,
         "name": null,
@@ -171,7 +171,7 @@
       {
         "index": 1,
         "action": "WALK",
-        "text": "원흥관 앞 계단 아래까지 이동 (약 11초)",
+        "text": "좌회전 후 원흥관 앞 계단 아래까지 이동 (약 11초)",
         "position": {
           "x": 833.0,
           "y": 2174.0

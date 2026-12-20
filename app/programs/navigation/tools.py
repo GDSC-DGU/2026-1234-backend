@@ -21,8 +21,8 @@ async def find_route(args: FindRouteInput) -> ToolOk | ToolNeedClarification:
 @tool(
     name="navigation_search_place",
     description=(
-        "동국대 서울캠퍼스에서 길안내할 수 있는 장소(건물, 건물의 층, 입구, 광장)를 "
-        "이름으로 찾는다. 어떤 장소가 있는지 확인하거나 이름이 애매할 때 쓴다."
+        "동국대 서울캠퍼스에서 길안내할 수 있는 장소(건물, 건물의 층, 강의실 호실, 입구, 광장)를 "
+        "이름이나 호실 번호로 찾는다. 어떤 장소가 있는지 확인하거나 이름이 애매할 때 쓴다."
     ),
 )
 async def search_place(args: SearchPlaceInput) -> ToolOk:

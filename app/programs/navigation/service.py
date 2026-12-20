@@ -143,6 +143,16 @@ def resolve_place(engine: Engine, query: str, field: str) -> PlaceSummary | Tool
         return exact[0]
     if len(places) == 1:
         return places[0]
+    norm_q = _normalize(text)
+    exact_room = [
+        p
+        for p in places
+        if p.category == "CLASSROOM"
+        and (entry := engine.graph.places.get(p.id)) is not None
+        and norm_q in {_normalize(a) for a in (entry.name, *entry.aliases)}
+    ]
+    if len(exact_room) == 1:
+        return exact_room[0]
     if not places:
         raise ToolError("PLACE_NOT_FOUND", f"'{text}'에 맞는 장소가 없습니다.")
     return ToolNeedClarification(
@@ -291,11 +301,14 @@ def _floor_place(
     return next(iter(by_alias.values())) if len(by_alias) == 1 else None
 
 
-def locate_room(building_name: str | None, floor: int | None) -> RoomLocation | None:
-    """건물 이름과 층을 길안내 장소로 바꾼다. 건물을 못 찾으면 None.
+def locate_room(
+    building_name: str | None,
+    floor: int | None,
+    room_number: str | None = None,
+) -> RoomLocation | None:
+    """건물 이름과 층(및 선택적 호실 번호)을 길안내 장소로 바꾼다. 건물을 못 찾으면 None.
 
-    그 층의 장소가 있으면 층까지(FLOOR), 없으면 건물까지(BUILDING) 안내한다.
-    강의실 단위 데이터는 아직 없다.
+    등록된 호실이나 그 층의 장소가 있으면 층 단위(FLOOR), 없으면 건물까지(BUILDING) 안내한다.
     """
     if not building_name:
         return None
@@ -307,7 +320,29 @@ def locate_room(building_name: str | None, floor: int | None) -> RoomLocation | 
     if isinstance(building, ToolNeedClarification):
         return None
 
-    if floor:
+    if room_number:
+        clean_room = room_number.strip().removesuffix("호").upper()
+        matched_room = next(
+            (
+                p
+                for p in engine.graph.places.values()
+                if p.building_id == building.id
+                and p.category == "CLASSROOM"
+                and p.room_number == clean_room
+            ),
+            None,
+        )
+        if matched_room is not None:
+            return RoomLocation(
+                building_id=building.id,
+                building_name=building.name,
+                floor=matched_room.floor,
+                place_id=matched_room.id,
+                place_name=matched_room.name,
+                precision="FLOOR",
+            )
+
+    if floor is not None and floor != 0:
         floor_place = _floor_place(engine, building, building_name.strip(), floor)
         if floor_place is not None:
             return RoomLocation(

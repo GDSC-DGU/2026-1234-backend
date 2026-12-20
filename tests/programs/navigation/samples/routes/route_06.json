@@ -70,10 +70,10 @@
         "floor": 1,
         "floorImageUrl": "/static/floor/hakrim_1.png",
         "floorImageBounds": {
-          "x": 1078,
-          "y": 1636,
-          "width": 394,
-          "height": 206
+          "x": 1078.0,
+          "y": 1636.0,
+          "width": 394.0,
+          "height": 206.0
         },
         "isShortcut": false,
         "name": null,
@@ -350,7 +350,7 @@
       {
         "index": 9,
         "action": "WALK",
-        "text": "팔정도 좌측 하단3까지 이동 (약 114초)",
+        "text": "우회전 후 팔정도 좌측 하단3까지 이동 (약 114초)",
         "position": {
           "x": 1320.0,
           "y": 2423.0
@@ -374,7 +374,7 @@
       {
         "index": 11,
         "action": "WALK",
-        "text": "상록원 정문까지 이동 (약 17초)",
+        "text": "우회전 후 상록원 정문까지 이동 (약 17초)",
         "position": {
           "x": 1102.0,
           "y": 3089.0

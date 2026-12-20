@@ -20,9 +20,9 @@
         "id": 38,
         "name": "신공학관 3층"
       },
-      "totalSeconds": 266,
-      "totalKcal": 18.4,
-      "floorChanges": 0,
+      "totalSeconds": 276,
+      "totalKcal": 18.9,
+      "floorChanges": 1,
       "usesRoad": true,
       "usesShortcut": false,
       "savedSeconds": 0
@@ -64,13 +64,13 @@
         "index": 1,
         "indoor": true,
         "buildingId": 7,
-        "floor": 1,
-        "floorImageUrl": "/static/floor/law_manhae_1.png",
+        "floor": 2,
+        "floorImageUrl": "/static/floor/law_manhae_2.png",
         "floorImageBounds": {
-          "x": 1528,
-          "y": 2563,
-          "width": 303,
-          "height": 506
+          "x": 1528.0,
+          "y": 2563.0,
+          "width": 303.0,
+          "height": 506.0
         },
         "isShortcut": false,
         "name": null,
@@ -86,6 +86,38 @@
             "y": 2866.0
           },
           {
+            "nodeId": 816,
+            "x": 1645.0,
+            "y": 2839.0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "indoor": true,
+        "buildingId": 7,
+        "floor": 1,
+        "floorImageUrl": "/static/floor/law_manhae_1.png",
+        "floorImageBounds": {
+          "x": 1528.0,
+          "y": 2563.0,
+          "width": 303.0,
+          "height": 506.0
+        },
+        "isShortcut": false,
+        "name": null,
+        "points": [
+          {
+            "nodeId": 816,
+            "x": 1645.0,
+            "y": 2839.0
+          },
+          {
+            "nodeId": 803,
+            "x": 1645.0,
+            "y": 2839.0
+          },
+          {
             "nodeId": 142,
             "x": 1626.0,
             "y": 2852.0
@@ -93,7 +125,7 @@
         ]
       },
       {
-        "index": 2,
+        "index": 3,
         "indoor": false,
         "buildingId": null,
         "floor": 0,
@@ -255,7 +287,7 @@
       {
         "index": 3,
         "action": "ENTER_BUILDING",
-        "text": "법학관·만해관 1층으로 들어가세요",
+        "text": "법학관·만해관 2층으로 들어가세요",
         "position": {
           "x": 1701.0,
           "y": 2874.0
@@ -267,144 +299,168 @@
       {
         "index": 4,
         "action": "WALK",
-        "text": "법학관·만해관 1층까지 이동 (약 8초)",
+        "text": "법학관·만해관 2층까지 이동 (약 4초)",
         "position": {
           "x": 1671.0,
           "y": 2866.0
         },
         "segmentIndex": 1,
-        "floor": 1,
-        "seconds": 8
+        "floor": 2,
+        "seconds": 4
       },
       {
         "index": 5,
+        "action": "STAIRS_DOWN",
+        "text": "계단으로 법학관·만해관 1층까지 내려가세요",
+        "position": {
+          "x": 1645.0,
+          "y": 2839.0
+        },
+        "segmentIndex": 2,
+        "floor": 2,
+        "seconds": 10
+      },
+      {
+        "index": 6,
+        "action": "WALK",
+        "text": "법학관·만해관 1층까지 이동 (약 4초)",
+        "position": {
+          "x": 1645.0,
+          "y": 2839.0
+        },
+        "segmentIndex": 2,
+        "floor": 1,
+        "seconds": 4
+      },
+      {
+        "index": 7,
         "action": "EXIT_BUILDING",
         "text": "법학관·만해관 1층에서 밖으로 나가세요",
         "position": {
           "x": 1626.0,
           "y": 2852.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 1,
         "seconds": 1
       },
       {
-        "index": 6,
+        "index": 8,
         "action": "WALK",
-        "text": "팔정도 좌측 하단까지 이동 (약 98초)",
+        "text": "우회전 후 팔정도 좌측 하단까지 이동 (약 98초)",
         "position": {
           "x": 1624.0,
           "y": 2860.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 0,
         "seconds": 98
-      },
-      {
-        "index": 7,
-        "action": "STAIRS_DOWN",
-        "text": "계단을 내려가세요",
-        "position": {
-          "x": 1139.0,
-          "y": 2712.0
-        },
-        "segmentIndex": 2,
-        "floor": 0,
-        "seconds": 10
-      },
-      {
-        "index": 8,
-        "action": "WALK",
-        "text": "중도 옆옆 계단 위까지 이동 (약 9초)",
-        "position": {
-          "x": 1088.0,
-          "y": 2694.0
-        },
-        "segmentIndex": 2,
-        "floor": 0,
-        "seconds": 9
       },
       {
         "index": 9,
         "action": "STAIRS_DOWN",
         "text": "계단을 내려가세요",
         "position": {
-          "x": 1058.0,
-          "y": 2670.0
+          "x": 1139.0,
+          "y": 2712.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 0,
-        "seconds": 4
+        "seconds": 10
       },
       {
         "index": 10,
         "action": "WALK",
-        "text": "지하주차장 앞까지 이동 (약 18초)",
+        "text": "중도 옆옆 계단 위까지 이동 (약 9초)",
         "position": {
-          "x": 1047.0,
-          "y": 2665.0
+          "x": 1088.0,
+          "y": 2694.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 0,
-        "seconds": 18
+        "seconds": 9
       },
       {
         "index": 11,
         "action": "STAIRS_DOWN",
         "text": "계단을 내려가세요",
         "position": {
-          "x": 975.0,
-          "y": 2592.0
+          "x": 1058.0,
+          "y": 2670.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 0,
-        "seconds": 10
+        "seconds": 4
       },
       {
         "index": 12,
         "action": "WALK",
-        "text": "108계단 중간1까지 이동 (약 16초)",
+        "text": "지하주차장 앞까지 이동 (약 18초)",
         "position": {
-          "x": 947.0,
-          "y": 2600.0
+          "x": 1047.0,
+          "y": 2665.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 0,
-        "seconds": 16
+        "seconds": 18
       },
       {
         "index": 13,
         "action": "STAIRS_DOWN",
         "text": "계단을 내려가세요",
         "position": {
+          "x": 975.0,
+          "y": 2592.0
+        },
+        "segmentIndex": 3,
+        "floor": 0,
+        "seconds": 10
+      },
+      {
+        "index": 14,
+        "action": "WALK",
+        "text": "108계단 중간1까지 이동 (약 16초)",
+        "position": {
+          "x": 947.0,
+          "y": 2600.0
+        },
+        "segmentIndex": 3,
+        "floor": 0,
+        "seconds": 16
+      },
+      {
+        "index": 15,
+        "action": "STAIRS_DOWN",
+        "text": "계단을 내려가세요",
+        "position": {
           "x": 863.0,
           "y": 2571.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 0,
         "seconds": 31
       },
       {
-        "index": 14,
+        "index": 16,
         "action": "WALK",
         "text": "신공 3층 입구까지 이동 (약 9초)",
         "position": {
           "x": 760.0,
           "y": 2536.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 0,
         "seconds": 9
       },
       {
-        "index": 15,
+        "index": 17,
         "action": "ARRIVE",
         "text": "도착: 신공학관 3층",
         "position": {
           "x": 739.0,
           "y": 2583.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 0,
         "seconds": null
       }

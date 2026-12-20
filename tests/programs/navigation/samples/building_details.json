@@ -16,10 +16,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/science_1.png",
         "floorImageBounds": {
-          "x": 1102,
-          "y": 2973,
-          "width": 336,
-          "height": 190
+          "x": 1102.0,
+          "y": 2973.0,
+          "width": 336.0,
+          "height": 190.0
         }
       }
     ],
@@ -53,10 +53,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/dahyang_1.png",
         "floorImageBounds": {
-          "x": 1337,
-          "y": 2379,
-          "width": 252,
-          "height": 159
+          "x": 1337.0,
+          "y": 2379.0,
+          "width": 252.0,
+          "height": 159.0
         }
       },
       {
@@ -64,10 +64,10 @@
         "label": "2F",
         "floorImageUrl": "/static/floor/dahyang_2.png",
         "floorImageBounds": {
-          "x": 1337,
-          "y": 2379,
-          "width": 252,
-          "height": 159
+          "x": 1337.0,
+          "y": 2379.0,
+          "width": 252.0,
+          "height": 159.0
         }
       },
       {
@@ -75,10 +75,10 @@
         "label": "3F",
         "floorImageUrl": "/static/floor/dahyang_3.png",
         "floorImageBounds": {
-          "x": 1337,
-          "y": 2379,
-          "width": 252,
-          "height": 159
+          "x": 1337.0,
+          "y": 2379.0,
+          "width": 252.0,
+          "height": 159.0
         }
       }
     ],
@@ -182,10 +182,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/myungjin_1.png",
         "floorImageBounds": {
-          "x": 1129,
-          "y": 2805,
-          "width": 356,
-          "height": 224
+          "x": 1129.0,
+          "y": 2805.0,
+          "width": 356.0,
+          "height": 224.0
         }
       }
     ],
@@ -224,10 +224,10 @@
         "label": "B1",
         "floorImageUrl": "/static/floor/culture_b1.png",
         "floorImageBounds": {
-          "x": 2297,
-          "y": 2582,
-          "width": 254,
-          "height": 510
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 254.0,
+          "height": 510.0
         }
       },
       {
@@ -235,10 +235,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/culture_1.png",
         "floorImageBounds": {
-          "x": 2297,
-          "y": 2582,
-          "width": 248,
-          "height": 510
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 248.0,
+          "height": 510.0
         }
       },
       {
@@ -246,10 +246,10 @@
         "label": "3F",
         "floorImageUrl": "/static/floor/culture_3.png",
         "floorImageBounds": {
-          "x": 2297,
-          "y": 2582,
-          "width": 248,
-          "height": 510
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 248.0,
+          "height": 510.0
         }
       },
       {
@@ -257,10 +257,10 @@
         "label": "4F",
         "floorImageUrl": "/static/floor/culture_4.png",
         "floorImageBounds": {
-          "x": 2297,
-          "y": 2582,
-          "width": 248,
-          "height": 510
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 248.0,
+          "height": 510.0
         }
       }
     ],
@@ -312,10 +312,43 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/law_manhae_1.png",
         "floorImageBounds": {
-          "x": 1528,
-          "y": 2563,
-          "width": 303,
-          "height": 506
+          "x": 1528.0,
+          "y": 2563.0,
+          "width": 303.0,
+          "height": 506.0
+        }
+      },
+      {
+        "floor": 2,
+        "label": "2F",
+        "floorImageUrl": "/static/floor/law_manhae_2.png",
+        "floorImageBounds": {
+          "x": 1528.0,
+          "y": 2563.0,
+          "width": 303.0,
+          "height": 506.0
+        }
+      },
+      {
+        "floor": 3,
+        "label": "3F",
+        "floorImageUrl": "/static/floor/law_manhae_3.png",
+        "floorImageBounds": {
+          "x": 1528.0,
+          "y": 2563.0,
+          "width": 303.0,
+          "height": 506.0
+        }
+      },
+      {
+        "floor": 4,
+        "label": "4F",
+        "floorImageUrl": "/static/floor/law_manhae_4.png",
+        "floorImageBounds": {
+          "x": 1528.0,
+          "y": 2563.0,
+          "width": 303.0,
+          "height": 506.0
         }
       }
     ],
@@ -364,10 +397,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/main_hall_1.png",
         "floorImageBounds": {
-          "x": 1017,
-          "y": 2394,
-          "width": 251,
-          "height": 324
+          "x": 1017.0,
+          "y": 2394.0,
+          "width": 251.0,
+          "height": 324.0
         }
       },
       {
@@ -375,10 +408,10 @@
         "label": "2F",
         "floorImageUrl": "/static/floor/main_hall_2.png",
         "floorImageBounds": {
-          "x": 1017,
-          "y": 2394,
-          "width": 251,
-          "height": 324
+          "x": 1017.0,
+          "y": 2394.0,
+          "width": 251.0,
+          "height": 324.0
         }
       },
       {
@@ -386,10 +419,10 @@
         "label": "3F",
         "floorImageUrl": "/static/floor/main_hall_3.png",
         "floorImageBounds": {
-          "x": 1017,
-          "y": 2394,
-          "width": 251,
-          "height": 324
+          "x": 1017.0,
+          "y": 2394.0,
+          "width": 251.0,
+          "height": 324.0
         }
       }
     ],
@@ -423,14 +456,36 @@
     "operatingHours": "연중무휴",
     "floors": [
       {
+        "floor": -1,
+        "label": "B1",
+        "floorImageUrl": "/static/floor/social_business_b1.png",
+        "floorImageBounds": {
+          "x": 2145.0,
+          "y": 2775.0,
+          "width": 297.0,
+          "height": 566.0
+        }
+      },
+      {
+        "floor": 1,
+        "label": "1F",
+        "floorImageUrl": "/static/floor/social_business_1.png",
+        "floorImageBounds": {
+          "x": 2145.0,
+          "y": 2775.0,
+          "width": 297.0,
+          "height": 566.0
+        }
+      },
+      {
         "floor": 2,
         "label": "2F",
         "floorImageUrl": "/static/floor/social_business_2.png",
         "floorImageBounds": {
-          "x": 2145,
-          "y": 2775,
-          "width": 297,
-          "height": 566
+          "x": 2145.0,
+          "y": 2775.0,
+          "width": 297.0,
+          "height": 566.0
         }
       },
       {
@@ -438,10 +493,32 @@
         "label": "3F",
         "floorImageUrl": "/static/floor/social_business_3.png",
         "floorImageBounds": {
-          "x": 2145,
-          "y": 2775,
-          "width": 297,
-          "height": 566
+          "x": 2145.0,
+          "y": 2775.0,
+          "width": 297.0,
+          "height": 566.0
+        }
+      },
+      {
+        "floor": 4,
+        "label": "4F",
+        "floorImageUrl": "/static/floor/social_business_4.png",
+        "floorImageBounds": {
+          "x": 2145.0,
+          "y": 2775.0,
+          "width": 297.0,
+          "height": 566.0
+        }
+      },
+      {
+        "floor": 5,
+        "label": "5F",
+        "floorImageUrl": "/static/floor/social_business_5.png",
+        "floorImageBounds": {
+          "x": 2145.0,
+          "y": 2775.0,
+          "width": 297.0,
+          "height": 566.0
         }
       }
     ],
@@ -555,10 +632,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/shingong_1.png",
         "floorImageBounds": {
-          "x": 482,
-          "y": 2525,
-          "width": 436,
-          "height": 333
+          "x": 482.0,
+          "y": 2525.0,
+          "width": 436.0,
+          "height": 333.0
         }
       },
       {
@@ -566,10 +643,10 @@
         "label": "3F",
         "floorImageUrl": "/static/floor/shingong_3.png",
         "floorImageBounds": {
-          "x": 482,
-          "y": 2525,
-          "width": 436,
-          "height": 333
+          "x": 482.0,
+          "y": 2525.0,
+          "width": 436.0,
+          "height": 333.0
         }
       },
       {
@@ -577,10 +654,10 @@
         "label": "4F",
         "floorImageUrl": "/static/floor/shingong_4.png",
         "floorImageBounds": {
-          "x": 482,
-          "y": 2525,
-          "width": 436,
-          "height": 333
+          "x": 482.0,
+          "y": 2525.0,
+          "width": 436.0,
+          "height": 333.0
         }
       },
       {
@@ -588,10 +665,10 @@
         "label": "7F",
         "floorImageUrl": "/static/floor/shingong_7.png",
         "floorImageBounds": {
-          "x": 482,
-          "y": 2525,
-          "width": 436,
-          "height": 333
+          "x": 482.0,
+          "y": 2525.0,
+          "width": 436.0,
+          "height": 333.0
         }
       },
       {
@@ -599,10 +676,10 @@
         "label": "9F",
         "floorImageUrl": "/static/floor/shingong_9.png",
         "floorImageBounds": {
-          "x": 482,
-          "y": 2525,
-          "width": 436,
-          "height": 333
+          "x": 482.0,
+          "y": 2525.0,
+          "width": 436.0,
+          "height": 333.0
         }
       }
     ],
@@ -671,10 +748,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/wonheung_1.png",
         "floorImageBounds": {
-          "x": 694,
-          "y": 2084,
-          "width": 348,
-          "height": 516
+          "x": 694.0,
+          "y": 2084.0,
+          "width": 348.0,
+          "height": 516.0
         }
       },
       {
@@ -682,10 +759,10 @@
         "label": "2F",
         "floorImageUrl": "/static/floor/wonheung_2.png",
         "floorImageBounds": {
-          "x": 694,
-          "y": 2084,
-          "width": 348,
-          "height": 516
+          "x": 694.0,
+          "y": 2084.0,
+          "width": 348.0,
+          "height": 516.0
         }
       },
       {
@@ -693,10 +770,10 @@
         "label": "3F",
         "floorImageUrl": "/static/floor/wonheung_3.png",
         "floorImageBounds": {
-          "x": 694,
-          "y": 2084,
-          "width": 383,
-          "height": 511
+          "x": 694.0,
+          "y": 2084.0,
+          "width": 383.0,
+          "height": 511.0
         }
       },
       {
@@ -704,10 +781,21 @@
         "label": "4F",
         "floorImageUrl": "/static/floor/wonheung_4.png",
         "floorImageBounds": {
-          "x": 694,
-          "y": 2084,
-          "width": 345,
-          "height": 511
+          "x": 694.0,
+          "y": 2084.0,
+          "width": 345.0,
+          "height": 511.0
+        }
+      },
+      {
+        "floor": 5,
+        "label": "5F",
+        "floorImageUrl": "/static/floor/wonheung_5.png",
+        "floorImageBounds": {
+          "x": 694.0,
+          "y": 2084.0,
+          "width": 345.0,
+          "height": 511.0
         }
       }
     ],
@@ -790,10 +878,10 @@
         "label": "2F",
         "floorImageUrl": "/static/floor/jeongbo_p_2.png",
         "floorImageBounds": {
-          "x": 769,
-          "y": 1920,
-          "width": 121,
-          "height": 262
+          "x": 769.0,
+          "y": 1920.0,
+          "width": 121.0,
+          "height": 262.0
         }
       },
       {
@@ -801,10 +889,10 @@
         "label": "3F",
         "floorImageUrl": "/static/floor/jeongbo_p_3.png",
         "floorImageBounds": {
-          "x": 769,
-          "y": 1920,
-          "width": 121,
-          "height": 262
+          "x": 769.0,
+          "y": 1920.0,
+          "width": 121.0,
+          "height": 262.0
         }
       }
     ],
@@ -841,10 +929,10 @@
         "label": "3F",
         "floorImageUrl": "/static/floor/jeongbo_q_3.png",
         "floorImageBounds": {
-          "x": 634,
-          "y": 1866,
-          "width": 149,
-          "height": 215
+          "x": 634.0,
+          "y": 1866.0,
+          "width": 149.0,
+          "height": 215.0
         }
       }
     ],
@@ -926,10 +1014,10 @@
         "label": "B1",
         "floorImageUrl": "/static/floor/hakrim_b1.png",
         "floorImageBounds": {
-          "x": 1078,
-          "y": 1636,
-          "width": 394,
-          "height": 206
+          "x": 1078.0,
+          "y": 1636.0,
+          "width": 394.0,
+          "height": 206.0
         }
       },
       {
@@ -937,10 +1025,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/hakrim_1.png",
         "floorImageBounds": {
-          "x": 1078,
-          "y": 1636,
-          "width": 394,
-          "height": 206
+          "x": 1078.0,
+          "y": 1636.0,
+          "width": 394.0,
+          "height": 206.0
         }
       }
     ],
@@ -1026,10 +1114,10 @@
         "label": "B1",
         "floorImageUrl": "/static/floor/haksul_b1.png",
         "floorImageBounds": {
-          "x": 2527,
-          "y": 2567,
-          "width": 121,
-          "height": 325
+          "x": 2527.0,
+          "y": 2567.0,
+          "width": 121.0,
+          "height": 325.0
         }
       },
       {
@@ -1037,10 +1125,10 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/haksul_1.png",
         "floorImageBounds": {
-          "x": 2527,
-          "y": 2567,
-          "width": 121,
-          "height": 325
+          "x": 2527.0,
+          "y": 2567.0,
+          "width": 121.0,
+          "height": 325.0
         }
       },
       {
@@ -1048,10 +1136,10 @@
         "label": "4F",
         "floorImageUrl": "/static/floor/haksul_4.png",
         "floorImageBounds": {
-          "x": 2527,
-          "y": 2567,
-          "width": 121,
-          "height": 325
+          "x": 2527.0,
+          "y": 2567.0,
+          "width": 121.0,
+          "height": 325.0
         }
       }
     ],
@@ -1090,10 +1178,32 @@
         "label": "1F",
         "floorImageUrl": "/static/floor/hyehwa_1.png",
         "floorImageBounds": {
-          "x": 1804,
-          "y": 2694,
-          "width": 294,
-          "height": 437
+          "x": 1804.0,
+          "y": 2694.0,
+          "width": 294.0,
+          "height": 437.0
+        }
+      },
+      {
+        "floor": 2,
+        "label": "2F",
+        "floorImageUrl": "/static/floor/hyehwa_2.png",
+        "floorImageBounds": {
+          "x": 1804.0,
+          "y": 2694.0,
+          "width": 294.0,
+          "height": 437.0
+        }
+      },
+      {
+        "floor": 3,
+        "label": "3F",
+        "floorImageUrl": "/static/floor/hyehwa_3.png",
+        "floorImageBounds": {
+          "x": 1804.0,
+          "y": 2694.0,
+          "width": 294.0,
+          "height": 437.0
         }
       },
       {
@@ -1101,10 +1211,21 @@
         "label": "4F",
         "floorImageUrl": "/static/floor/hyehwa_4.png",
         "floorImageBounds": {
-          "x": 1804,
-          "y": 2694,
-          "width": 294,
-          "height": 437
+          "x": 1804.0,
+          "y": 2694.0,
+          "width": 294.0,
+          "height": 437.0
+        }
+      },
+      {
+        "floor": 5,
+        "label": "5F",
+        "floorImageUrl": "/static/floor/hyehwa_5.png",
+        "floorImageBounds": {
+          "x": 1804.0,
+          "y": 2694.0,
+          "width": 294.0,
+          "height": 437.0
         }
       }
     ],
