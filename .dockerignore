@@ -12,7 +12,6 @@ __pycache__
 tests
 docs
 seeds/dubeogi
-prototype
 local.db
 # 원본 평면도 사진(약 66MB). 서버 실행에는 쓰지 않으므로 이미지에서 뺀다
 asset

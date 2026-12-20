@@ -50,7 +50,6 @@ tests/
 ├── auth/, chat/
 └── programs/<프로그램>/
 migrations/            # Alembic
-prototype/             # 길안내 검증용 구현. navigation 이전이 끝나면 지운다 (ruff 검사 제외)
 ```
 
 - `auth/`, `chat/`도 프로그램 폴더와 같은 파일 구성(router, schemas, models, service, repository)을 따른다.
