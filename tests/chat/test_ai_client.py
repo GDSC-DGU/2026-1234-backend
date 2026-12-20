@@ -8,6 +8,7 @@ from app.chat.ai_client import ChatTurn, FakeAiClient, HttpAiClient, get_ai_clie
 from app.core.config import Settings
 from app.programs.registry import ToolRegistry
 from app.programs.result_store import MemoryResultStore
+from app.programs.schemas import ToolContext
 
 pytestmark = pytest.mark.anyio
 
@@ -60,7 +61,8 @@ async def test_http_client_raises_on_error(response: httpx.Response) -> None:
 def pick(**values: str) -> object:
     # _env_file=None: 개발자의 backend/.env(실제 키)를 읽지 않게 한다
     settings = Settings(_env_file=None, **values)  # type: ignore[call-arg]
-    return get_ai_client(settings, MemoryResultStore(ttl_seconds=60, max_items=10), ToolRegistry())
+    store = MemoryResultStore(ttl_seconds=60, max_items=10)
+    return get_ai_client(settings, store, ToolRegistry(), ToolContext())
 
 
 def test_fake_client_when_nothing_is_set() -> None:

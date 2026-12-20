@@ -11,12 +11,14 @@ import httpx
 from fastapi import Depends
 from pydantic import Field
 
+from app.auth.dependencies import CurrentUser, SessionDep
 from app.chat.schemas import MessageRole
 from app.common.schemas import CamelModel
 from app.core.config import Settings, get_settings
 from app.programs.dependencies import get_registry, get_result_store
 from app.programs.registry import ToolRegistry
 from app.programs.result_store import ResultStore
+from app.programs.schemas import ToolContext
 
 
 @dataclass(frozen=True)
@@ -78,10 +80,16 @@ class HttpAiClient:
         return AiReply(reply=body.reply, result_ids=body.result_ids)
 
 
+def get_tool_context(user: CurrentUser, session: SessionDep) -> ToolContext:
+    """채팅에서 부르는 tool에 넘길 문맥 (질문한 사용자, 요청의 DB 세션)."""
+    return ToolContext(user=user, session=session)
+
+
 def get_ai_client(
     settings: Annotated[Settings, Depends(get_settings)],
     store: Annotated[ResultStore, Depends(get_result_store)],
     registry: Annotated[ToolRegistry, Depends(get_registry)],
+    context: Annotated[ToolContext, Depends(get_tool_context)],
 ) -> AiClient:
     """어떤 AI로 답할지 고른다.
 
@@ -105,5 +113,5 @@ def get_ai_client(
             settings.ai_timeout_seconds,
             chat_path=settings.llm_chat_path,
         )
-        return AgentAiClient(llm, registry, store, settings.tool_timeout_seconds)
+        return AgentAiClient(llm, registry, store, settings.tool_timeout_seconds, context=context)
     return FakeAiClient()

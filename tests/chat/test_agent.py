@@ -21,6 +21,7 @@ from app.programs.registry import ToolRegistry
 from app.programs.result_store import MemoryResultStore
 from app.programs.schemas import (
     Candidate,
+    ToolContext,
     ToolError,
     ToolNeedClarification,
     ToolOk,
@@ -150,6 +151,25 @@ async def test_runs_tool_and_returns_result_id(
         "status": "ok",
         "result": {"date": "2026-12-16", "menu": "제육볶음"},
     }
+
+
+async def test_passes_its_context_to_tools(store: MemoryResultStore) -> None:
+    seen: list[ToolContext] = []
+
+    async def whoami(args: EmptyInput, ctx: ToolContext) -> ToolOk:
+        seen.append(ctx)
+        return ToolOk(llm={"ok": True})
+
+    registry = ToolRegistry()
+    registry.register("demo_whoami", "문맥 확인", whoami)
+    context = ToolContext(session=object())  # type: ignore[arg-type]
+    call = ToolCall(id="c1", name="demo_whoami", arguments={})
+    llm = ScriptedLlm([LlmStep(text="", tool_calls=[call]), LlmStep(text="끝")])
+    agent = AgentAiClient(llm, registry, store, tool_timeout_seconds=5, context=context)
+
+    await agent.respond(1, [ChatTurn("user", "나 누구야")])
+
+    assert seen == [context]
 
 
 async def test_need_clarification_is_passed_to_llm(
