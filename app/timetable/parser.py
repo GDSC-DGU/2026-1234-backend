@@ -9,6 +9,13 @@
 
 요일 머리글(월, 화, ...)이 있으면 그것을 따르고, 없으면 월요일부터 차례로 본다.
 같은 요일에 이어지는 같은 수업 칸은 하나로 합친다.
+
+같은 화면의 '수강신청목록' 엑셀(목록형)도 읽는다. 한 줄이 수업 하나다.
+- 번호 / 학수번호 / 교과목명 / 분반 / 이수구분 / 영역 / 학점 / 강의시간 / 강의실 / 교수 / 캠퍼스
+- 강의시간 칸: `월 9교시(17:00) ~ 10교시(18:25), 수 9.5교시(17:30) ~ 10.5교시(18:50)`,
+  `화, 목 5교시(13:00) ~ 6교시(14:30)`. 괄호 안 시각을 시작·끝 시각으로 쓴다.
+- 강의실은 강의시간 바로 다음 칸이다.
+글자 안에 이런 강의시간 칸이 있으면 목록형, 없으면 격자형으로 본다.
 """
 
 import csv
@@ -32,6 +39,15 @@ WEEKS = re.compile(r"^\d+\s*주차\s*[~-]\s*\d+\s*주차$")
 # 5145(신공학관(기숙사) 401-5145 강의실) → 호실 5145, 안쪽 "신공학관(기숙사) 401-5145 강의실"
 ROOM = re.compile(r"^(?P<number>[^()\s]+)\s*\((?P<inner>.*)\)$")
 ROOM_INNER = re.compile(r"^(?P<building>.+?)\s+\d+-\S+(?:\s+(?P<description>.+))?$")
+# 수강신청목록의 강의시간: 화, 목 5교시(13:00) ~ 6교시(14:30)
+PERIOD_TIME = re.compile(
+    r"(?P<days>[월화수목금토일](?:\s*,\s*[월화수목금토일])*)\s*"
+    r"\d+(?:\.\d+)?\s*교시\s*\(\s*(?P<sh>\d{1,2}):(?P<sm>\d{2})\s*\)\s*[~-]\s*"
+    r"\d+(?:\.\d+)?\s*교시\s*\(\s*(?P<eh>\d{1,2}):(?P<em>\d{2})\s*\)"
+)
+SECTION = re.compile(r"^\d{2,3}$")  # 분반: 01
+NUMBER = re.compile(r"^[\d.]+$")
+NAME_HEADERS = frozenset({"교과목명", "과목명", "교과목"})
 
 
 @dataclass(frozen=True)
@@ -124,6 +140,88 @@ def parse_pasted_timetable(text: str) -> ParseResult:
         result.warnings.append("붙여넣은 내용이 비어 있습니다.")
         return result
 
+    if any(PERIOD_TIME.search(cell) for row in rows for cell in row):
+        _parse_course_list(rows, result)
+    else:
+        _parse_grid(rows, result)
+
+    result.courses.sort(key=lambda c: (DAYS.index(c.day), c.start_time, c.name))
+    if not result.courses and not result.warnings:
+        result.warnings.append(
+            "수업을 찾지 못했습니다. 시간표 엑셀의 표 부분을 복사했는지 확인해 주세요."
+        )
+    return result
+
+
+def _course_name(cells: list[str], time_col: int, name_col: int | None) -> str | None:
+    """목록형 한 줄에서 과목명을 찾는다. 머리글이 없으면 분반(01) 바로 앞 칸을 쓴다."""
+    if name_col is not None and name_col < time_col and cells[name_col]:
+        return cells[name_col]
+    before = cells[:time_col]
+    for i in range(1, len(before)):
+        if SECTION.match(before[i]) and before[i - 1] and not NUMBER.match(before[i - 1]):
+            return before[i - 1]
+    return next((c for c in before[1:] if c and not NUMBER.match(c)), None)
+
+
+def _parse_course_list(rows: list[list[str]], result: ParseResult) -> None:
+    """수강신청목록(한 줄 = 수업 하나)을 읽는다."""
+    name_col: int | None = None
+    seen: set[ParsedCourse] = set()
+    for line_no, row in enumerate(rows, start=1):
+        cells = [cell.strip() for cell in row]
+        header_col = next(
+            (i for i, c in enumerate(cells) if c.replace(" ", "") in NAME_HEADERS), None
+        )
+        if header_col is not None:
+            name_col = header_col
+            continue
+
+        time_col = next((i for i, c in enumerate(cells) if PERIOD_TIME.search(c)), None)
+        if time_col is None:
+            # 번호로 시작하는 줄만 수업 줄이다. 제목·합계 줄은 조용히 넘긴다.
+            if cells and cells[0].isdigit():
+                result.warnings.append(
+                    f"{line_no}번째 줄은 수업 시간이 없어 건너뛰었습니다: {' '.join(cells)[:30]!r}"
+                )
+            continue
+
+        name = _course_name(cells, time_col, name_col)
+        if not name:
+            result.warnings.append(f"{line_no}번째 줄의 과목명을 찾지 못해 건너뛰었습니다.")
+            continue
+        room = cells[time_col + 1] if time_col + 1 < len(cells) and cells[time_col + 1] else None
+        number, building, description = parse_room(room)
+
+        for segment in PERIOD_TIME.finditer(cells[time_col]):
+            hours = (int(segment["sh"]), int(segment["eh"]))
+            mins = (int(segment["sm"]), int(segment["em"]))
+            start = _minutes(segment["sh"], segment["sm"])
+            end = _minutes(segment["eh"], segment["em"])
+            if max(hours) >= 24 or max(mins) >= 60 or end <= start:
+                result.warnings.append(
+                    f"{line_no}번째 줄의 시간이 올바르지 않아 건너뛰었습니다: {segment[0][:30]!r}"
+                )
+                continue
+            for korean_day in re.findall(r"[월화수목금토일]", segment["days"]):
+                course = ParsedCourse(
+                    name=name,
+                    day=DAY_BY_KOREAN[korean_day],
+                    start_time=_hhmm(start),
+                    end_time=_hhmm(end),
+                    weeks=None,
+                    room=room,
+                    room_number=number,
+                    building_name=building,
+                    room_description=description,
+                )
+                if course not in seen:
+                    seen.add(course)
+                    result.courses.append(course)
+
+
+def _parse_grid(rows: list[list[str]], result: ParseResult) -> None:
+    """시간표 엑셀(격자형)을 읽는다."""
     days = _header_days(rows[0])
     if days is not None:
         rows = rows[1:]
@@ -181,10 +279,3 @@ def parse_pasted_timetable(text: str) -> ParseResult:
                     room_description=description,
                 )
             )
-
-    result.courses.sort(key=lambda c: (DAYS.index(c.day), c.start_time, c.name))
-    if not result.courses and not result.warnings:
-        result.warnings.append(
-            "수업을 찾지 못했습니다. 시간표 엑셀의 표 부분을 복사했는지 확인해 주세요."
-        )
-    return result
