@@ -18,9 +18,9 @@
         "id": 25,
         "name": "혜화관 4층"
       },
-      "totalSeconds": 27,
-      "totalKcal": 4.0,
-      "floorChanges": 1,
+      "totalSeconds": 43,
+      "totalKcal": 6.0,
+      "floorChanges": 3,
       "usesRoad": false,
       "usesShortcut": false,
       "savedSeconds": null
@@ -30,13 +30,13 @@
         "index": 0,
         "indoor": true,
         "buildingId": 21,
-        "floor": 4,
-        "floorImageUrl": "/static/floor/hyehwa_4.png",
+        "floor": 2,
+        "floorImageUrl": "/static/floor/hyehwa_2.png",
         "floorImageBounds": {
-          "x": 1804,
-          "y": 2694,
-          "width": 294,
-          "height": 437
+          "x": 1804.0,
+          "y": 2694.0,
+          "width": 294.0,
+          "height": 437.0
         },
         "isShortcut": false,
         "name": null,
@@ -47,9 +47,73 @@
             "y": 2922.0
           },
           {
+            "nodeId": 766,
+            "x": 1981.0,
+            "y": 2922.0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "indoor": true,
+        "buildingId": 21,
+        "floor": 3,
+        "floorImageUrl": "/static/floor/hyehwa_3.png",
+        "floorImageBounds": {
+          "x": 1804.0,
+          "y": 2694.0,
+          "width": 294.0,
+          "height": 437.0
+        },
+        "isShortcut": false,
+        "name": null,
+        "points": [
+          {
+            "nodeId": 766,
+            "x": 1981.0,
+            "y": 2922.0
+          },
+          {
             "nodeId": 726,
             "x": 1981.0,
             "y": 2922.0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "indoor": true,
+        "buildingId": 21,
+        "floor": 4,
+        "floorImageUrl": "/static/floor/hyehwa_4.png",
+        "floorImageBounds": {
+          "x": 1804.0,
+          "y": 2694.0,
+          "width": 294.0,
+          "height": 437.0
+        },
+        "isShortcut": false,
+        "name": null,
+        "points": [
+          {
+            "nodeId": 726,
+            "x": 1981.0,
+            "y": 2922.0
+          },
+          {
+            "nodeId": 732,
+            "x": 1959.0,
+            "y": 2914.0
+          },
+          {
+            "nodeId": 731,
+            "x": 1954.0,
+            "y": 2928.0
+          },
+          {
+            "nodeId": 728,
+            "x": 1977.0,
+            "y": 2936.0
           }
         ]
       }
@@ -77,17 +141,41 @@
         },
         "segmentIndex": 0,
         "floor": 1,
-        "seconds": 27
+        "seconds": 33
       },
       {
         "index": 2,
+        "action": "WALK",
+        "text": "혜화관 4층까지 이동 (약 3초)",
+        "position": {
+          "x": 1959.0,
+          "y": 2914.0
+        },
+        "segmentIndex": 2,
+        "floor": 4,
+        "seconds": 3
+      },
+      {
+        "index": 3,
+        "action": "STAIRS_UP",
+        "text": "계단으로 혜화관 4층까지 올라가세요",
+        "position": {
+          "x": 1954.0,
+          "y": 2928.0
+        },
+        "segmentIndex": 2,
+        "floor": 4,
+        "seconds": 7
+      },
+      {
+        "index": 4,
         "action": "ARRIVE",
         "text": "도착: 혜화관 4층",
         "position": {
-          "x": 1981.0,
-          "y": 2922.0
+          "x": 1977.0,
+          "y": 2936.0
         },
-        "segmentIndex": 0,
+        "segmentIndex": 2,
         "floor": 4,
         "seconds": null
       }

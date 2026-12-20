@@ -934,5 +934,5076 @@
   },
   "nodeId": 594,
   "hint": null
+ },
+ {
+  "id": 58,
+  "name": "혜화관 2층",
+  "sourceName": "혜화관 2층",
+  "category": "BUILDING",
+  "aliases": [],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1993.0,
+   "y": 2884.0
+  },
+  "nodeId": 768,
+  "hint": null
+ },
+ {
+  "id": 59,
+  "name": "혜화관 3층",
+  "sourceName": "혜화관 3층",
+  "category": "BUILDING",
+  "aliases": [],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1993.0,
+   "y": 2884.0
+  },
+  "nodeId": 778,
+  "hint": null
+ },
+ {
+  "id": 60,
+  "name": "혜화관 5층",
+  "sourceName": "혜화관 5층",
+  "category": "BUILDING",
+  "aliases": [],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1993.0,
+   "y": 2884.0
+  },
+  "nodeId": 795,
+  "hint": null
+ },
+ {
+  "id": 61,
+  "name": "혜화관 103호",
+  "sourceName": "혜화관 103호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 103",
+   "103"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 1964.0,
+   "y": 3002.0
+  },
+  "nodeId": 753,
+  "hint": "1층 엘리베이터에서 남서쪽 복도",
+  "roomNumber": "103"
+ },
+ {
+  "id": 62,
+  "name": "혜화관 105호",
+  "sourceName": "혜화관 105호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 105",
+   "105"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 1952.0,
+   "y": 3036.0
+  },
+  "nodeId": 753,
+  "hint": "1층 남서쪽 복도 중간",
+  "roomNumber": "105"
+ },
+ {
+  "id": 63,
+  "name": "혜화관 107호",
+  "sourceName": "혜화관 107호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 107",
+   "107"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 1940.0,
+   "y": 3068.0
+  },
+  "nodeId": 753,
+  "hint": "1층 서측 비상계단 옆",
+  "roomNumber": "107"
+ },
+ {
+  "id": 64,
+  "name": "혜화관 113호",
+  "sourceName": "혜화관 113호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 113",
+   "113"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 1950.0,
+   "y": 3015.0
+  },
+  "nodeId": 754,
+  "hint": "1층 엘리베이터 맞은편 남측 복도",
+  "roomNumber": "113"
+ },
+ {
+  "id": 65,
+  "name": "혜화관 118호",
+  "sourceName": "혜화관 118호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 118",
+   "118"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 1965.0,
+   "y": 2912.0
+  },
+  "nodeId": 723,
+  "hint": "1층 중앙 계단 뒤편",
+  "roomNumber": "118"
+ },
+ {
+  "id": 66,
+  "name": "혜화관 123호",
+  "sourceName": "혜화관 123호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 123",
+   "123"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 1998.0,
+   "y": 2852.0
+  },
+  "nodeId": 755,
+  "hint": "1층 중앙 계단 지나 북동쪽 복도",
+  "roomNumber": "123"
+ },
+ {
+  "id": 67,
+  "name": "혜화관 128호",
+  "sourceName": "혜화관 128호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 128",
+   "128"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 2025.0,
+   "y": 2745.0
+  },
+  "nodeId": 757,
+  "hint": "1층 동측 계단 지나 복도 끝",
+  "roomNumber": "128"
+ },
+ {
+  "id": 68,
+  "name": "혜화관 134호",
+  "sourceName": "혜화관 134호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 134",
+   "134"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 2044.0,
+   "y": 2758.0
+  },
+  "nodeId": 757,
+  "hint": "1층 동측 계단 맞은편",
+  "roomNumber": "134"
+ },
+ {
+  "id": 69,
+  "name": "혜화관 138호",
+  "sourceName": "혜화관 138호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 138",
+   "138"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 1,
+  "position": {
+   "x": 2020.0,
+   "y": 2858.0
+  },
+  "nodeId": 755,
+  "hint": "1층 북동쪽 복도 우측",
+  "roomNumber": "138"
+ },
+ {
+  "id": 70,
+  "name": "혜화관 201호",
+  "sourceName": "혜화관 201호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 201",
+   "201"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1976.0,
+   "y": 2975.0
+  },
+  "nodeId": 760,
+  "hint": "2층 엘리베이터 바로 옆",
+  "roomNumber": "201"
+ },
+ {
+  "id": 71,
+  "name": "혜화관 203호",
+  "sourceName": "혜화관 203호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 203",
+   "203"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1968.0,
+   "y": 3002.0
+  },
+  "nodeId": 760,
+  "hint": "2층 남측 복도",
+  "roomNumber": "203"
+ },
+ {
+  "id": 72,
+  "name": "혜화관 206호",
+  "sourceName": "혜화관 206호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 206",
+   "206"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1948.0,
+   "y": 3048.0
+  },
+  "nodeId": 759,
+  "hint": "2층 서측 비상계단 방향 복도",
+  "roomNumber": "206"
+ },
+ {
+  "id": 73,
+  "name": "혜화관 212호",
+  "sourceName": "혜화관 212호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 212",
+   "212"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1938.0,
+   "y": 3022.0
+  },
+  "nodeId": 759,
+  "hint": "2층 여자화장실 옆",
+  "roomNumber": "212"
+ },
+ {
+  "id": 74,
+  "name": "혜화관 214호",
+  "sourceName": "혜화관 214호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 214",
+   "214"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1954.0,
+   "y": 2985.0
+  },
+  "nodeId": 760,
+  "hint": "2층 엘리베이터 옆 강의실",
+  "roomNumber": "214"
+ },
+ {
+  "id": 75,
+  "name": "혜화관 218호",
+  "sourceName": "혜화관 218호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 218",
+   "218"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1962.0,
+   "y": 2910.0
+  },
+  "nodeId": 767,
+  "hint": "2층 중앙 계단 맞은편 대형실",
+  "roomNumber": "218"
+ },
+ {
+  "id": 76,
+  "name": "혜화관 222호",
+  "sourceName": "혜화관 222호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 222",
+   "222"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1996.0,
+   "y": 2868.0
+  },
+  "nodeId": 761,
+  "hint": "2층 중앙 계단 지나 북동쪽 복도",
+  "roomNumber": "222"
+ },
+ {
+  "id": 77,
+  "name": "혜화관 224호",
+  "sourceName": "혜화관 224호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 224",
+   "224"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 2004.0,
+   "y": 2832.0
+  },
+  "nodeId": 761,
+  "hint": "2층 북동쪽 복도 중간",
+  "roomNumber": "224"
+ },
+ {
+  "id": 78,
+  "name": "혜화관 229호",
+  "sourceName": "혜화관 229호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 229",
+   "229"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 2026.0,
+   "y": 2745.0
+  },
+  "nodeId": 763,
+  "hint": "2층 동측 계단 지나 끝 강의실",
+  "roomNumber": "229"
+ },
+ {
+  "id": 79,
+  "name": "혜화관 233호",
+  "sourceName": "혜화관 233호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 233",
+   "233"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 2044.0,
+   "y": 2756.0
+  },
+  "nodeId": 763,
+  "hint": "2층 남자화장실 옆 강의실",
+  "roomNumber": "233"
+ },
+ {
+  "id": 80,
+  "name": "혜화관 236호",
+  "sourceName": "혜화관 236호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 236",
+   "236"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 2022.0,
+   "y": 2835.0
+  },
+  "nodeId": 761,
+  "hint": "2층 북동쪽 복도 우측",
+  "roomNumber": "236"
+ },
+ {
+  "id": 81,
+  "name": "혜화관 238호",
+  "sourceName": "혜화관 238호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 238",
+   "238"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 2012.0,
+   "y": 2872.0
+  },
+  "nodeId": 761,
+  "hint": "2층 중앙 계단 북동쪽 옆",
+  "roomNumber": "238"
+ },
+ {
+  "id": 82,
+  "name": "혜화관 243호",
+  "sourceName": "혜화관 243호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 243",
+   "243"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 2,
+  "position": {
+   "x": 1998.0,
+   "y": 2932.0
+  },
+  "nodeId": 767,
+  "hint": "2층 중앙 계단 앞 강의실",
+  "roomNumber": "243"
+ },
+ {
+  "id": 83,
+  "name": "혜화관 301호",
+  "sourceName": "혜화관 301호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 301",
+   "301"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1975.0,
+   "y": 2978.0
+  },
+  "nodeId": 771,
+  "hint": "3층 엘리베이터 인근 강의실",
+  "roomNumber": "301"
+ },
+ {
+  "id": 84,
+  "name": "혜화관 303호",
+  "sourceName": "혜화관 303호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 303",
+   "303"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1968.0,
+   "y": 3000.0
+  },
+  "nodeId": 771,
+  "hint": "3층 엘리베이터 남측 옆 강의실",
+  "roomNumber": "303"
+ },
+ {
+  "id": 85,
+  "name": "혜화관 304호",
+  "sourceName": "혜화관 304호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 304",
+   "304"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1956.0,
+   "y": 3032.0
+  },
+  "nodeId": 770,
+  "hint": "3층 남서쪽 복도 중간",
+  "roomNumber": "304"
+ },
+ {
+  "id": 86,
+  "name": "혜화관 307호",
+  "sourceName": "혜화관 307호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 307",
+   "307"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1942.0,
+   "y": 3068.0
+  },
+  "nodeId": 770,
+  "hint": "3층 서측 비상계단 앞",
+  "roomNumber": "307"
+ },
+ {
+  "id": 87,
+  "name": "혜화관 313호",
+  "sourceName": "혜화관 313호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 313",
+   "313"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1940.0,
+   "y": 3022.0
+  },
+  "nodeId": 770,
+  "hint": "3층 여자화장실 옆 강의실",
+  "roomNumber": "313"
+ },
+ {
+  "id": 88,
+  "name": "혜화관 315호",
+  "sourceName": "혜화관 315호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 315",
+   "315"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1954.0,
+   "y": 2986.0
+  },
+  "nodeId": 771,
+  "hint": "3층 엘리베이터 옆 강의실",
+  "roomNumber": "315"
+ },
+ {
+  "id": 89,
+  "name": "혜화관 318호",
+  "sourceName": "혜화관 318호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 318",
+   "318"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1962.0,
+   "y": 2925.0
+  },
+  "nodeId": 777,
+  "hint": "3층 중앙 계단 뒤편",
+  "roomNumber": "318"
+ },
+ {
+  "id": 90,
+  "name": "혜화관 320호",
+  "sourceName": "혜화관 320호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 320",
+   "320"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1970.0,
+   "y": 2898.0
+  },
+  "nodeId": 777,
+  "hint": "3층 중앙 계단 뒤편 우측",
+  "roomNumber": "320"
+ },
+ {
+  "id": 91,
+  "name": "혜화관 322호",
+  "sourceName": "혜화관 322호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 322",
+   "322"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1996.0,
+   "y": 2872.0
+  },
+  "nodeId": 772,
+  "hint": "3층 중앙 계단 지나 좌측",
+  "roomNumber": "322"
+ },
+ {
+  "id": 92,
+  "name": "혜화관 324호",
+  "sourceName": "혜화관 324호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 324",
+   "324"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 2006.0,
+   "y": 2826.0
+  },
+  "nodeId": 772,
+  "hint": "3층 동측 계단 전 좌측 강의실",
+  "roomNumber": "324"
+ },
+ {
+  "id": 93,
+  "name": "혜화관 328호",
+  "sourceName": "혜화관 328호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 328",
+   "328"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 2026.0,
+   "y": 2746.0
+  },
+  "nodeId": 774,
+  "hint": "3층 동측 계단 지나 복도 끝",
+  "roomNumber": "328"
+ },
+ {
+  "id": 94,
+  "name": "혜화관 332호",
+  "sourceName": "혜화관 332호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 332",
+   "332"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 2045.0,
+   "y": 2748.0
+  },
+  "nodeId": 774,
+  "hint": "3층 북동쪽 끝 우측 강의실",
+  "roomNumber": "332"
+ },
+ {
+  "id": 95,
+  "name": "혜화관 334호",
+  "sourceName": "혜화관 334호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 334",
+   "334"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 2040.0,
+   "y": 2768.0
+  },
+  "nodeId": 774,
+  "hint": "3층 남자화장실 옆",
+  "roomNumber": "334"
+ },
+ {
+  "id": 96,
+  "name": "혜화관 337호",
+  "sourceName": "혜화관 337호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 337",
+   "337"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 2020.0,
+   "y": 2840.0
+  },
+  "nodeId": 772,
+  "hint": "3층 북동쪽 복도 우측",
+  "roomNumber": "337"
+ },
+ {
+  "id": 97,
+  "name": "혜화관 339호",
+  "sourceName": "혜화관 339호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 339",
+   "339"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 2012.0,
+   "y": 2874.0
+  },
+  "nodeId": 772,
+  "hint": "3층 중앙 계단 북동쪽 맞은편",
+  "roomNumber": "339"
+ },
+ {
+  "id": 98,
+  "name": "혜화관 342호",
+  "sourceName": "혜화관 342호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 342",
+   "342"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 3,
+  "position": {
+   "x": 1998.0,
+   "y": 2930.0
+  },
+  "nodeId": 777,
+  "hint": "3층 중앙 계단 정면",
+  "roomNumber": "342"
+ },
+ {
+  "id": 99,
+  "name": "혜화관 402호",
+  "sourceName": "혜화관 402호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 402",
+   "402"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 1975.0,
+   "y": 2975.0
+  },
+  "nodeId": 781,
+  "hint": "4층 엘리베이터 바로 앞",
+  "roomNumber": "402"
+ },
+ {
+  "id": 100,
+  "name": "혜화관 404호",
+  "sourceName": "혜화관 404호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 404",
+   "404"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 1964.0,
+   "y": 3012.0
+  },
+  "nodeId": 781,
+  "hint": "4층 남측 복도",
+  "roomNumber": "404"
+ },
+ {
+  "id": 101,
+  "name": "혜화관 406호",
+  "sourceName": "혜화관 406호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 406",
+   "406"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 1950.0,
+   "y": 3048.0
+  },
+  "nodeId": 780,
+  "hint": "4층 서측 비상계단 전",
+  "roomNumber": "406"
+ },
+ {
+  "id": 102,
+  "name": "혜화관 413호",
+  "sourceName": "혜화관 413호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 413",
+   "413"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 1948.0,
+   "y": 3010.0
+  },
+  "nodeId": 781,
+  "hint": "4층 남측 복도 안쪽",
+  "roomNumber": "413"
+ },
+ {
+  "id": 103,
+  "name": "혜화관 418호",
+  "sourceName": "혜화관 418호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 418",
+   "418"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 1962.0,
+   "y": 2922.0
+  },
+  "nodeId": 729,
+  "hint": "4층 중앙 계단 맞은편",
+  "roomNumber": "418"
+ },
+ {
+  "id": 104,
+  "name": "혜화관 420호",
+  "sourceName": "혜화관 420호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 420",
+   "420"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 1970.0,
+   "y": 2896.0
+  },
+  "nodeId": 729,
+  "hint": "4층 중앙 계단 뒤편",
+  "roomNumber": "420"
+ },
+ {
+  "id": 105,
+  "name": "혜화관 422호",
+  "sourceName": "혜화관 422호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 422",
+   "422"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 1998.0,
+   "y": 2866.0
+  },
+  "nodeId": 782,
+  "hint": "4층 북동쪽 복도 좌측",
+  "roomNumber": "422"
+ },
+ {
+  "id": 106,
+  "name": "혜화관 424호",
+  "sourceName": "혜화관 424호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 424",
+   "424"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 2006.0,
+   "y": 2828.0
+  },
+  "nodeId": 782,
+  "hint": "4층 동측 계단 옆",
+  "roomNumber": "424"
+ },
+ {
+  "id": 107,
+  "name": "혜화관 428호",
+  "sourceName": "혜화관 428호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 428",
+   "428"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 2026.0,
+   "y": 2748.0
+  },
+  "nodeId": 784,
+  "hint": "4층 북동쪽 끝",
+  "roomNumber": "428"
+ },
+ {
+  "id": 108,
+  "name": "혜화관 434호",
+  "sourceName": "혜화관 434호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 434",
+   "434"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 2042.0,
+   "y": 2765.0
+  },
+  "nodeId": 784,
+  "hint": "4층 남자화장실 옆",
+  "roomNumber": "434"
+ },
+ {
+  "id": 109,
+  "name": "혜화관 438호",
+  "sourceName": "혜화관 438호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 438",
+   "438"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 2018.0,
+   "y": 2846.0
+  },
+  "nodeId": 782,
+  "hint": "4층 북동쪽 복도 우측",
+  "roomNumber": "438"
+ },
+ {
+  "id": 110,
+  "name": "혜화관 443호",
+  "sourceName": "혜화관 443호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 443",
+   "443"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 4,
+  "position": {
+   "x": 1998.0,
+   "y": 2932.0
+  },
+  "nodeId": 729,
+  "hint": "4층 중앙 계단 정면",
+  "roomNumber": "443"
+ },
+ {
+  "id": 111,
+  "name": "혜화관 501호",
+  "sourceName": "혜화관 501호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 501",
+   "501"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1975.0,
+   "y": 2975.0
+  },
+  "nodeId": 787,
+  "hint": "5층 엘리베이터 앞",
+  "roomNumber": "501"
+ },
+ {
+  "id": 112,
+  "name": "혜화관 504호",
+  "sourceName": "혜화관 504호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 504",
+   "504"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1966.0,
+   "y": 3005.0
+  },
+  "nodeId": 787,
+  "hint": "5층 남측 복도",
+  "roomNumber": "504"
+ },
+ {
+  "id": 113,
+  "name": "혜화관 506호",
+  "sourceName": "혜화관 506호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 506",
+   "506"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1950.0,
+   "y": 3048.0
+  },
+  "nodeId": 786,
+  "hint": "5층 서측 비상계단 인근",
+  "roomNumber": "506"
+ },
+ {
+  "id": 114,
+  "name": "혜화관 512호",
+  "sourceName": "혜화관 512호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 512",
+   "512"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1940.0,
+   "y": 3022.0
+  },
+  "nodeId": 786,
+  "hint": "5층 여자화장실 옆",
+  "roomNumber": "512"
+ },
+ {
+  "id": 115,
+  "name": "혜화관 514호",
+  "sourceName": "혜화관 514호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 514",
+   "514"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1954.0,
+   "y": 2986.0
+  },
+  "nodeId": 787,
+  "hint": "5층 엘리베이터 옆",
+  "roomNumber": "514"
+ },
+ {
+  "id": 116,
+  "name": "혜화관 517호",
+  "sourceName": "혜화관 517호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 517",
+   "517"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1962.0,
+   "y": 2924.0
+  },
+  "nodeId": 794,
+  "hint": "5층 중앙 계단 뒤편",
+  "roomNumber": "517"
+ },
+ {
+  "id": 117,
+  "name": "혜화관 520호",
+  "sourceName": "혜화관 520호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 520",
+   "520"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1970.0,
+   "y": 2896.0
+  },
+  "nodeId": 794,
+  "hint": "5층 중앙 계단 뒤편 대형실",
+  "roomNumber": "520"
+ },
+ {
+  "id": 118,
+  "name": "혜화관 522호",
+  "sourceName": "혜화관 522호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 522",
+   "522"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1998.0,
+   "y": 2870.0
+  },
+  "nodeId": 788,
+  "hint": "5층 북동쪽 복도 초입",
+  "roomNumber": "522"
+ },
+ {
+  "id": 119,
+  "name": "혜화관 525호",
+  "sourceName": "혜화관 525호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 525",
+   "525"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 2008.0,
+   "y": 2822.0
+  },
+  "nodeId": 788,
+  "hint": "5층 동측 계단 옆",
+  "roomNumber": "525"
+ },
+ {
+  "id": 120,
+  "name": "혜화관 530호",
+  "sourceName": "혜화관 530호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 530",
+   "530"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 2032.0,
+   "y": 2738.0
+  },
+  "nodeId": 790,
+  "hint": "5층 북동쪽 복도 맨 끝",
+  "roomNumber": "530"
+ },
+ {
+  "id": 121,
+  "name": "혜화관 534호",
+  "sourceName": "혜화관 534호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 534",
+   "534"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 2042.0,
+   "y": 2768.0
+  },
+  "nodeId": 790,
+  "hint": "5층 남자화장실 옆",
+  "roomNumber": "534"
+ },
+ {
+  "id": 122,
+  "name": "혜화관 537호",
+  "sourceName": "혜화관 537호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 537",
+   "537"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 2020.0,
+   "y": 2842.0
+  },
+  "nodeId": 788,
+  "hint": "5층 북동쪽 복도 중간",
+  "roomNumber": "537"
+ },
+ {
+  "id": 123,
+  "name": "혜화관 543호",
+  "sourceName": "혜화관 543호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "혜화관 543",
+   "543"
+  ],
+  "buildingId": 21,
+  "buildingName": "혜화관",
+  "floor": 5,
+  "position": {
+   "x": 1998.0,
+   "y": 2930.0
+  },
+  "nodeId": 794,
+  "hint": "5층 중앙 계단 정면",
+  "roomNumber": "543"
+ },
+ {
+  "id": 124,
+  "name": "법학관 1층",
+  "sourceName": "법학관 1층",
+  "category": "BUILDING",
+  "aliases": [
+   "법학관·만해관 1층"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1656.0,
+   "y": 2712.0
+  },
+  "nodeId": 806,
+  "hint": null
+ },
+ {
+  "id": 125,
+  "name": "만해관 1층",
+  "sourceName": "만해관 1층",
+  "category": "BUILDING",
+  "aliases": [],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1624.0,
+   "y": 2910.0
+  },
+  "nodeId": 807,
+  "hint": null
+ },
+ {
+  "id": 126,
+  "name": "법학관 2층",
+  "sourceName": "법학관 2층",
+  "category": "BUILDING",
+  "aliases": [
+   "법학관·만해관 2층"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1656.0,
+   "y": 2712.0
+  },
+  "nodeId": 819,
+  "hint": null
+ },
+ {
+  "id": 127,
+  "name": "만해관 2층",
+  "sourceName": "만해관 2층",
+  "category": "BUILDING",
+  "aliases": [],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1624.0,
+   "y": 2910.0
+  },
+  "nodeId": 820,
+  "hint": null
+ },
+ {
+  "id": 128,
+  "name": "법학관 3층",
+  "sourceName": "법학관 3층",
+  "category": "BUILDING",
+  "aliases": [
+   "법학관·만해관 3층"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1656.0,
+   "y": 2712.0
+  },
+  "nodeId": 833,
+  "hint": null
+ },
+ {
+  "id": 129,
+  "name": "만해관 3층",
+  "sourceName": "만해관 3층",
+  "category": "BUILDING",
+  "aliases": [],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1624.0,
+   "y": 2910.0
+  },
+  "nodeId": 834,
+  "hint": null
+ },
+ {
+  "id": 130,
+  "name": "법학관 4층",
+  "sourceName": "법학관 4층",
+  "category": "BUILDING",
+  "aliases": [
+   "법학관·만해관 4층"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1656.0,
+   "y": 2712.0
+  },
+  "nodeId": 847,
+  "hint": null
+ },
+ {
+  "id": 131,
+  "name": "만해관 4층",
+  "sourceName": "만해관 4층",
+  "category": "BUILDING",
+  "aliases": [],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1624.0,
+   "y": 2910.0
+  },
+  "nodeId": 848,
+  "hint": null
+ },
+ {
+  "id": 132,
+  "name": "법학관 151호",
+  "sourceName": "법학관 151호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 151",
+   "법학관·만해관 151호",
+   "법학관·만해관 151",
+   "151"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1765.0,
+   "y": 2752.0
+  },
+  "nodeId": 799,
+  "hint": "법학관 1층 엘리베이터 홀 안쪽 대형강의실",
+  "roomNumber": "151"
+ },
+ {
+  "id": 133,
+  "name": "법학관 152호",
+  "sourceName": "법학관 152호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 152",
+   "법학관·만해관 152호",
+   "법학관·만해관 152",
+   "152"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1718.0,
+   "y": 2748.0
+  },
+  "nodeId": 799,
+  "hint": "법학관 1층 중앙 계단 뒤편",
+  "roomNumber": "152"
+ },
+ {
+  "id": 134,
+  "name": "법학관 158호",
+  "sourceName": "법학관 158호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 158",
+   "법학관·만해관 158호",
+   "법학관·만해관 158",
+   "158"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1614.0,
+   "y": 2780.0
+  },
+  "nodeId": 801,
+  "hint": "법학관 1층 화장실 지나 만해관 방향 복도",
+  "roomNumber": "158"
+ },
+ {
+  "id": 135,
+  "name": "법학관 160호",
+  "sourceName": "법학관 160호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 160",
+   "법학관·만해관 160호",
+   "법학관·만해관 160",
+   "160"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1608.0,
+   "y": 2822.0
+  },
+  "nodeId": 801,
+  "hint": "법학관 1층 만해관 경계 앞",
+  "roomNumber": "160"
+ },
+ {
+  "id": 136,
+  "name": "법학관 162호",
+  "sourceName": "법학관 162호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 162",
+   "법학관·만해관 162호",
+   "법학관·만해관 162",
+   "162"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1592.0,
+   "y": 2792.0
+  },
+  "nodeId": 801,
+  "hint": "법학관 1층 출입문 우측 대형강의실",
+  "roomNumber": "162"
+ },
+ {
+  "id": 137,
+  "name": "법학관 163호",
+  "sourceName": "법학관 163호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 163",
+   "법학관·만해관 163호",
+   "법학관·만해관 163",
+   "163"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1628.0,
+   "y": 2672.0
+  },
+  "nodeId": 797,
+  "hint": "법학관 1층 주출입구 좌측 강의실",
+  "roomNumber": "163"
+ },
+ {
+  "id": 138,
+  "name": "법학관 164호",
+  "sourceName": "법학관 164호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 164",
+   "법학관·만해관 164호",
+   "법학관·만해관 164",
+   "164"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1638.0,
+   "y": 2612.0
+  },
+  "nodeId": 797,
+  "hint": "법학관 1층 북측 끝 계단 옆",
+  "roomNumber": "164"
+ },
+ {
+  "id": 139,
+  "name": "법학관 166호",
+  "sourceName": "법학관 166호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 166",
+   "법학관·만해관 166호",
+   "법학관·만해관 166",
+   "166"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1666.0,
+   "y": 2662.0
+  },
+  "nodeId": 797,
+  "hint": "법학관 1층 북측 복도 안쪽",
+  "roomNumber": "166"
+ },
+ {
+  "id": 140,
+  "name": "법학관 168호",
+  "sourceName": "법학관 168호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 168",
+   "법학관·만해관 168호",
+   "법학관·만해관 168",
+   "168"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1668.0,
+   "y": 2698.0
+  },
+  "nodeId": 233,
+  "hint": "법학관 1층 중앙 홀 옆",
+  "roomNumber": "168"
+ },
+ {
+  "id": 141,
+  "name": "법학관 171호",
+  "sourceName": "법학관 171호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 171",
+   "법학관·만해관 171호",
+   "법학관·만해관 171",
+   "171"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 1,
+  "position": {
+   "x": 1715.0,
+   "y": 2712.0
+  },
+  "nodeId": 799,
+  "hint": "법학관 1층 엘리베이터 맞은편",
+  "roomNumber": "171"
+ },
+ {
+  "id": 142,
+  "name": "법학관 251호",
+  "sourceName": "법학관 251호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 251",
+   "법학관·만해관 251호",
+   "법학관·만해관 251",
+   "251"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1765.0,
+   "y": 2752.0
+  },
+  "nodeId": 812,
+  "hint": "법학관 2층 엘리베이터 홀 안쪽 대형강의실",
+  "roomNumber": "251"
+ },
+ {
+  "id": 143,
+  "name": "법학관 252호",
+  "sourceName": "법학관 252호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 252",
+   "법학관·만해관 252호",
+   "법학관·만해관 252",
+   "252"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1682.0,
+   "y": 2778.0
+  },
+  "nodeId": 815,
+  "hint": "법학관 2층 중앙 계단 뒤편(우측 뒷복도)",
+  "roomNumber": "252"
+ },
+ {
+  "id": 144,
+  "name": "법학관 253호",
+  "sourceName": "법학관 253호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 253",
+   "법학관·만해관 253호",
+   "법학관·만해관 253",
+   "253"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1624.0,
+   "y": 2788.0
+  },
+  "nodeId": 814,
+  "hint": "법학관 2층 화장실 옆 대형강의실",
+  "roomNumber": "253"
+ },
+ {
+  "id": 145,
+  "name": "법학관 255호",
+  "sourceName": "법학관 255호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 255",
+   "법학관·만해관 255호",
+   "법학관·만해관 255",
+   "255"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1596.0,
+   "y": 2812.0
+  },
+  "nodeId": 814,
+  "hint": "법학관 2층 만해관 방향 외곽 복도",
+  "roomNumber": "255"
+ },
+ {
+  "id": 146,
+  "name": "법학관 258호",
+  "sourceName": "법학관 258호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 258",
+   "법학관·만해관 258호",
+   "법학관·만해관 258",
+   "258"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1612.0,
+   "y": 2752.0
+  },
+  "nodeId": 814,
+  "hint": "법학관 2층 남측 복도 중간",
+  "roomNumber": "258"
+ },
+ {
+  "id": 147,
+  "name": "법학관 260호",
+  "sourceName": "법학관 260호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 260",
+   "법학관·만해관 260호",
+   "법학관·만해관 260",
+   "260"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1630.0,
+   "y": 2660.0
+  },
+  "nodeId": 809,
+  "hint": "법학관 2층 북측 복도 외곽",
+  "roomNumber": "260"
+ },
+ {
+  "id": 148,
+  "name": "법학관 261호",
+  "sourceName": "법학관 261호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 261",
+   "법학관·만해관 261호",
+   "법학관·만해관 261",
+   "261"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1638.0,
+   "y": 2612.0
+  },
+  "nodeId": 809,
+  "hint": "법학관 2층 북측 끝 계단 옆",
+  "roomNumber": "261"
+ },
+ {
+  "id": 149,
+  "name": "법학관 262호",
+  "sourceName": "법학관 262호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 262",
+   "법학관·만해관 262호",
+   "법학관·만해관 262",
+   "262"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1668.0,
+   "y": 2648.0
+  },
+  "nodeId": 809,
+  "hint": "법학관 2층 북측 복도 내측",
+  "roomNumber": "262"
+ },
+ {
+  "id": 150,
+  "name": "법학관 264호",
+  "sourceName": "법학관 264호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 264",
+   "법학관·만해관 264호",
+   "법학관·만해관 264",
+   "264"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1668.0,
+   "y": 2696.0
+  },
+  "nodeId": 810,
+  "hint": "법학관 2층 중앙 홀 좌측",
+  "roomNumber": "264"
+ },
+ {
+  "id": 151,
+  "name": "법학관 269호",
+  "sourceName": "법학관 269호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 269",
+   "법학관·만해관 269호",
+   "법학관·만해관 269",
+   "269"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 2,
+  "position": {
+   "x": 1718.0,
+   "y": 2712.0
+  },
+  "nodeId": 812,
+  "hint": "법학관 2층 엘리베이터 옆",
+  "roomNumber": "269"
+ },
+ {
+  "id": 152,
+  "name": "법학관 351호",
+  "sourceName": "법학관 351호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 351",
+   "법학관·만해관 351호",
+   "법학관·만해관 351",
+   "351"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1765.0,
+   "y": 2752.0
+  },
+  "nodeId": 825,
+  "hint": "법학관 3층 엘리베이터 홀 안쪽 대형강의실",
+  "roomNumber": "351"
+ },
+ {
+  "id": 153,
+  "name": "법학관 353호",
+  "sourceName": "법학관 353호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 353",
+   "법학관·만해관 353호",
+   "법학관·만해관 353",
+   "353"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1635.0,
+   "y": 2776.0
+  },
+  "nodeId": 827,
+  "hint": "법학관 3층 중앙 VOID 옆 내측 연구실",
+  "roomNumber": "353"
+ },
+ {
+  "id": 154,
+  "name": "법학관 357호",
+  "sourceName": "법학관 357호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 357",
+   "법학관·만해관 357호",
+   "법학관·만해관 357",
+   "357"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1645.0,
+   "y": 2822.0
+  },
+  "nodeId": 828,
+  "hint": "법학관 3층 만해관 연결통로 앞",
+  "roomNumber": "357"
+ },
+ {
+  "id": 155,
+  "name": "법학관 360호",
+  "sourceName": "법학관 360호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 360",
+   "법학관·만해관 360호",
+   "법학관·만해관 360",
+   "360"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1596.0,
+   "y": 2812.0
+  },
+  "nodeId": 827,
+  "hint": "법학관 3층 남측 외곽 연구실",
+  "roomNumber": "360"
+ },
+ {
+  "id": 156,
+  "name": "법학관 366호",
+  "sourceName": "법학관 366호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 366",
+   "법학관·만해관 366호",
+   "법학관·만해관 366",
+   "366"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1612.0,
+   "y": 2750.0
+  },
+  "nodeId": 827,
+  "hint": "법학관 3층 외곽 복도 중앙",
+  "roomNumber": "366"
+ },
+ {
+  "id": 157,
+  "name": "법학관 372호",
+  "sourceName": "법학관 372호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 372",
+   "법학관·만해관 372호",
+   "법학관·만해관 372",
+   "372"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1632.0,
+   "y": 2652.0
+  },
+  "nodeId": 822,
+  "hint": "법학관 3층 북측 계단 인근",
+  "roomNumber": "372"
+ },
+ {
+  "id": 158,
+  "name": "법학관 374호",
+  "sourceName": "법학관 374호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 374",
+   "법학관·만해관 374호",
+   "법학관·만해관 374",
+   "374"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1638.0,
+   "y": 2612.0
+  },
+  "nodeId": 822,
+  "hint": "법학관 3층 북측 끝 계단 옆",
+  "roomNumber": "374"
+ },
+ {
+  "id": 159,
+  "name": "법학관 381호",
+  "sourceName": "법학관 381호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 381",
+   "법학관·만해관 381호",
+   "법학관·만해관 381",
+   "381"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1668.0,
+   "y": 2660.0
+  },
+  "nodeId": 822,
+  "hint": "법학관 3층 북측 대형 세미나실",
+  "roomNumber": "381"
+ },
+ {
+  "id": 160,
+  "name": "법학관 382호",
+  "sourceName": "법학관 382호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 382",
+   "법학관·만해관 382호",
+   "법학관·만해관 382",
+   "382"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 3,
+  "position": {
+   "x": 1668.0,
+   "y": 2700.0
+  },
+  "nodeId": 823,
+  "hint": "법학관 3층 중앙 홀 앞",
+  "roomNumber": "382"
+ },
+ {
+  "id": 161,
+  "name": "법학관 451호",
+  "sourceName": "법학관 451호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 451",
+   "법학관·만해관 451호",
+   "법학관·만해관 451",
+   "451"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1768.0,
+   "y": 2755.0
+  },
+  "nodeId": 839,
+  "hint": "법학관 4층 스터디룸 지나 안쪽 대형실",
+  "roomNumber": "451"
+ },
+ {
+  "id": 162,
+  "name": "법학관 455호",
+  "sourceName": "법학관 455호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 455",
+   "법학관·만해관 455호",
+   "법학관·만해관 455",
+   "455"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1638.0,
+   "y": 2795.0
+  },
+  "nodeId": 841,
+  "hint": "법학관 4층 VOID 옆 내측 연구실",
+  "roomNumber": "455"
+ },
+ {
+  "id": 163,
+  "name": "법학관 460호",
+  "sourceName": "법학관 460호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 460",
+   "법학관·만해관 460호",
+   "법학관·만해관 460",
+   "460"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1596.0,
+   "y": 2814.0
+  },
+  "nodeId": 841,
+  "hint": "법학관 4층 남측 외곽 연구실",
+  "roomNumber": "460"
+ },
+ {
+  "id": 164,
+  "name": "법학관 466호",
+  "sourceName": "법학관 466호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 466",
+   "법학관·만해관 466호",
+   "법학관·만해관 466",
+   "466"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1612.0,
+   "y": 2752.0
+  },
+  "nodeId": 841,
+  "hint": "법학관 4층 외곽 복도 중앙",
+  "roomNumber": "466"
+ },
+ {
+  "id": 165,
+  "name": "법학관 472호",
+  "sourceName": "법학관 472호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 472",
+   "법학관·만해관 472호",
+   "법학관·만해관 472",
+   "472"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1632.0,
+   "y": 2652.0
+  },
+  "nodeId": 836,
+  "hint": "법학관 4층 북측 계단 인근",
+  "roomNumber": "472"
+ },
+ {
+  "id": 166,
+  "name": "법학관 475호",
+  "sourceName": "법학관 475호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 475",
+   "법학관·만해관 475호",
+   "법학관·만해관 475",
+   "475"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1666.0,
+   "y": 2645.0
+  },
+  "nodeId": 836,
+  "hint": "법학관 4층 북측 내측 연구실",
+  "roomNumber": "475"
+ },
+ {
+  "id": 167,
+  "name": "법학관 480호",
+  "sourceName": "법학관 480호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "법학관 480",
+   "법학관·만해관 480호",
+   "법학관·만해관 480",
+   "480"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1668.0,
+   "y": 2700.0
+  },
+  "nodeId": 837,
+  "hint": "법학관 4층 엘리베이터 홀 좌측",
+  "roomNumber": "480"
+ },
+ {
+  "id": 168,
+  "name": "법학관 스터디룸1",
+  "sourceName": "법학관 스터디룸1",
+  "category": "FACILITY",
+  "aliases": [
+   "법학관 4층 스터디룸1"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1735.0,
+   "y": 2733.0
+  },
+  "nodeId": 839,
+  "hint": "법학관 4층 엘리베이터 홀 안쪽 451호 가는 통로"
+ },
+ {
+  "id": 169,
+  "name": "법학관 스터디룸2",
+  "sourceName": "법학관 스터디룸2",
+  "category": "FACILITY",
+  "aliases": [
+   "법학관 4층 스터디룸2"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1735.0,
+   "y": 2741.0
+  },
+  "nodeId": 839,
+  "hint": "법학관 4층 엘리베이터 홀 안쪽 451호 가는 통로"
+ },
+ {
+  "id": 170,
+  "name": "법학관 스터디룸3",
+  "sourceName": "법학관 스터디룸3",
+  "category": "FACILITY",
+  "aliases": [
+   "법학관 4층 스터디룸3"
+  ],
+  "buildingId": 7,
+  "buildingName": "법학관·만해관",
+  "floor": 4,
+  "position": {
+   "x": 1735.0,
+   "y": 2749.0
+  },
+  "nodeId": 839,
+  "hint": "법학관 4층 엘리베이터 홀 안쪽 451호 가는 통로"
+ },
+ {
+  "id": 171,
+  "name": "경영관 B1층",
+  "sourceName": "경영관 B1층",
+  "category": "BUILDING",
+  "aliases": [
+   "경영관 지하 1층",
+   "사회과학관·경영관 B1층"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": -1,
+  "position": {
+   "x": 2361.0,
+   "y": 3204.0
+  },
+  "nodeId": 853,
+  "hint": null
+ },
+ {
+  "id": 172,
+  "name": "사회과학관 1층",
+  "sourceName": "사회과학관 1층",
+  "category": "BUILDING",
+  "aliases": [
+   "사과관 1층"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 1,
+  "position": {
+   "x": 2249.0,
+   "y": 2954.0
+  },
+  "nodeId": 864,
+  "hint": null
+ },
+ {
+  "id": 173,
+  "name": "경영관 1층",
+  "sourceName": "경영관 1층",
+  "category": "BUILDING",
+  "aliases": [
+   "사회과학관·경영관 1층"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 1,
+  "position": {
+   "x": 2361.0,
+   "y": 3204.0
+  },
+  "nodeId": 865,
+  "hint": null
+ },
+ {
+  "id": 174,
+  "name": "사회과학관 4층",
+  "sourceName": "사회과학관 4층",
+  "category": "BUILDING",
+  "aliases": [
+   "사과관 4층"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2249.0,
+   "y": 2954.0
+  },
+  "nodeId": 876,
+  "hint": null
+ },
+ {
+  "id": 175,
+  "name": "경영관 4층",
+  "sourceName": "경영관 4층",
+  "category": "BUILDING",
+  "aliases": [
+   "사회과학관·경영관 4층"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2361.0,
+   "y": 3204.0
+  },
+  "nodeId": 877,
+  "hint": null
+ },
+ {
+  "id": 176,
+  "name": "사회과학관 5층",
+  "sourceName": "사회과학관 5층",
+  "category": "BUILDING",
+  "aliases": [
+   "사과관 5층"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2249.0,
+   "y": 2954.0
+  },
+  "nodeId": 888,
+  "hint": null
+ },
+ {
+  "id": 177,
+  "name": "경영관 5층",
+  "sourceName": "경영관 5층",
+  "category": "BUILDING",
+  "aliases": [
+   "사회과학관·경영관 5층"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2361.0,
+   "y": 3204.0
+  },
+  "nodeId": 889,
+  "hint": null
+ },
+ {
+  "id": 178,
+  "name": "경영관 B156호",
+  "sourceName": "경영관 B156호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 B156",
+   "사회과학관·경영관 B156호",
+   "사회과학관·경영관 B156",
+   "B156"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": -1,
+  "position": {
+   "x": 2288.0,
+   "y": 3158.0
+  },
+  "nodeId": 851,
+  "hint": "경영관 B1층 서측 구역",
+  "roomNumber": "B156"
+ },
+ {
+  "id": 179,
+  "name": "경영관 B166호",
+  "sourceName": "경영관 B166호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 B166",
+   "사회과학관·경영관 B166호",
+   "사회과학관·경영관 B166",
+   "B166"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": -1,
+  "position": {
+   "x": 2282.0,
+   "y": 3132.0
+  },
+  "nodeId": 851,
+  "hint": "경영관 B1층 북서측 세미나실",
+  "roomNumber": "B166"
+ },
+ {
+  "id": 180,
+  "name": "경영관 B173호",
+  "sourceName": "경영관 B173호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 B173",
+   "사회과학관·경영관 B173호",
+   "사회과학관·경영관 B173",
+   "B173"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": -1,
+  "position": {
+   "x": 2365.0,
+   "y": 3152.0
+  },
+  "nodeId": 850,
+  "hint": "경영관 B1층 계단 옆 대형실",
+  "roomNumber": "B173"
+ },
+ {
+  "id": 181,
+  "name": "경영관 B184호",
+  "sourceName": "경영관 B184호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 B184",
+   "사회과학관·경영관 B184호",
+   "사회과학관·경영관 B184",
+   "B184"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": -1,
+  "position": {
+   "x": 2358.0,
+   "y": 3288.0
+  },
+  "nodeId": 852,
+  "hint": "경영관 B1층 남단 소회의실",
+  "roomNumber": "B184"
+ },
+ {
+  "id": 182,
+  "name": "경영관 B188호",
+  "sourceName": "경영관 B188호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 B188",
+   "사회과학관·경영관 B188호",
+   "사회과학관·경영관 B188",
+   "B188"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": -1,
+  "position": {
+   "x": 2318.0,
+   "y": 3298.0
+  },
+  "nodeId": 852,
+  "hint": "경영관 B1층 남단 안쪽",
+  "roomNumber": "B188"
+ },
+ {
+  "id": 183,
+  "name": "경영관 B191호",
+  "sourceName": "경영관 B191호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 B191",
+   "사회과학관·경영관 B191호",
+   "사회과학관·경영관 B191",
+   "B191"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": -1,
+  "position": {
+   "x": 2342.0,
+   "y": 3245.0
+  },
+  "nodeId": 852,
+  "hint": "경영관 B1층 중앙 대형홀",
+  "roomNumber": "B191"
+ },
+ {
+  "id": 184,
+  "name": "경영관 156호",
+  "sourceName": "경영관 156호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 156",
+   "사회과학관·경영관 156호",
+   "사회과학관·경영관 156",
+   "156"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 1,
+  "position": {
+   "x": 2318.0,
+   "y": 3158.0
+  },
+  "nodeId": 859,
+  "hint": "경영관 1층 화장실 아래쪽",
+  "roomNumber": "156"
+ },
+ {
+  "id": 185,
+  "name": "경영관 174호",
+  "sourceName": "경영관 174호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 174",
+   "사회과학관·경영관 174호",
+   "사회과학관·경영관 174",
+   "174"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 1,
+  "position": {
+   "x": 2372.0,
+   "y": 3162.0
+  },
+  "nodeId": 860,
+  "hint": "경영관 1층 계단 옆 대형강의실",
+  "roomNumber": "174"
+ },
+ {
+  "id": 186,
+  "name": "경영관 191호",
+  "sourceName": "경영관 191호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 191",
+   "사회과학관·경영관 191호",
+   "사회과학관·경영관 191",
+   "191"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 1,
+  "position": {
+   "x": 2355.0,
+   "y": 3265.0
+  },
+  "nodeId": 862,
+  "hint": "경영관 1층 남측 대형홀",
+  "roomNumber": "191"
+ },
+ {
+  "id": 187,
+  "name": "경영관 192호",
+  "sourceName": "경영관 192호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 192",
+   "사회과학관·경영관 192호",
+   "사회과학관·경영관 192",
+   "192"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 1,
+  "position": {
+   "x": 2338.0,
+   "y": 3222.0
+  },
+  "nodeId": 862,
+  "hint": "경영관 1층 복도 남측 강의실",
+  "roomNumber": "192"
+ },
+ {
+  "id": 188,
+  "name": "경영관 198호",
+  "sourceName": "경영관 198호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 198",
+   "사회과학관·경영관 198호",
+   "사회과학관·경영관 198",
+   "198"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 1,
+  "position": {
+   "x": 2332.0,
+   "y": 3192.0
+  },
+  "nodeId": 860,
+  "hint": "경영관 1층 복도 중간 소형실",
+  "roomNumber": "198"
+ },
+ {
+  "id": 189,
+  "name": "경영관 256호",
+  "sourceName": "경영관 256호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 256",
+   "사회과학관·경영관 256호",
+   "사회과학관·경영관 256",
+   "256"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2316.0,
+   "y": 3164.0
+  },
+  "nodeId": 39,
+  "hint": "경영관 2층 주출입구 바로 옆",
+  "roomNumber": "256"
+ },
+ {
+  "id": 190,
+  "name": "경영관 262호",
+  "sourceName": "경영관 262호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 262",
+   "사회과학관·경영관 262호",
+   "사회과학관·경영관 262",
+   "262"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2285.0,
+   "y": 3155.0
+  },
+  "nodeId": 39,
+  "hint": "경영관 2층 서측 복도",
+  "roomNumber": "262"
+ },
+ {
+  "id": 191,
+  "name": "경영관 266호",
+  "sourceName": "경영관 266호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 266",
+   "사회과학관·경영관 266호",
+   "사회과학관·경영관 266",
+   "266"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2280.0,
+   "y": 3128.0
+  },
+  "nodeId": 39,
+  "hint": "경영관 2층 구름다리 연결부 인근",
+  "roomNumber": "266"
+ },
+ {
+  "id": 192,
+  "name": "경영관 275호",
+  "sourceName": "경영관 275호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 275",
+   "사회과학관·경영관 275호",
+   "사회과학관·경영관 275",
+   "275"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2374.0,
+   "y": 3158.0
+  },
+  "nodeId": 18,
+  "hint": "경영관 2층 중앙 계단 옆 강의실",
+  "roomNumber": "275"
+ },
+ {
+  "id": 193,
+  "name": "경영관 279호",
+  "sourceName": "경영관 279호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 279",
+   "사회과학관·경영관 279호",
+   "사회과학관·경영관 279",
+   "279"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2366.0,
+   "y": 3238.0
+  },
+  "nodeId": 21,
+  "hint": "경영관 2층 남동측 코너실",
+  "roomNumber": "279"
+ },
+ {
+  "id": 194,
+  "name": "경영관 282호",
+  "sourceName": "경영관 282호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 282",
+   "사회과학관·경영관 282호",
+   "사회과학관·경영관 282",
+   "282"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2352.0,
+   "y": 3282.0
+  },
+  "nodeId": 21,
+  "hint": "경영관 2층 남단 외측 강의실",
+  "roomNumber": "282"
+ },
+ {
+  "id": 195,
+  "name": "경영관 290호",
+  "sourceName": "경영관 290호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 290",
+   "사회과학관·경영관 290호",
+   "사회과학관·경영관 290",
+   "290"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2315.0,
+   "y": 3292.0
+  },
+  "nodeId": 21,
+  "hint": "경영관 2층 쪽문 인근 강의실",
+  "roomNumber": "290"
+ },
+ {
+  "id": 196,
+  "name": "경영관 293호",
+  "sourceName": "경영관 293호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 293",
+   "사회과학관·경영관 293호",
+   "사회과학관·경영관 293",
+   "293"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2332.0,
+   "y": 3242.0
+  },
+  "nodeId": 21,
+  "hint": "경영관 2층 복도 내측 강의실",
+  "roomNumber": "293"
+ },
+ {
+  "id": 197,
+  "name": "경영관 296호",
+  "sourceName": "경영관 296호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 296",
+   "사회과학관·경영관 296호",
+   "사회과학관·경영관 296",
+   "296"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 2,
+  "position": {
+   "x": 2342.0,
+   "y": 3202.0
+  },
+  "nodeId": 18,
+  "hint": "경영관 2층 중앙 계단 맞은편",
+  "roomNumber": "296"
+ },
+ {
+  "id": 198,
+  "name": "경영관 356호",
+  "sourceName": "경영관 356호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 356",
+   "사회과학관·경영관 356호",
+   "사회과학관·경영관 356",
+   "356"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2316.0,
+   "y": 3164.0
+  },
+  "nodeId": 319,
+  "hint": "경영관 3층 화장실 아래쪽 강의실",
+  "roomNumber": "356"
+ },
+ {
+  "id": 199,
+  "name": "경영관 360호",
+  "sourceName": "경영관 360호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 360",
+   "사회과학관·경영관 360호",
+   "사회과학관·경영관 360",
+   "360"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2285.0,
+   "y": 3158.0
+  },
+  "nodeId": 319,
+  "hint": "경영관 3층 서측 강의실",
+  "roomNumber": "360"
+ },
+ {
+  "id": 200,
+  "name": "경영관 364호",
+  "sourceName": "경영관 364호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 364",
+   "사회과학관·경영관 364호",
+   "사회과학관·경영관 364",
+   "364"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2280.0,
+   "y": 3130.0
+  },
+  "nodeId": 319,
+  "hint": "경영관 3층 사과관 연결복도 옆",
+  "roomNumber": "364"
+ },
+ {
+  "id": 201,
+  "name": "경영관 374호",
+  "sourceName": "경영관 374호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 374",
+   "사회과학관·경영관 374호",
+   "사회과학관·경영관 374",
+   "374"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2374.0,
+   "y": 3155.0
+  },
+  "nodeId": 25,
+  "hint": "경영관 3층 중앙 계단 옆 강의실",
+  "roomNumber": "374"
+ },
+ {
+  "id": 202,
+  "name": "경영관 378호",
+  "sourceName": "경영관 378호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 378",
+   "사회과학관·경영관 378호",
+   "사회과학관·경영관 378",
+   "378"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2378.0,
+   "y": 3205.0
+  },
+  "nodeId": 25,
+  "hint": "경영관 3층 동측 외곽 강의실",
+  "roomNumber": "378"
+ },
+ {
+  "id": 203,
+  "name": "경영관 381호",
+  "sourceName": "경영관 381호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 381",
+   "사회과학관·경영관 381호",
+   "사회과학관·경영관 381",
+   "381"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2366.0,
+   "y": 3245.0
+  },
+  "nodeId": 29,
+  "hint": "경영관 3층 남동측 코너 강의실",
+  "roomNumber": "381"
+ },
+ {
+  "id": 204,
+  "name": "경영관 385호",
+  "sourceName": "경영관 385호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 385",
+   "사회과학관·경영관 385호",
+   "사회과학관·경영관 385",
+   "385"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2352.0,
+   "y": 3285.0
+  },
+  "nodeId": 29,
+  "hint": "경영관 3층 남단 외측 강의실",
+  "roomNumber": "385"
+ },
+ {
+  "id": 205,
+  "name": "경영관 387호",
+  "sourceName": "경영관 387호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 387",
+   "사회과학관·경영관 387호",
+   "사회과학관·경영관 387",
+   "387"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2316.0,
+   "y": 3292.0
+  },
+  "nodeId": 29,
+  "hint": "경영관 3층 쪽문 계단 인근 강의실",
+  "roomNumber": "387"
+ },
+ {
+  "id": 206,
+  "name": "경영관 393호",
+  "sourceName": "경영관 393호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 393",
+   "사회과학관·경영관 393호",
+   "사회과학관·경영관 393",
+   "393"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2332.0,
+   "y": 3245.0
+  },
+  "nodeId": 29,
+  "hint": "경영관 3층 남측 내측 강의실",
+  "roomNumber": "393"
+ },
+ {
+  "id": 207,
+  "name": "경영관 394호",
+  "sourceName": "경영관 394호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 394",
+   "사회과학관·경영관 394호",
+   "사회과학관·경영관 394",
+   "394"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2342.0,
+   "y": 3212.0
+  },
+  "nodeId": 25,
+  "hint": "경영관 3층 복도 중앙 내측 강의실",
+  "roomNumber": "394"
+ },
+ {
+  "id": 208,
+  "name": "경영관 397호",
+  "sourceName": "경영관 397호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 397",
+   "사회과학관·경영관 397호",
+   "사회과학관·경영관 397",
+   "397"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2348.0,
+   "y": 3186.0
+  },
+  "nodeId": 25,
+  "hint": "경영관 3층 중앙 계단 맞은편",
+  "roomNumber": "397"
+ },
+ {
+  "id": 209,
+  "name": "경영관 442호",
+  "sourceName": "경영관 442호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 442",
+   "사회과학관·경영관 442호",
+   "사회과학관·경영관 442",
+   "442"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2282.0,
+   "y": 3172.0
+  },
+  "nodeId": 871,
+  "hint": "경영관 4층 서측 끝 연구실",
+  "roomNumber": "442"
+ },
+ {
+  "id": 210,
+  "name": "경영관 456호",
+  "sourceName": "경영관 456호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 456",
+   "사회과학관·경영관 456호",
+   "사회과학관·경영관 456",
+   "456"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2316.0,
+   "y": 3158.0
+  },
+  "nodeId": 871,
+  "hint": "경영관 4층 화장실 아래 세미나실",
+  "roomNumber": "456"
+ },
+ {
+  "id": 211,
+  "name": "경영관 463호",
+  "sourceName": "경영관 463호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 463",
+   "사회과학관·경영관 463호",
+   "사회과학관·경영관 463",
+   "463"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2280.0,
+   "y": 3128.0
+  },
+  "nodeId": 871,
+  "hint": "경영관 4층 사과관 연결부 옆",
+  "roomNumber": "463"
+ },
+ {
+  "id": 212,
+  "name": "경영관 471호",
+  "sourceName": "경영관 471호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 471",
+   "사회과학관·경영관 471호",
+   "사회과학관·경영관 471",
+   "471"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2374.0,
+   "y": 3158.0
+  },
+  "nodeId": 872,
+  "hint": "경영관 4층 중앙 계단 옆 강의실",
+  "roomNumber": "471"
+ },
+ {
+  "id": 213,
+  "name": "경영관 479호",
+  "sourceName": "경영관 479호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 479",
+   "사회과학관·경영관 479호",
+   "사회과학관·경영관 479",
+   "479"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2366.0,
+   "y": 3238.0
+  },
+  "nodeId": 874,
+  "hint": "경영관 4층 남동측 코너 연구실",
+  "roomNumber": "479"
+ },
+ {
+  "id": 214,
+  "name": "경영관 485호",
+  "sourceName": "경영관 485호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 485",
+   "사회과학관·경영관 485호",
+   "사회과학관·경영관 485",
+   "485"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2286.0,
+   "y": 3302.0
+  },
+  "nodeId": 875,
+  "hint": "경영관 4층 남단 끝 연구실",
+  "roomNumber": "485"
+ },
+ {
+  "id": 215,
+  "name": "경영관 491호",
+  "sourceName": "경영관 491호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 491",
+   "사회과학관·경영관 491호",
+   "사회과학관·경영관 491",
+   "491"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2332.0,
+   "y": 3255.0
+  },
+  "nodeId": 874,
+  "hint": "경영관 4층 굴절 복도 내측",
+  "roomNumber": "491"
+ },
+ {
+  "id": 216,
+  "name": "경영관 495호",
+  "sourceName": "경영관 495호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 495",
+   "사회과학관·경영관 495호",
+   "사회과학관·경영관 495",
+   "495"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 4,
+  "position": {
+   "x": 2345.0,
+   "y": 3205.0
+  },
+  "nodeId": 872,
+  "hint": "경영관 4층 복도 중앙 연구실",
+  "roomNumber": "495"
+ },
+ {
+  "id": 217,
+  "name": "경영관 556호",
+  "sourceName": "경영관 556호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 556",
+   "사회과학관·경영관 556호",
+   "사회과학관·경영관 556",
+   "556"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2316.0,
+   "y": 3158.0
+  },
+  "nodeId": 883,
+  "hint": "경영관 5층 화장실 아래 연구실",
+  "roomNumber": "556"
+ },
+ {
+  "id": 218,
+  "name": "경영관 558호",
+  "sourceName": "경영관 558호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 558",
+   "사회과학관·경영관 558호",
+   "사회과학관·경영관 558",
+   "558"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2312.0,
+   "y": 3174.0
+  },
+  "nodeId": 883,
+  "hint": "경영관 5층 서측 내측 연구실",
+  "roomNumber": "558"
+ },
+ {
+  "id": 219,
+  "name": "경영관 560호",
+  "sourceName": "경영관 560호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 560",
+   "사회과학관·경영관 560호",
+   "사회과학관·경영관 560",
+   "560"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2284.0,
+   "y": 3164.0
+  },
+  "nodeId": 883,
+  "hint": "경영관 5층 서측 외곽 대형실",
+  "roomNumber": "560"
+ },
+ {
+  "id": 220,
+  "name": "경영관 566호",
+  "sourceName": "경영관 566호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 566",
+   "사회과학관·경영관 566호",
+   "사회과학관·경영관 566",
+   "566"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2280.0,
+   "y": 3130.0
+  },
+  "nodeId": 883,
+  "hint": "경영관 5층 북서측 대형실",
+  "roomNumber": "566"
+ },
+ {
+  "id": 221,
+  "name": "경영관 571호",
+  "sourceName": "경영관 571호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 571",
+   "사회과학관·경영관 571호",
+   "사회과학관·경영관 571",
+   "571"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2374.0,
+   "y": 3158.0
+  },
+  "nodeId": 884,
+  "hint": "경영관 5층 중앙 계단 옆 대형실",
+  "roomNumber": "571"
+ },
+ {
+  "id": 222,
+  "name": "경영관 579호",
+  "sourceName": "경영관 579호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 579",
+   "사회과학관·경영관 579호",
+   "사회과학관·경영관 579",
+   "579"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2366.0,
+   "y": 3238.0
+  },
+  "nodeId": 886,
+  "hint": "경영관 5층 남동측 코너 연구실",
+  "roomNumber": "579"
+ },
+ {
+  "id": 223,
+  "name": "경영관 585호",
+  "sourceName": "경영관 585호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 585",
+   "사회과학관·경영관 585호",
+   "사회과학관·경영관 585",
+   "585"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2286.0,
+   "y": 3302.0
+  },
+  "nodeId": 887,
+  "hint": "경영관 5층 남단 끝 연구실",
+  "roomNumber": "585"
+ },
+ {
+  "id": 224,
+  "name": "경영관 591호",
+  "sourceName": "경영관 591호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 591",
+   "사회과학관·경영관 591호",
+   "사회과학관·경영관 591",
+   "591"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2332.0,
+   "y": 3255.0
+  },
+  "nodeId": 886,
+  "hint": "경영관 5층 굴절 복도 내측",
+  "roomNumber": "591"
+ },
+ {
+  "id": 225,
+  "name": "경영관 595호",
+  "sourceName": "경영관 595호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "경영관 595",
+   "사회과학관·경영관 595호",
+   "사회과학관·경영관 595",
+   "595"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 5,
+  "position": {
+   "x": 2345.0,
+   "y": 3205.0
+  },
+  "nodeId": 884,
+  "hint": "경영관 5층 복도 중앙 연구실",
+  "roomNumber": "595"
+ },
+ {
+  "id": 226,
+  "name": "사회과학관 309호",
+  "sourceName": "사회과학관 309호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "사회과학관 309",
+   "사과관 309호",
+   "사과관 309",
+   "사회과학관·경영관 309호",
+   "309"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2232.0,
+   "y": 2975.0
+  },
+  "nodeId": 315,
+  "hint": "사회과학관 3층 엘리베이터 북측 강의실",
+  "roomNumber": "309"
+ },
+ {
+  "id": 227,
+  "name": "사회과학관 313호",
+  "sourceName": "사회과학관 313호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "사회과학관 313",
+   "사과관 313호",
+   "사과관 313",
+   "사회과학관·경영관 313호",
+   "313"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2258.0,
+   "y": 2912.0
+  },
+  "nodeId": 314,
+  "hint": "사회과학관 3층 복도 중간 강의실",
+  "roomNumber": "313"
+ },
+ {
+  "id": 228,
+  "name": "사회과학관 317호",
+  "sourceName": "사회과학관 317호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "사회과학관 317",
+   "사과관 317호",
+   "사과관 317",
+   "사회과학관·경영관 317호",
+   "317"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2282.0,
+   "y": 2848.0
+  },
+  "nodeId": 314,
+  "hint": "사회과학관 3층 북측 쪽문 계단 인근 강의실",
+  "roomNumber": "317"
+ },
+ {
+  "id": 229,
+  "name": "사회과학관 322호",
+  "sourceName": "사회과학관 322호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "사회과학관 322",
+   "사과관 322호",
+   "사과관 322",
+   "사회과학관·경영관 322호",
+   "322"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2306.0,
+   "y": 2852.0
+  },
+  "nodeId": 314,
+  "hint": "사회과학관 3층 북측 동편 강의실",
+  "roomNumber": "322"
+ },
+ {
+  "id": 230,
+  "name": "사회과학관 326호",
+  "sourceName": "사회과학관 326호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "사회과학관 326",
+   "사과관 326호",
+   "사과관 326",
+   "사회과학관·경영관 326호",
+   "326"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2284.0,
+   "y": 2916.0
+  },
+  "nodeId": 314,
+  "hint": "사회과학관 3층 복도 중간 동편 강의실",
+  "roomNumber": "326"
+ },
+ {
+  "id": 231,
+  "name": "사회과학관 329호",
+  "sourceName": "사회과학관 329호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "사회과학관 329",
+   "사과관 329호",
+   "사과관 329",
+   "사회과학관·경영관 329호",
+   "329"
+  ],
+  "buildingId": 9,
+  "buildingName": "사회과학관·경영관",
+  "floor": 3,
+  "position": {
+   "x": 2262.0,
+   "y": 2978.0
+  },
+  "nodeId": 315,
+  "hint": "사회과학관 3층 학사운영실 옆 강의실",
+  "roomNumber": "329"
+ },
+ {
+  "id": 232,
+  "name": "원흥관 5층",
+  "sourceName": "원흥관 5층",
+  "category": "BUILDING",
+  "aliases": [],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 953.0,
+   "y": 2405.0
+  },
+  "nodeId": 901,
+  "hint": null
+ },
+ {
+  "id": 233,
+  "name": "원흥관 F504호",
+  "sourceName": "원흥관 F504호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 F504",
+   "F504"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 992.0,
+   "y": 2438.0
+  },
+  "nodeId": 899,
+  "hint": "원흥관 5층 화장실 바로 아래 실습실",
+  "roomNumber": "F504"
+ },
+ {
+  "id": 234,
+  "name": "원흥관 505호",
+  "sourceName": "원흥관 505호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 505",
+   "505"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 986.0,
+   "y": 2468.0
+  },
+  "nodeId": 899,
+  "hint": "원흥관 5층 남측 날개 동편 실습실",
+  "roomNumber": "505"
+ },
+ {
+  "id": 235,
+  "name": "원흥관 508호",
+  "sourceName": "원흥관 508호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 508",
+   "508"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 978.0,
+   "y": 2502.0
+  },
+  "nodeId": 899,
+  "hint": "원흥관 5층 남측 날개 중간 실습실",
+  "roomNumber": "508"
+ },
+ {
+  "id": 236,
+  "name": "원흥관 509호",
+  "sourceName": "원흥관 509호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 509",
+   "509"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 970.0,
+   "y": 2536.0
+  },
+  "nodeId": 900,
+  "hint": "원흥관 5층 남측 날개 하단 실습실",
+  "roomNumber": "509"
+ },
+ {
+  "id": 237,
+  "name": "원흥관 512호",
+  "sourceName": "원흥관 512호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 512",
+   "512"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 960.0,
+   "y": 2568.0
+  },
+  "nodeId": 900,
+  "hint": "원흥관 5층 남측 끝 비상계단 옆 실습실",
+  "roomNumber": "512"
+ },
+ {
+  "id": 238,
+  "name": "원흥관 515호",
+  "sourceName": "원흥관 515호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 515",
+   "515"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 932.0,
+   "y": 2545.0
+  },
+  "nodeId": 900,
+  "hint": "원흥관 5층 남측 날개 서편 연구실",
+  "roomNumber": "515"
+ },
+ {
+  "id": 239,
+  "name": "원흥관 518호",
+  "sourceName": "원흥관 518호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 518",
+   "518"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 940.0,
+   "y": 2505.0
+  },
+  "nodeId": 899,
+  "hint": "원흥관 5층 남측 날개 서편 중간",
+  "roomNumber": "518"
+ },
+ {
+  "id": 240,
+  "name": "원흥관 521호",
+  "sourceName": "원흥관 521호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 521",
+   "521"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 948.0,
+   "y": 2465.0
+  },
+  "nodeId": 899,
+  "hint": "원흥관 5층 오른쪽 계단 남측",
+  "roomNumber": "521"
+ },
+ {
+  "id": 241,
+  "name": "원흥관 523호",
+  "sourceName": "원흥관 523호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 523",
+   "523"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 942.0,
+   "y": 2385.0
+  },
+  "nodeId": 896,
+  "hint": "원흥관 5층 엘리베이터 인근 연구실",
+  "roomNumber": "523"
+ },
+ {
+  "id": 242,
+  "name": "원흥관 527호",
+  "sourceName": "원흥관 527호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 527",
+   "527"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 912.0,
+   "y": 2358.0
+  },
+  "nodeId": 896,
+  "hint": "원흥관 5층 중앙 계단 서측 복도",
+  "roomNumber": "527"
+ },
+ {
+  "id": 243,
+  "name": "원흥관 530호",
+  "sourceName": "원흥관 530호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 530",
+   "530"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 882.0,
+   "y": 2332.0
+  },
+  "nodeId": 892,
+  "hint": "원흥관 5층 후문 계단 맞은편",
+  "roomNumber": "530"
+ },
+ {
+  "id": 244,
+  "name": "원흥관 535호",
+  "sourceName": "원흥관 535호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 535",
+   "535"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 818.0,
+   "y": 2278.0
+  },
+  "nodeId": 892,
+  "hint": "원흥관 5층 서측 복도 중간",
+  "roomNumber": "535"
+ },
+ {
+  "id": 245,
+  "name": "원흥관 537호",
+  "sourceName": "원흥관 537호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 537",
+   "537"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 782.0,
+   "y": 2248.0
+  },
+  "nodeId": 891,
+  "hint": "원흥관 5층 서측 끝 계단 옆",
+  "roomNumber": "537"
+ },
+ {
+  "id": 246,
+  "name": "원흥관 541호",
+  "sourceName": "원흥관 541호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 541",
+   "541"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 838.0,
+   "y": 2258.0
+  },
+  "nodeId": 892,
+  "hint": "원흥관 5층 본관 북동편 강의실",
+  "roomNumber": "541"
+ },
+ {
+  "id": 247,
+  "name": "원흥관 543호",
+  "sourceName": "원흥관 543호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 543",
+   "543"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 876.0,
+   "y": 2288.0
+  },
+  "nodeId": 892,
+  "hint": "원흥관 5층 본관 중앙 강의실",
+  "roomNumber": "543"
+ },
+ {
+  "id": 248,
+  "name": "원흥관 547호",
+  "sourceName": "원흥관 547호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 547",
+   "547"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 916.0,
+   "y": 2318.0
+  },
+  "nodeId": 896,
+  "hint": "원흥관 5층 엘리베이터 서측 옆 강의실",
+  "roomNumber": "547"
+ },
+ {
+  "id": 249,
+  "name": "원흥관 550호",
+  "sourceName": "원흥관 550호",
+  "category": "CLASSROOM",
+  "aliases": [
+   "원흥관 550",
+   "550"
+  ],
+  "buildingId": 12,
+  "buildingName": "원흥관",
+  "floor": 5,
+  "position": {
+   "x": 942.0,
+   "y": 2336.0
+  },
+  "nodeId": 896,
+  "hint": "원흥관 5층 엘리베이터 바로 옆 대형실",
+  "roomNumber": "550"
+ },
+ {
+  "id": 250,
+  "name": "신공학관 3101호 (강의실)",
+  "sourceName": "신공학관 3101호 (강의실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3101호",
+   "신공학관 3101",
+   "신공 3101호",
+   "신공 3101",
+   "강의실",
+   "3101"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 772.0,
+   "y": 2595.0
+  },
+  "nodeId": 380,
+  "hint": "3층 입구 계단 바로 옆 강의실",
+  "roomNumber": "3101"
+ },
+ {
+  "id": 251,
+  "name": "신공학관 3106호 (강의실)",
+  "sourceName": "신공학관 3106호 (강의실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3106호",
+   "신공학관 3106",
+   "신공 3106호",
+   "신공 3106",
+   "강의실",
+   "3106"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 812.0,
+   "y": 2610.0
+  },
+  "nodeId": 375,
+  "hint": "3층 전층 엘리베이터 북측 강의실",
+  "roomNumber": "3106"
+ },
+ {
+  "id": 252,
+  "name": "신공학관 3107호 (강의실)",
+  "sourceName": "신공학관 3107호 (강의실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3107호",
+   "신공학관 3107",
+   "신공 3107호",
+   "신공 3107",
+   "강의실",
+   "3107"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 848.0,
+   "y": 2620.0
+  },
+  "nodeId": 385,
+  "hint": "3층 전층 엘리베이터 정면 왼쪽 강의실",
+  "roomNumber": "3107"
+ },
+ {
+  "id": 253,
+  "name": "신공학관 3114호 (융합에너지신소재공학 실험실1)",
+  "sourceName": "신공학관 3114호 (융합에너지신소재공학 실험실1)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3114호",
+   "신공학관 3114",
+   "신공 3114호",
+   "신공 3114",
+   "융합에너지신소재공학 실험실1",
+   "3114"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 878.0,
+   "y": 2668.0
+  },
+  "nodeId": 374,
+  "hint": "3층 중앙 계단 동측 외곽",
+  "roomNumber": "3114"
+ },
+ {
+  "id": 254,
+  "name": "신공학관 3115호 (컴퓨터·AI학부 실습실5)",
+  "sourceName": "신공학관 3115호 (컴퓨터·AI학부 실습실5)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3115호",
+   "신공학관 3115",
+   "신공 3115호",
+   "신공 3115",
+   "컴퓨터·AI학부 실습실5",
+   "3115"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 862.0,
+   "y": 2722.0
+  },
+  "nodeId": 386,
+  "hint": "3층 화장실 맞은편 외곽 실습실",
+  "roomNumber": "3115"
+ },
+ {
+  "id": 255,
+  "name": "신공학관 3121호 (융합에너지신소재공학과 공용기기실)",
+  "sourceName": "신공학관 3121호 (융합에너지신소재공학과 공용기기실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3121호",
+   "신공학관 3121",
+   "신공 3121호",
+   "신공 3121",
+   "융합에너지신소재공학과 공용기기실",
+   "3121"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 840.0,
+   "y": 2775.0
+  },
+  "nodeId": 367,
+  "hint": "3층 남동측 코너 실험실",
+  "roomNumber": "3121"
+ },
+ {
+  "id": 256,
+  "name": "신공학관 3128호 (광전자재료실험실)",
+  "sourceName": "신공학관 3128호 (광전자재료실험실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3128호",
+   "신공학관 3128",
+   "신공 3128호",
+   "신공 3128",
+   "광전자재료실험실",
+   "3128"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 792.0,
+   "y": 2796.0
+  },
+  "nodeId": 365,
+  "hint": "3층 남측 외곽 복도",
+  "roomNumber": "3128"
+ },
+ {
+  "id": 257,
+  "name": "신공학관 3133호 (전자회로 실험실)",
+  "sourceName": "신공학관 3133호 (전자회로 실험실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3133호",
+   "신공학관 3133",
+   "신공 3133호",
+   "신공 3133",
+   "전자회로 실험실",
+   "3133"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 758.0,
+   "y": 2792.0
+  },
+  "nodeId": 368,
+  "hint": "3층 뒷엘리베이터 남측 복도",
+  "roomNumber": "3133"
+ },
+ {
+  "id": 258,
+  "name": "신공학관 3140호 (컴퓨터공학전공 학생회실)",
+  "sourceName": "신공학관 3140호 (컴퓨터공학전공 학생회실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3140호",
+   "신공학관 3140",
+   "신공 3140호",
+   "신공 3140",
+   "컴퓨터공학전공 학생회실",
+   "3140"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 682.0,
+   "y": 2772.0
+  },
+  "nodeId": 373,
+  "hint": "3층 뒷엘리베이터 서측 복도",
+  "roomNumber": "3140"
+ },
+ {
+  "id": 259,
+  "name": "신공학관 3142호 (기초설계 실습실)",
+  "sourceName": "신공학관 3142호 (기초설계 실습실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3142호",
+   "신공학관 3142",
+   "신공 3142호",
+   "신공 3142",
+   "기초설계 실습실",
+   "3142"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 686.0,
+   "y": 2722.0
+  },
+  "nodeId": 369,
+  "hint": "3층 서측 중앙 설계실습실",
+  "roomNumber": "3142"
+ },
+ {
+  "id": 260,
+  "name": "신공학관 3147호 (종합설계 실습실)",
+  "sourceName": "신공학관 3147호 (종합설계 실습실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3147호",
+   "신공학관 3147",
+   "신공 3147호",
+   "신공 3147",
+   "종합설계 실습실",
+   "3147"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 715.0,
+   "y": 2742.0
+  },
+  "nodeId": 373,
+  "hint": "3층 뒷엘리베이터 맞은편 실습실",
+  "roomNumber": "3147"
+ },
+ {
+  "id": 261,
+  "name": "신공학관 3153호 (전자전기회로 실습실)",
+  "sourceName": "신공학관 3153호 (전자전기회로 실습실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3153호",
+   "신공학관 3153",
+   "신공 3153호",
+   "신공 3153",
+   "전자전기회로 실습실",
+   "3153"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 722.0,
+   "y": 2668.0
+  },
+  "nodeId": 382,
+  "hint": "3층 서측 복도 중간",
+  "roomNumber": "3153"
+ },
+ {
+  "id": 262,
+  "name": "신공학관 3157호 (기초전자전기 실험실II)",
+  "sourceName": "신공학관 3157호 (기초전자전기 실험실II)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3157호",
+   "신공학관 3157",
+   "신공 3157호",
+   "신공 3157",
+   "기초전자전기 실험실II",
+   "3157"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 732.0,
+   "y": 2622.0
+  },
+  "nodeId": 382,
+  "hint": "3층 3층입구 안쪽 실습실",
+  "roomNumber": "3157"
+ },
+ {
+  "id": 263,
+  "name": "신공학관 3163호 (정보통신공학 실습실1)",
+  "sourceName": "신공학관 3163호 (정보통신공학 실습실1)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3163호",
+   "신공학관 3163",
+   "신공 3163호",
+   "신공 3163",
+   "정보통신공학 실습실1",
+   "3163"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 802.0,
+   "y": 2652.0
+  },
+  "nodeId": 375,
+  "hint": "3층 북측 중정 옆 내측 실습실",
+  "roomNumber": "3163"
+ },
+ {
+  "id": 264,
+  "name": "신공학관 3165호 (정보통신공학 실습실2)",
+  "sourceName": "신공학관 3165호 (정보통신공학 실습실2)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3165호",
+   "신공학관 3165",
+   "신공 3165호",
+   "신공 3165",
+   "정보통신공학 실습실2",
+   "3165"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 818.0,
+   "y": 2658.0
+  },
+  "nodeId": 375,
+  "hint": "3층 전층 엘리베이터 인근 내측",
+  "roomNumber": "3165"
+ },
+ {
+  "id": 265,
+  "name": "신공학관 3169호 (정보통신공학 자유 실습실)",
+  "sourceName": "신공학관 3169호 (정보통신공학 자유 실습실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3169호",
+   "신공학관 3169",
+   "신공 3169호",
+   "신공 3169",
+   "정보통신공학 자유 실습실",
+   "3169"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 812.0,
+   "y": 2698.0
+  },
+  "nodeId": 387,
+  "hint": "3층 화장실 맞은편 내측",
+  "roomNumber": "3169"
+ },
+ {
+  "id": 266,
+  "name": "신공학관 3173호 (컴퓨터·AI학부 알파실)",
+  "sourceName": "신공학관 3173호 (컴퓨터·AI학부 알파실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3173호",
+   "신공학관 3173",
+   "신공 3173호",
+   "신공 3173",
+   "컴퓨터·AI학부 알파실",
+   "3173"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 796.0,
+   "y": 2738.0
+  },
+  "nodeId": 387,
+  "hint": "3층 중정 남동측 알파실",
+  "roomNumber": "3173"
+ },
+ {
+  "id": 267,
+  "name": "신공학관 3182호 (컴퓨터·AI학부 실습실1)",
+  "sourceName": "신공학관 3182호 (컴퓨터·AI학부 실습실1)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3182호",
+   "신공학관 3182",
+   "신공 3182호",
+   "신공 3182",
+   "컴퓨터·AI학부 실습실1",
+   "3182"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 775.0,
+   "y": 2762.0
+  },
+  "nodeId": 365,
+  "hint": "3층 남측 내측 컴퓨터실습실",
+  "roomNumber": "3182"
+ },
+ {
+  "id": 268,
+  "name": "신공학관 3183호 (컴퓨터·AI학부 실습실2)",
+  "sourceName": "신공학관 3183호 (컴퓨터·AI학부 실습실2)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3183호",
+   "신공학관 3183",
+   "신공 3183호",
+   "신공 3183",
+   "컴퓨터·AI학부 실습실2",
+   "3183"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 755.0,
+   "y": 2758.0
+  },
+  "nodeId": 368,
+  "hint": "3층 뒷엘리베이터 인근 컴퓨터실습실",
+  "roomNumber": "3183"
+ },
+ {
+  "id": 269,
+  "name": "신공학관 3189호 (캡스톤 디자인실)",
+  "sourceName": "신공학관 3189호 (캡스톤 디자인실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3189호",
+   "신공학관 3189",
+   "신공 3189호",
+   "신공 3189",
+   "캡스톤 디자인실",
+   "3189"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 738.0,
+   "y": 2728.0
+  },
+  "nodeId": 371,
+  "hint": "3층 중정 서측 캡스톤실",
+  "roomNumber": "3189"
+ },
+ {
+  "id": 270,
+  "name": "신공학관 3193호 (설계 시뮬레이션 강의실)",
+  "sourceName": "신공학관 3193호 (설계 시뮬레이션 강의실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 3193호",
+   "신공학관 3193",
+   "신공 3193호",
+   "신공 3193",
+   "설계 시뮬레이션 강의실",
+   "3193"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 3,
+  "position": {
+   "x": 768.0,
+   "y": 2662.0
+  },
+  "nodeId": 380,
+  "hint": "3층 중정 북서측 강의실",
+  "roomNumber": "3193"
+ },
+ {
+  "id": 271,
+  "name": "신공학관 4105호 (컴퓨터·AI학부 실습실3)",
+  "sourceName": "신공학관 4105호 (컴퓨터·AI학부 실습실3)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4105호",
+   "신공학관 4105",
+   "신공 4105호",
+   "신공 4105",
+   "컴퓨터·AI학부 실습실3",
+   "4105"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 876.0,
+   "y": 2672.0
+  },
+  "nodeId": 401,
+  "hint": "4층 전층 엘리베이터 우측 외곽 실습실",
+  "roomNumber": "4105"
+ },
+ {
+  "id": 272,
+  "name": "신공학관 4109호 (모바일 응용 실습실)",
+  "sourceName": "신공학관 4109호 (모바일 응용 실습실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4109호",
+   "신공학관 4109",
+   "신공 4109호",
+   "신공 4109",
+   "모바일 응용 실습실",
+   "4109"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 862.0,
+   "y": 2724.0
+  },
+  "nodeId": 408,
+  "hint": "4층 화장실 맞은편 외곽 실습실",
+  "roomNumber": "4109"
+ },
+ {
+  "id": 273,
+  "name": "신공학관 4115호 (초지능 연구실)",
+  "sourceName": "신공학관 4115호 (초지능 연구실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4115호",
+   "신공학관 4115",
+   "신공 4115호",
+   "신공 4115",
+   "초지능 연구실",
+   "4115"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 782.0,
+   "y": 2802.0
+  },
+  "nodeId": 393,
+  "hint": "4층 남측 외곽 연구실",
+  "roomNumber": "4115"
+ },
+ {
+  "id": 274,
+  "name": "신공학관 4127호 (전기기계 실습실)",
+  "sourceName": "신공학관 4127호 (전기기계 실습실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4127호",
+   "신공학관 4127",
+   "신공 4127호",
+   "신공 4127",
+   "전기기계 실습실",
+   "4127"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 795.0,
+   "y": 2736.0
+  },
+  "nodeId": 409,
+  "hint": "4층 화장실 건너편 내측 실습실",
+  "roomNumber": "4127"
+ },
+ {
+  "id": 275,
+  "name": "신공학관 4133호 (기초전자전기 실험실I)",
+  "sourceName": "신공학관 4133호 (기초전자전기 실험실I)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4133호",
+   "신공학관 4133",
+   "신공 4133호",
+   "신공 4133",
+   "기초전자전기 실험실I",
+   "4133"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 812.0,
+   "y": 2695.0
+  },
+  "nodeId": 409,
+  "hint": "4층 전층 엘리베이터 남서측 내측",
+  "roomNumber": "4133"
+ },
+ {
+  "id": 276,
+  "name": "신공학관 4137호 (컴퓨터·AI학부 하이브리드실습실)",
+  "sourceName": "신공학관 4137호 (컴퓨터·AI학부 하이브리드실습실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4137호",
+   "신공학관 4137",
+   "신공 4137호",
+   "신공 4137",
+   "컴퓨터·AI학부 하이브리드실습실",
+   "4137"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 802.0,
+   "y": 2655.0
+  },
+  "nodeId": 402,
+  "hint": "4층 북측 내측 하이브리드실습실",
+  "roomNumber": "4137"
+ },
+ {
+  "id": 277,
+  "name": "신공학관 4139호 (방송실)",
+  "sourceName": "신공학관 4139호 (방송실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4139호",
+   "신공학관 4139",
+   "신공 4139호",
+   "신공 4139",
+   "방송실",
+   "4139"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 762.0,
+   "y": 2602.0
+  },
+  "nodeId": 405,
+  "hint": "4층 입구 계단 문 옆",
+  "roomNumber": "4139"
+ },
+ {
+  "id": 278,
+  "name": "신공학관 4142호 (대강당)",
+  "sourceName": "신공학관 4142호 (대강당)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4142호",
+   "신공학관 4142",
+   "신공 4142호",
+   "신공 4142",
+   "대강당",
+   "4142"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 805.0,
+   "y": 2612.0
+  },
+  "nodeId": 402,
+  "hint": "4층 전층 엘리베이터에서 좌측 복도 대형 강당",
+  "roomNumber": "4142"
+ },
+ {
+  "id": 279,
+  "name": "신공학관 4147호 (강의실)",
+  "sourceName": "신공학관 4147호 (강의실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4147호",
+   "신공학관 4147",
+   "신공 4147호",
+   "신공 4147",
+   "강의실",
+   "4147"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 852.0,
+   "y": 2624.0
+  },
+  "nodeId": 407,
+  "hint": "4층 전층 엘리베이터 바로 앞 강의실",
+  "roomNumber": "4147"
+ },
+ {
+  "id": 280,
+  "name": "신공학관 4159호 (컴퓨터·AI학부 세미나실1)",
+  "sourceName": "신공학관 4159호 (컴퓨터·AI학부 세미나실1)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4159호",
+   "신공학관 4159",
+   "신공 4159호",
+   "신공 4159",
+   "컴퓨터·AI학부 세미나실1",
+   "4159"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 776.0,
+   "y": 2762.0
+  },
+  "nodeId": 395,
+  "hint": "4층 남측 내측 세미나실",
+  "roomNumber": "4159"
+ },
+ {
+  "id": 281,
+  "name": "신공학관 4161호 (종합설계 실습실)",
+  "sourceName": "신공학관 4161호 (종합설계 실습실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4161호",
+   "신공학관 4161",
+   "신공 4161호",
+   "신공 4161",
+   "종합설계 실습실",
+   "4161"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 742.0,
+   "y": 2748.0
+  },
+  "nodeId": 391,
+  "hint": "4층 뒷엘리베이터 인근 종합설계실",
+  "roomNumber": "4161"
+ },
+ {
+  "id": 282,
+  "name": "신공학관 4162호 (바람길 휴게공간)",
+  "sourceName": "신공학관 4162호 (바람길 휴게공간)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 4162호",
+   "신공학관 4162",
+   "신공 4162호",
+   "신공 4162",
+   "바람길 휴게공간",
+   "4162"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 4,
+  "position": {
+   "x": 734.0,
+   "y": 2729.0
+  },
+  "nodeId": 400,
+  "hint": "4층 서측 바람길 야외 휴게통로",
+  "roomNumber": "4162"
+ },
+ {
+  "id": 283,
+  "name": "신공학관 9101호 (미래캠퍼스 추진단)",
+  "sourceName": "신공학관 9101호 (미래캠퍼스 추진단)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9101호",
+   "신공학관 9101",
+   "신공 9101호",
+   "신공 9101",
+   "미래캠퍼스 추진단",
+   "9101"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 876.0,
+   "y": 2622.0
+  },
+  "nodeId": 457,
+  "hint": "9층 출입구 바로 옆",
+  "roomNumber": "9101"
+ },
+ {
+  "id": 284,
+  "name": "신공학관 9103호 (공과대학·AI융합대학 교강사실)",
+  "sourceName": "신공학관 9103호 (공과대학·AI융합대학 교강사실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9103호",
+   "신공학관 9103",
+   "신공 9103호",
+   "신공 9103",
+   "공과대학·AI융합대학 교강사실",
+   "9103"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 876.0,
+   "y": 2642.0
+  },
+  "nodeId": 460,
+  "hint": "9층 전층 엘리베이터 앞",
+  "roomNumber": "9103"
+ },
+ {
+  "id": 285,
+  "name": "신공학관 9105호 (글로벌 학생팀 상담실)",
+  "sourceName": "신공학관 9105호 (글로벌 학생팀 상담실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9105호",
+   "신공학관 9105",
+   "신공 9105호",
+   "신공 9105",
+   "글로벌 학생팀 상담실",
+   "9105"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 872.0,
+   "y": 2678.0
+  },
+  "nodeId": 442,
+  "hint": "9층 중앙 계단 옆",
+  "roomNumber": "9105"
+ },
+ {
+  "id": 286,
+  "name": "신공학관 9112호 (공용기기원 행정실)",
+  "sourceName": "신공학관 9112호 (공용기기원 행정실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9112호",
+   "신공학관 9112",
+   "신공 9112호",
+   "신공 9112",
+   "공용기기원 행정실",
+   "9112"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 836.0,
+   "y": 2778.0
+  },
+  "nodeId": 443,
+  "hint": "9층 남동측 코너",
+  "roomNumber": "9112"
+ },
+ {
+  "id": 287,
+  "name": "신공학관 9120호 (자율기술연구센터)",
+  "sourceName": "신공학관 9120호 (자율기술연구센터)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9120호",
+   "신공학관 9120",
+   "신공 9120호",
+   "신공 9120",
+   "자율기술연구센터",
+   "9120"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 705.0,
+   "y": 2782.0
+  },
+  "nodeId": 450,
+  "hint": "9층 뒷엘리베이터 남측",
+  "roomNumber": "9120"
+ },
+ {
+  "id": 288,
+  "name": "신공학관 9127호 (미래전지융합공학과 A.I연구실)",
+  "sourceName": "신공학관 9127호 (미래전지융합공학과 A.I연구실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9127호",
+   "신공학관 9127",
+   "신공 9127호",
+   "신공 9127",
+   "미래전지융합공학과 A.I연구실",
+   "9127"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 782.0,
+   "y": 2748.0
+  },
+  "nodeId": 446,
+  "hint": "9층 남측 내측 연구실",
+  "roomNumber": "9127"
+ },
+ {
+  "id": 289,
+  "name": "신공학관 9129호 (공학교육혁신센터)",
+  "sourceName": "신공학관 9129호 (공학교육혁신센터)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9129호",
+   "신공학관 9129",
+   "신공 9129호",
+   "신공 9129",
+   "공학교육혁신센터",
+   "9129"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 802.0,
+   "y": 2715.0
+  },
+  "nodeId": 462,
+  "hint": "9층 화장실 맞은편 내측",
+  "roomNumber": "9129"
+ },
+ {
+  "id": 290,
+  "name": "신공학관 9134호 (글로벌 교류팀)",
+  "sourceName": "신공학관 9134호 (글로벌 교류팀)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9134호",
+   "신공학관 9134",
+   "신공 9134호",
+   "신공 9134",
+   "글로벌 교류팀",
+   "9134"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 826.0,
+   "y": 2652.0
+  },
+  "nodeId": 455,
+  "hint": "9층 9층전용 엘리베이터 맞은편",
+  "roomNumber": "9134"
+ },
+ {
+  "id": 291,
+  "name": "신공학관 9139호 (글로벌 학생팀)",
+  "sourceName": "신공학관 9139호 (글로벌 학생팀)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9139호",
+   "신공학관 9139",
+   "신공 9139호",
+   "신공 9139",
+   "글로벌 학생팀",
+   "9139"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 848.0,
+   "y": 2626.0
+  },
+  "nodeId": 457,
+  "hint": "9층 출입구 맞은편",
+  "roomNumber": "9139"
+ },
+ {
+  "id": 292,
+  "name": "신공학관 9152호 (산업기술연구원 사무실)",
+  "sourceName": "신공학관 9152호 (산업기술연구원 사무실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9152호",
+   "신공학관 9152",
+   "신공 9152호",
+   "신공 9152",
+   "산업기술연구원 사무실",
+   "9152"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 798.0,
+   "y": 2785.0
+  },
+  "nodeId": 444,
+  "hint": "9층 남측 중앙 연구실",
+  "roomNumber": "9152"
+ },
+ {
+  "id": 293,
+  "name": "신공학관 9154호 (전자전기공학 세미나실3)",
+  "sourceName": "신공학관 9154호 (전자전기공학 세미나실3)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9154호",
+   "신공학관 9154",
+   "신공 9154호",
+   "신공 9154",
+   "전자전기공학 세미나실3",
+   "9154"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 748.0,
+   "y": 2758.0
+  },
+  "nodeId": 447,
+  "hint": "9층 뒷엘리베이터 동측 세미나실",
+  "roomNumber": "9154"
+ },
+ {
+  "id": 294,
+  "name": "신공학관 9155호 (전자전기공학 세미나실4)",
+  "sourceName": "신공학관 9155호 (전자전기공학 세미나실4)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9155호",
+   "신공학관 9155",
+   "신공 9155호",
+   "신공 9155",
+   "전자전기공학 세미나실4",
+   "9155"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 726.0,
+   "y": 2756.0
+  },
+  "nodeId": 448,
+  "hint": "9층 뒷엘리베이터 앞 세미나실",
+  "roomNumber": "9155"
+ },
+ {
+  "id": 295,
+  "name": "신공학관 9157호 (나노공정 및 물성연구실)",
+  "sourceName": "신공학관 9157호 (나노공정 및 물성연구실)",
+  "category": "CLASSROOM",
+  "aliases": [
+   "신공학관 9157호",
+   "신공학관 9157",
+   "신공 9157호",
+   "신공 9157",
+   "나노공정 및 물성연구실",
+   "9157"
+  ],
+  "buildingId": 11,
+  "buildingName": "신공학관",
+  "floor": 9,
+  "position": {
+   "x": 710.0,
+   "y": 2752.0
+  },
+  "nodeId": 453,
+  "hint": "9층 뒷엘리베이터 바로 옆",
+  "roomNumber": "9157"
  }
 ]

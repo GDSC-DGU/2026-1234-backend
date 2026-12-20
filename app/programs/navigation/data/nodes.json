@@ -1314,7 +1314,7 @@
   "sourceName": "만해관 2층 입구 안",
   "x": 1671.0,
   "y": 2866.0,
-  "floor": 1,
+  "floor": 2,
   "buildingId": 7,
   "showDetail": false,
   "isHub": false
@@ -3134,7 +3134,7 @@
   "sourceName": "사회과학관 3층 쪽문 계단 앞",
   "x": 2298.0,
   "y": 2812.0,
-  "floor": 2,
+  "floor": 3,
   "buildingId": 9,
   "showDetail": false,
   "isHub": false
@@ -7254,7 +7254,7 @@
   "sourceName": "혜화관 3층 계단",
   "x": 1981.0,
   "y": 2922.0,
-  "floor": 4,
+  "floor": 3,
   "buildingId": 21,
   "showDetail": false,
   "isHub": false
@@ -7508,5 +7508,1505 @@
   "buildingId": null,
   "showDetail": false,
   "isHub": false
+ },
+ {
+  "id": 752,
+  "sourceName": "혜화관 1층 서측 비상계단",
+  "x": 1926.0,
+  "y": 3090.0,
+  "floor": 1,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 753,
+  "sourceName": "혜화관 1층 남서 복도",
+  "x": 1948.0,
+  "y": 3042.0,
+  "floor": 1,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 754,
+  "sourceName": "혜화관 1층 남측 복도",
+  "x": 1966.0,
+  "y": 2992.0,
+  "floor": 1,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 755,
+  "sourceName": "혜화관 1층 북측 복도",
+  "x": 2010.0,
+  "y": 2852.0,
+  "floor": 1,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 756,
+  "sourceName": "혜화관 1층 동측 계단",
+  "x": 2012.0,
+  "y": 2772.0,
+  "floor": 1,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 757,
+  "sourceName": "혜화관 1층 북동 복도 끝",
+  "x": 2036.0,
+  "y": 2742.0,
+  "floor": 1,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 758,
+  "sourceName": "혜화관 2층 서측 비상계단",
+  "x": 1926.0,
+  "y": 3090.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 759,
+  "sourceName": "혜화관 2층 남서 복도",
+  "x": 1948.0,
+  "y": 3042.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 760,
+  "sourceName": "혜화관 2층 남측 복도",
+  "x": 1966.0,
+  "y": 2992.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 761,
+  "sourceName": "혜화관 2층 북측 복도",
+  "x": 2010.0,
+  "y": 2852.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 762,
+  "sourceName": "혜화관 2층 동측 계단",
+  "x": 2012.0,
+  "y": 2772.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 763,
+  "sourceName": "혜화관 2층 북동 복도 끝",
+  "x": 2036.0,
+  "y": 2742.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 764,
+  "sourceName": "혜화관 2층 엘베",
+  "x": 1952.0,
+  "y": 2955.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 765,
+  "sourceName": "혜화관 2층 엘베 앞",
+  "x": 1974.0,
+  "y": 2958.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 766,
+  "sourceName": "혜화관 2층 계단",
+  "x": 1981.0,
+  "y": 2922.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 767,
+  "sourceName": "혜화관 2층 중앙 복도",
+  "x": 1992.0,
+  "y": 2926.0,
+  "floor": 2,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 768,
+  "sourceName": "혜화관 2층",
+  "x": 1993.0,
+  "y": 2884.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 769,
+  "sourceName": "혜화관 3층 서측 비상계단",
+  "x": 1926.0,
+  "y": 3090.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 770,
+  "sourceName": "혜화관 3층 남서 복도",
+  "x": 1948.0,
+  "y": 3042.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 771,
+  "sourceName": "혜화관 3층 남측 복도",
+  "x": 1966.0,
+  "y": 2992.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 772,
+  "sourceName": "혜화관 3층 북측 복도",
+  "x": 2010.0,
+  "y": 2852.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 773,
+  "sourceName": "혜화관 3층 동측 계단",
+  "x": 2012.0,
+  "y": 2772.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 774,
+  "sourceName": "혜화관 3층 북동 복도 끝",
+  "x": 2036.0,
+  "y": 2742.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 775,
+  "sourceName": "혜화관 3층 엘베",
+  "x": 1952.0,
+  "y": 2955.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 776,
+  "sourceName": "혜화관 3층 엘베 앞",
+  "x": 1974.0,
+  "y": 2958.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 777,
+  "sourceName": "혜화관 3층 중앙 복도",
+  "x": 1992.0,
+  "y": 2926.0,
+  "floor": 3,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 778,
+  "sourceName": "혜화관 3층",
+  "x": 1993.0,
+  "y": 2884.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 779,
+  "sourceName": "혜화관 4층 서측 비상계단",
+  "x": 1926.0,
+  "y": 3090.0,
+  "floor": 4,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 780,
+  "sourceName": "혜화관 4층 남서 복도",
+  "x": 1948.0,
+  "y": 3042.0,
+  "floor": 4,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 781,
+  "sourceName": "혜화관 4층 남측 복도",
+  "x": 1966.0,
+  "y": 2992.0,
+  "floor": 4,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 782,
+  "sourceName": "혜화관 4층 북측 복도",
+  "x": 2010.0,
+  "y": 2852.0,
+  "floor": 4,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 783,
+  "sourceName": "혜화관 4층 동측 계단",
+  "x": 2012.0,
+  "y": 2772.0,
+  "floor": 4,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 784,
+  "sourceName": "혜화관 4층 북동 복도 끝",
+  "x": 2036.0,
+  "y": 2742.0,
+  "floor": 4,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 785,
+  "sourceName": "혜화관 5층 서측 비상계단",
+  "x": 1926.0,
+  "y": 3090.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 786,
+  "sourceName": "혜화관 5층 남서 복도",
+  "x": 1948.0,
+  "y": 3042.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 787,
+  "sourceName": "혜화관 5층 남측 복도",
+  "x": 1966.0,
+  "y": 2992.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 788,
+  "sourceName": "혜화관 5층 북측 복도",
+  "x": 2010.0,
+  "y": 2852.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 789,
+  "sourceName": "혜화관 5층 동측 계단",
+  "x": 2012.0,
+  "y": 2772.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 790,
+  "sourceName": "혜화관 5층 북동 복도 끝",
+  "x": 2036.0,
+  "y": 2742.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 791,
+  "sourceName": "혜화관 5층 엘베",
+  "x": 1952.0,
+  "y": 2955.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 792,
+  "sourceName": "혜화관 5층 엘베 앞",
+  "x": 1974.0,
+  "y": 2958.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 793,
+  "sourceName": "혜화관 5층 계단",
+  "x": 1981.0,
+  "y": 2922.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 794,
+  "sourceName": "혜화관 5층 중앙 복도",
+  "x": 1992.0,
+  "y": 2926.0,
+  "floor": 5,
+  "buildingId": 21,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 795,
+  "sourceName": "혜화관 5층",
+  "x": 1993.0,
+  "y": 2884.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 796,
+  "sourceName": "법학관 1층 북측 계단",
+  "x": 1646.0,
+  "y": 2608.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 797,
+  "sourceName": "법학관 1층 북측 복도",
+  "x": 1652.0,
+  "y": 2652.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 798,
+  "sourceName": "법학관 1층 엘베",
+  "x": 1707.0,
+  "y": 2700.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 799,
+  "sourceName": "법학관 1층 대형강의동 앞",
+  "x": 1732.0,
+  "y": 2736.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 800,
+  "sourceName": "법학관 1층 중앙 계단",
+  "x": 1691.0,
+  "y": 2746.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 801,
+  "sourceName": "법학관 1층 남측 복도",
+  "x": 1622.0,
+  "y": 2786.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 802,
+  "sourceName": "법학관 1층 만해관 연결복도",
+  "x": 1676.0,
+  "y": 2796.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 803,
+  "sourceName": "법학관 1층 만해관 경계 계단",
+  "x": 1645.0,
+  "y": 2839.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 804,
+  "sourceName": "만해관 1층 중앙 계단",
+  "x": 1618.0,
+  "y": 2954.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 805,
+  "sourceName": "만해관 1층 남측 복도",
+  "x": 1598.0,
+  "y": 3022.0,
+  "floor": 1,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 806,
+  "sourceName": "법학관 1층",
+  "x": 1656.0,
+  "y": 2712.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 807,
+  "sourceName": "만해관 1층",
+  "x": 1624.0,
+  "y": 2910.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 808,
+  "sourceName": "법학관 2층 북측 계단",
+  "x": 1646.0,
+  "y": 2608.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 809,
+  "sourceName": "법학관 2층 북측 복도",
+  "x": 1652.0,
+  "y": 2652.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 810,
+  "sourceName": "법학관 2층 중앙 홀",
+  "x": 1656.0,
+  "y": 2712.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 811,
+  "sourceName": "법학관 2층 엘베",
+  "x": 1707.0,
+  "y": 2700.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 812,
+  "sourceName": "법학관 2층 대형강의동 앞",
+  "x": 1732.0,
+  "y": 2736.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 813,
+  "sourceName": "법학관 2층 중앙 계단",
+  "x": 1691.0,
+  "y": 2746.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 814,
+  "sourceName": "법학관 2층 남측 복도",
+  "x": 1622.0,
+  "y": 2786.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 815,
+  "sourceName": "법학관 2층 만해관 연결복도",
+  "x": 1676.0,
+  "y": 2796.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 816,
+  "sourceName": "법학관 2층 만해관 경계 계단",
+  "x": 1645.0,
+  "y": 2839.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 817,
+  "sourceName": "만해관 2층 중앙 계단",
+  "x": 1618.0,
+  "y": 2954.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 818,
+  "sourceName": "만해관 2층 남측 복도",
+  "x": 1598.0,
+  "y": 3022.0,
+  "floor": 2,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 819,
+  "sourceName": "법학관 2층",
+  "x": 1656.0,
+  "y": 2712.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 820,
+  "sourceName": "만해관 2층",
+  "x": 1624.0,
+  "y": 2910.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 821,
+  "sourceName": "법학관 3층 북측 계단",
+  "x": 1646.0,
+  "y": 2608.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 822,
+  "sourceName": "법학관 3층 북측 복도",
+  "x": 1652.0,
+  "y": 2652.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 823,
+  "sourceName": "법학관 3층 중앙 홀",
+  "x": 1656.0,
+  "y": 2712.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 824,
+  "sourceName": "법학관 3층 엘베",
+  "x": 1707.0,
+  "y": 2700.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 825,
+  "sourceName": "법학관 3층 대형강의동 앞",
+  "x": 1732.0,
+  "y": 2736.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 826,
+  "sourceName": "법학관 3층 중앙 계단",
+  "x": 1691.0,
+  "y": 2746.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 827,
+  "sourceName": "법학관 3층 남측 복도",
+  "x": 1622.0,
+  "y": 2786.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 828,
+  "sourceName": "법학관 3층 만해관 연결복도",
+  "x": 1676.0,
+  "y": 2796.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 829,
+  "sourceName": "법학관 3층 만해관 경계 계단",
+  "x": 1645.0,
+  "y": 2839.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 830,
+  "sourceName": "만해관 3층 북측 홀",
+  "x": 1632.0,
+  "y": 2862.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 831,
+  "sourceName": "만해관 3층 중앙 계단",
+  "x": 1618.0,
+  "y": 2954.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 832,
+  "sourceName": "만해관 3층 남측 복도",
+  "x": 1598.0,
+  "y": 3022.0,
+  "floor": 3,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 833,
+  "sourceName": "법학관 3층",
+  "x": 1656.0,
+  "y": 2712.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 834,
+  "sourceName": "만해관 3층",
+  "x": 1624.0,
+  "y": 2910.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 835,
+  "sourceName": "법학관 4층 북측 계단",
+  "x": 1646.0,
+  "y": 2608.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 836,
+  "sourceName": "법학관 4층 북측 복도",
+  "x": 1652.0,
+  "y": 2652.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 837,
+  "sourceName": "법학관 4층 중앙 홀",
+  "x": 1656.0,
+  "y": 2712.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 838,
+  "sourceName": "법학관 4층 엘베",
+  "x": 1707.0,
+  "y": 2700.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 839,
+  "sourceName": "법학관 4층 대형강의동 앞",
+  "x": 1732.0,
+  "y": 2736.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 840,
+  "sourceName": "법학관 4층 중앙 계단",
+  "x": 1691.0,
+  "y": 2746.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 841,
+  "sourceName": "법학관 4층 남측 복도",
+  "x": 1622.0,
+  "y": 2786.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 842,
+  "sourceName": "법학관 4층 만해관 연결복도",
+  "x": 1676.0,
+  "y": 2796.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 843,
+  "sourceName": "법학관 4층 만해관 경계 계단",
+  "x": 1645.0,
+  "y": 2839.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 844,
+  "sourceName": "만해관 4층 북측 홀",
+  "x": 1632.0,
+  "y": 2862.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 845,
+  "sourceName": "만해관 4층 중앙 계단",
+  "x": 1618.0,
+  "y": 2954.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 846,
+  "sourceName": "만해관 4층 남측 복도",
+  "x": 1598.0,
+  "y": 3022.0,
+  "floor": 4,
+  "buildingId": 7,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 847,
+  "sourceName": "법학관 4층",
+  "x": 1656.0,
+  "y": 2712.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 848,
+  "sourceName": "만해관 4층",
+  "x": 1624.0,
+  "y": 2910.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 849,
+  "sourceName": "경영관 B1층 계단",
+  "x": 2382.0,
+  "y": 3180.0,
+  "floor": -1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 850,
+  "sourceName": "경영관 B1층 중앙 홀",
+  "x": 2362.0,
+  "y": 3172.0,
+  "floor": -1,
+  "buildingId": 9,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 851,
+  "sourceName": "경영관 B1층 북측 복도",
+  "x": 2310.0,
+  "y": 3142.0,
+  "floor": -1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 852,
+  "sourceName": "경영관 B1층 대강당 앞",
+  "x": 2338.0,
+  "y": 3272.0,
+  "floor": -1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 853,
+  "sourceName": "경영관 B1층",
+  "x": 2361.0,
+  "y": 3204.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 854,
+  "sourceName": "사회과학관 1층 쪽문 계단",
+  "x": 2309.0,
+  "y": 2808.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 855,
+  "sourceName": "사회과학관 1층 북측 복도",
+  "x": 2278.0,
+  "y": 2905.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 856,
+  "sourceName": "사회과학관 1층 중앙 복도",
+  "x": 2236.0,
+  "y": 3045.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 857,
+  "sourceName": "사회과학관 1층 엘베",
+  "x": 2272.0,
+  "y": 3030.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 858,
+  "sourceName": "사회과학관 1층 계단",
+  "x": 2250.0,
+  "y": 3069.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 859,
+  "sourceName": "사회과학관 경영관 1층 연결복도",
+  "x": 2338.0,
+  "y": 3115.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 860,
+  "sourceName": "경영관 1층 계단 앞",
+  "x": 2369.0,
+  "y": 3176.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 861,
+  "sourceName": "경영관 1층 계단",
+  "x": 2382.0,
+  "y": 3180.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 862,
+  "sourceName": "경영관 1층 남측 복도",
+  "x": 2338.0,
+  "y": 3274.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 863,
+  "sourceName": "경영관 1층 남서 복도 끝",
+  "x": 2272.0,
+  "y": 3296.0,
+  "floor": 1,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 864,
+  "sourceName": "사회과학관 1층",
+  "x": 2249.0,
+  "y": 2954.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 865,
+  "sourceName": "경영관 1층",
+  "x": 2361.0,
+  "y": 3204.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 866,
+  "sourceName": "사회과학관 4층 쪽문 계단",
+  "x": 2309.0,
+  "y": 2808.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 867,
+  "sourceName": "사회과학관 4층 북측 복도",
+  "x": 2278.0,
+  "y": 2905.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 868,
+  "sourceName": "사회과학관 4층 중앙 복도",
+  "x": 2236.0,
+  "y": 3045.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 869,
+  "sourceName": "사회과학관 4층 엘베",
+  "x": 2272.0,
+  "y": 3030.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 870,
+  "sourceName": "사회과학관 4층 계단",
+  "x": 2250.0,
+  "y": 3069.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 871,
+  "sourceName": "사회과학관 경영관 4층 연결복도",
+  "x": 2338.0,
+  "y": 3115.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 872,
+  "sourceName": "경영관 4층 계단 앞",
+  "x": 2369.0,
+  "y": 3176.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 873,
+  "sourceName": "경영관 4층 계단",
+  "x": 2382.0,
+  "y": 3180.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 874,
+  "sourceName": "경영관 4층 남측 복도",
+  "x": 2338.0,
+  "y": 3274.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 875,
+  "sourceName": "경영관 4층 남서 복도 끝",
+  "x": 2272.0,
+  "y": 3296.0,
+  "floor": 4,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 876,
+  "sourceName": "사회과학관 4층",
+  "x": 2249.0,
+  "y": 2954.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 877,
+  "sourceName": "경영관 4층",
+  "x": 2361.0,
+  "y": 3204.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 878,
+  "sourceName": "사회과학관 5층 쪽문 계단",
+  "x": 2309.0,
+  "y": 2808.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 879,
+  "sourceName": "사회과학관 5층 북측 복도",
+  "x": 2278.0,
+  "y": 2905.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 880,
+  "sourceName": "사회과학관 5층 중앙 복도",
+  "x": 2236.0,
+  "y": 3045.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 881,
+  "sourceName": "사회과학관 5층 엘베",
+  "x": 2272.0,
+  "y": 3030.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 882,
+  "sourceName": "사회과학관 5층 계단",
+  "x": 2250.0,
+  "y": 3069.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 883,
+  "sourceName": "사회과학관 경영관 5층 연결복도",
+  "x": 2338.0,
+  "y": 3115.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 884,
+  "sourceName": "경영관 5층 계단 앞",
+  "x": 2369.0,
+  "y": 3176.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 885,
+  "sourceName": "경영관 5층 계단",
+  "x": 2382.0,
+  "y": 3180.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 886,
+  "sourceName": "경영관 5층 남측 복도",
+  "x": 2338.0,
+  "y": 3274.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 887,
+  "sourceName": "경영관 5층 남서 복도 끝",
+  "x": 2272.0,
+  "y": 3296.0,
+  "floor": 5,
+  "buildingId": 9,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 888,
+  "sourceName": "사회과학관 5층",
+  "x": 2249.0,
+  "y": 2954.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 889,
+  "sourceName": "경영관 5층",
+  "x": 2361.0,
+  "y": 3204.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
+ },
+ {
+  "id": 890,
+  "sourceName": "원흥관 5층 쪽문 계단",
+  "x": 759.0,
+  "y": 2226.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 891,
+  "sourceName": "원흥관 5층 쪽문 계단 앞",
+  "x": 766.0,
+  "y": 2218.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 892,
+  "sourceName": "원흥관 5층 서측 복도",
+  "x": 886.0,
+  "y": 2312.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 893,
+  "sourceName": "원흥관 5층 후문 계단",
+  "x": 861.0,
+  "y": 2342.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 894,
+  "sourceName": "원흥관 5층 중앙 계단",
+  "x": 947.0,
+  "y": 2345.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 895,
+  "sourceName": "원흥관 5층 중앙 계단 앞",
+  "x": 968.0,
+  "y": 2362.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 896,
+  "sourceName": "원흥관 5층 중앙 홀",
+  "x": 960.0,
+  "y": 2371.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 897,
+  "sourceName": "원흥관 5층 엘베",
+  "x": 971.0,
+  "y": 2357.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 898,
+  "sourceName": "원흥관 5층 오른쪽 계단",
+  "x": 957.0,
+  "y": 2433.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 899,
+  "sourceName": "원흥관 5층 남측 날개 복도",
+  "x": 968.0,
+  "y": 2475.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": false,
+  "isHub": false
+ },
+ {
+  "id": 900,
+  "sourceName": "원흥관 5층 야외 계단문 안",
+  "x": 935.0,
+  "y": 2577.0,
+  "floor": 5,
+  "buildingId": 12,
+  "showDetail": true,
+  "isHub": false
+ },
+ {
+  "id": 901,
+  "sourceName": "원흥관 5층",
+  "x": 953.0,
+  "y": 2405.0,
+  "floor": 0,
+  "buildingId": null,
+  "showDetail": false,
+  "isHub": true
  }
 ]

@@ -33,10 +33,10 @@
         "floor": 7,
         "floorImageUrl": "/static/floor/shingong_7.png",
         "floorImageBounds": {
-          "x": 482,
-          "y": 2525,
-          "width": 436,
-          "height": 333
+          "x": 482.0,
+          "y": 2525.0,
+          "width": 436.0,
+          "height": 333.0
         },
         "isShortcut": false,
         "name": null,
@@ -60,10 +60,10 @@
         "floor": 9,
         "floorImageUrl": "/static/floor/shingong_9.png",
         "floorImageBounds": {
-          "x": 482,
-          "y": 2525,
-          "width": 436,
-          "height": 333
+          "x": 482.0,
+          "y": 2525.0,
+          "width": 436.0,
+          "height": 333.0
         },
         "isShortcut": false,
         "name": null,
@@ -264,7 +264,7 @@
       {
         "index": 6,
         "action": "WALK",
-        "text": "명진관 오른쪽 계단 아래까지 이동 (약 82초)",
+        "text": "우회전 후 명진관 오른쪽 계단 아래까지 이동 (약 82초)",
         "position": {
           "x": 1139.0,
           "y": 2712.0
@@ -312,7 +312,7 @@
       {
         "index": 10,
         "action": "WALK",
-        "text": "대운동장 입구까지 이동 (약 14초)",
+        "text": "좌회전 후 대운동장 입구까지 이동 (약 14초)",
         "position": {
           "x": 1556.0,
           "y": 3200.0

@@ -126,7 +126,7 @@ async def test_route_to_building_when_floor_has_no_data(
         "startTime": "18:00",
         "endTime": "19:00",
         "buildingName": "혜화관",
-        "roomNumber": "301",
+        "roomNumber": "601",
     }
     await client.post("/api/v1/timetables/me/courses", json=extra, headers=ALICE)
     set_now(kst(23, 17, 30))
@@ -134,7 +134,7 @@ async def test_route_to_building_when_floor_has_no_data(
     body = await get_next(client)
 
     assert body["next"]["location"]["precision"] == "BUILDING"
-    assert "3층 안내 데이터가 없어 혜화관까지 안내합니다" in body["message"]
+    assert "6층 안내 데이터가 없어 혜화관까지 안내합니다" in body["message"]
 
 
 async def test_during_class_uses_current_class(
@@ -168,7 +168,7 @@ async def test_route_from_previous_class_in_other_building(
 
     assert body["next"]["name"] == "교양"
     assert body["origin"]["placeName"] == "신공학관"
-    assert body["route"]["summary"]["to"]["name"] == "혜화관"
+    assert body["route"]["summary"]["to"]["name"] == "혜화관 3층"
     assert body["route"]["segments"]
     assert "신공학관에서 걸어서 약" in body["message"]
 

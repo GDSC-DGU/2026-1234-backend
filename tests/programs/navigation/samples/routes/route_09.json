@@ -24,7 +24,7 @@
       "totalKcal": 7.5,
       "floorChanges": 2,
       "usesRoad": false,
-      "usesShortcut": false,
+      "usesShortcut": true,
       "savedSeconds": null
     },
     "segments": [
@@ -35,8 +35,8 @@
         "floor": 0,
         "floorImageUrl": null,
         "floorImageBounds": null,
-        "isShortcut": false,
-        "name": null,
+        "isShortcut": true,
+        "name": "문화관-학술관 구름다리",
         "points": [
           {
             "nodeId": 712,
@@ -57,19 +57,41 @@
         "floor": 4,
         "floorImageUrl": "/static/floor/culture_4.png",
         "floorImageBounds": {
-          "x": 2297,
-          "y": 2582,
-          "width": 248,
-          "height": 510
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 248.0,
+          "height": 510.0
         },
-        "isShortcut": false,
-        "name": null,
+        "isShortcut": true,
+        "name": "문화관-학술관 구름다리",
         "points": [
           {
             "nodeId": 223,
             "x": 2503.0,
             "y": 2751.0
           },
+          {
+            "nodeId": 222,
+            "x": 2463.0,
+            "y": 2738.0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "indoor": true,
+        "buildingId": 6,
+        "floor": 4,
+        "floorImageUrl": "/static/floor/culture_4.png",
+        "floorImageBounds": {
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 248.0,
+          "height": 510.0
+        },
+        "isShortcut": false,
+        "name": null,
+        "points": [
           {
             "nodeId": 222,
             "x": 2463.0,
@@ -88,16 +110,16 @@
         ]
       },
       {
-        "index": 2,
+        "index": 3,
         "indoor": true,
         "buildingId": 6,
         "floor": 3,
         "floorImageUrl": "/static/floor/culture_3.png",
         "floorImageBounds": {
-          "x": 2297,
-          "y": 2582,
-          "width": 248,
-          "height": 510
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 248.0,
+          "height": 510.0
         },
         "isShortcut": false,
         "name": null,
@@ -121,6 +143,28 @@
             "nodeId": 211,
             "x": 2366.0,
             "y": 3032.0
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "indoor": true,
+        "buildingId": 6,
+        "floor": 3,
+        "floorImageUrl": "/static/floor/culture_3.png",
+        "floorImageBounds": {
+          "x": 2297.0,
+          "y": 2582.0,
+          "width": 248.0,
+          "height": 510.0
+        },
+        "isShortcut": true,
+        "name": "경영관-문화관 구름다리",
+        "points": [
+          {
+            "nodeId": 211,
+            "x": 2366.0,
+            "y": 3032.0
           },
           {
             "nodeId": 212,
@@ -130,14 +174,14 @@
         ]
       },
       {
-        "index": 3,
+        "index": 5,
         "indoor": false,
         "buildingId": null,
         "floor": 0,
         "floorImageUrl": null,
         "floorImageBounds": null,
-        "isShortcut": false,
-        "name": null,
+        "isShortcut": true,
+        "name": "경영관-문화관 구름다리",
         "points": [
           {
             "nodeId": 212,
@@ -152,19 +196,19 @@
         ]
       },
       {
-        "index": 4,
+        "index": 6,
         "indoor": true,
         "buildingId": 9,
         "floor": 2,
         "floorImageUrl": "/static/floor/social_business_2.png",
         "floorImageBounds": {
-          "x": 2145,
-          "y": 2775,
-          "width": 297,
-          "height": 566
+          "x": 2145.0,
+          "y": 2775.0,
+          "width": 297.0,
+          "height": 566.0
         },
-        "isShortcut": false,
-        "name": null,
+        "isShortcut": true,
+        "name": "경영관-문화관 구름다리",
         "points": [
           {
             "nodeId": 40,
@@ -195,7 +239,7 @@
       {
         "index": 1,
         "action": "WALK",
-        "text": "문화관 학술관 구름다리 입구까지 이동 (약 9초)",
+        "text": "★ 문화관-학술관 구름다리를 따라 문화관 학술관 구름다리 입구까지 이동 (약 9초)",
         "position": {
           "x": 2550.0,
           "y": 2761.0
@@ -219,12 +263,12 @@
       {
         "index": 3,
         "action": "WALK",
-        "text": "문화관 4층까지 이동 (약 17초)",
+        "text": "우회전 후 문화관 4층까지 이동 (약 17초)",
         "position": {
           "x": 2463.0,
           "y": 2738.0
         },
-        "segmentIndex": 1,
+        "segmentIndex": 2,
         "floor": 4,
         "seconds": 17
       },
@@ -236,55 +280,67 @@
           "x": 2427.0,
           "y": 2814.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 4,
         "seconds": 10
       },
       {
         "index": 5,
         "action": "WALK",
-        "text": "문화관 3층까지 이동 (약 49초)",
+        "text": "우회전 후 문화관 3층까지 이동 (약 42초)",
         "position": {
           "x": 2427.0,
           "y": 2814.0
         },
-        "segmentIndex": 2,
+        "segmentIndex": 3,
         "floor": 3,
-        "seconds": 49
+        "seconds": 42
       },
       {
         "index": 6,
+        "action": "WALK",
+        "text": "★ 경영관-문화관 구름다리를 따라 문화관 3층까지 이동 (약 6초)",
+        "position": {
+          "x": 2366.0,
+          "y": 3032.0
+        },
+        "segmentIndex": 4,
+        "floor": 3,
+        "seconds": 6
+      },
+      {
+        "index": 7,
         "action": "EXIT_BUILDING",
-        "text": "문화관 3층에서 밖으로 나가세요",
+        "text": "문화관 3층에서 경영관-문화관 구름다리 방향으로 나가세요",
         "position": {
           "x": 2354.0,
           "y": 3065.0
         },
-        "segmentIndex": 3,
+        "segmentIndex": 5,
         "floor": 3,
         "seconds": 7
       },
       {
-        "index": 7,
+        "index": 8,
         "action": "ENTER_BUILDING",
         "text": "사회과학관·경영관 2층으로 들어가세요",
         "position": {
           "x": 2350.0,
           "y": 3078.0
         },
-        "segmentIndex": 4,
+        "segmentIndex": 6,
         "floor": 0,
         "seconds": 7
       },
       {
-        "index": 8,
+        "index": 9,
         "action": "ARRIVE",
         "text": "도착: 경영관 2층",
         "position": {
           "x": 2338.0,
           "y": 3115.0
         },
-        "segmentIndex": 4,
+        "segmentIndex": 6,
         "floor": 2,
         "seconds": null
       }

@@ -69,8 +69,11 @@ async def test_building_detail_samples(client: AsyncClient) -> None:
 
 async def test_place_summaries_match_sample(client: AsyncClient) -> None:
     places = load_sample("places.json")["items"]
-    assert len(places) == 57
+    assert len(places) >= 290
 
     for place in places:
-        response = await client.get("/api/v1/places", params={"q": place["name"], "limit": 30})
+        response = await client.get(
+            "/api/v1/places",
+            params={"q": place["name"], "category": place["category"], "limit": 30},
+        )
         assert place in response.json()["items"], place["name"]
