@@ -123,3 +123,55 @@ def test_settings_parse_comma_lists_and_db_url() -> None:
     assert settings.admin_emails == ["admin@dgu.ac.kr", "b@dgu.ac.kr"]
     assert settings.database_url == "postgresql+asyncpg://u:p@host/db?ssl=require"
     assert Settings(database_url="").database_url.startswith("sqlite+aiosqlite")
+
+
+# ---- 회원 탈퇴 ----
+
+ALICE = auth("alice@dgu.ac.kr")
+BOB = auth("bob@dgu.ac.kr")
+COURSE = {"name": "인공지능", "day": "MON", "startTime": "15:00", "endTime": "17:00"}
+
+
+async def make_data(client: AsyncClient, headers: dict[str, str]) -> None:
+    conversation = (await client.post("/api/v1/conversations", json={}, headers=headers)).json()
+    sent = await client.post(
+        f"/api/v1/conversations/{conversation['id']}/messages",
+        json={"content": "안녕"},
+        headers=headers,
+    )
+    assert sent.status_code == 201
+    added = await client.post("/api/v1/timetables/me/courses", json=COURSE, headers=headers)
+    assert added.status_code == 201
+
+
+async def test_delete_me_removes_all_my_data(client: AsyncClient, settings: Settings) -> None:
+    settings.daily_message_limit = 5
+    old_id = (await client.get("/api/v1/users/me", headers=ALICE)).json()["id"]
+    await make_data(client, ALICE)
+    await make_data(client, BOB)
+
+    deleted = await client.delete("/api/v1/users/me", headers=ALICE)
+
+    assert deleted.status_code == 204
+    # 같은 Google 계정으로 다시 오면 새 사용자로 가입된다 (예전 데이터는 없다)
+    again = (await client.get("/api/v1/users/me", headers=ALICE)).json()
+    assert again["id"] != old_id
+    assert (await client.get("/api/v1/conversations", headers=ALICE)).json()["items"] == []
+    assert (await client.get("/api/v1/timetables/me", headers=ALICE)).json()["courses"] == []
+    conversation = (await client.post("/api/v1/conversations", json={}, headers=ALICE)).json()
+    sent = await client.post(
+        f"/api/v1/conversations/{conversation['id']}/messages",
+        json={"content": "다시 안녕"},
+        headers=ALICE,
+    )
+    assert sent.json()["remainingToday"] == 4  # 하루 사용량도 지워졌다
+
+    # 다른 사용자의 데이터는 그대로다
+    assert len((await client.get("/api/v1/conversations", headers=BOB)).json()["items"]) == 1
+    assert len((await client.get("/api/v1/timetables/me", headers=BOB)).json()["courses"]) == 1
+
+
+async def test_delete_me_requires_login(client: AsyncClient) -> None:
+    response = await client.delete("/api/v1/users/me")
+
+    assert response.status_code == 401

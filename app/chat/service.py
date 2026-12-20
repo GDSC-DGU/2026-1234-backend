@@ -100,12 +100,12 @@ async def remaining_today(session: AsyncSession, user: User, settings: Settings)
     return max(0, settings.daily_message_limit - used)
 
 
-async def _collect_cards(store: ResultStore, result_ids: list[str]) -> list[dict]:
+async def _collect_cards(store: ResultStore, result_ids: list[str], owner_id: int) -> list[dict]:
     cards = []
     for result_id in result_ids:
-        stored = await programs_service.get_ui_result(store, result_id)
+        stored = await programs_service.get_ui_result(store, result_id, owner_id)
         if stored is None:
-            logger.warning("skill 결과를 찾지 못했습니다 (만료 또는 다른 서버): %s", result_id)
+            logger.warning("skill 결과를 찾지 못했습니다 (만료 또는 다른 사용자): %s", result_id)
             continue
         cards.append(Card(tool_name=stored.tool_name, ui=stored.ui).model_dump(by_alias=True))
     return cards
@@ -165,7 +165,7 @@ async def send_message(
         user_id=user.id,
         role="assistant",
         content=reply.reply,
-        cards=await _collect_cards(store, reply.result_ids),
+        cards=await _collect_cards(store, reply.result_ids, user.id),
         created_at=now + timedelta(microseconds=1),
     )
     if conversation.title == DEFAULT_TITLE and not history:
@@ -178,3 +178,8 @@ async def send_message(
         assistant_message=to_message_response(assistant_message),
         remaining_today=max(0, settings.daily_message_limit - used),
     )
+
+
+async def delete_user_data(session: AsyncSession, user_id: int) -> None:
+    """회원 탈퇴: 대화 기록과 하루 사용량을 지운다 (커밋은 부른 쪽이 한다)."""
+    await repository.delete_user_data(session, user_id)

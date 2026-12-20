@@ -19,6 +19,16 @@ async def read_me(user: CurrentUser, settings: SettingsDep) -> UserResponse:
     return service.to_response(user, settings)
 
 
+@router.delete(
+    "/users/me",
+    status_code=status.HTTP_204_NO_CONTENT,
+    tags=["users"],
+    summary="회원 탈퇴 (내 대화·시간표 등 모든 데이터 삭제)",
+)
+async def delete_me(user: CurrentUser, session: SessionDep) -> None:
+    await service.delete_account(session, user)
+
+
 @router.get(
     "/admin/users",
     response_model=ItemsResponse[UserResponse],
