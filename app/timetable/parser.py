@@ -14,8 +14,8 @@
 - 번호 / 학수번호 / 교과목명 / 분반 / 이수구분 / 영역 / 학점 / 강의시간 / 강의실 / 교수 / 캠퍼스
 - 강의시간 칸: `월 9교시(17:00) ~ 10교시(18:25), 수 9.5교시(17:30) ~ 10.5교시(18:50)`,
   `화, 목 5교시(13:00) ~ 6교시(14:30)`. 괄호 안 시각을 시작·끝 시각으로 쓴다.
-- 강의실은 강의시간 바로 다음 칸이다.
-글자 안에 이런 강의시간 칸이 있으면 목록형, 없으면 격자형으로 본다.
+- 강의실은 머리글의 '강의실' 열, 머리글이 없으면 강의시간 바로 다음 칸이다.
+글자 안에 이런 강의시간 칸이나 강의시간 열이 있는 머리글이 있으면 목록형, 없으면 격자형으로 본다.
 """
 
 import csv
@@ -47,7 +47,22 @@ PERIOD_TIME = re.compile(
 )
 SECTION = re.compile(r"^\d{2,3}$")  # 분반: 01
 NUMBER = re.compile(r"^[\d.]+$")
+HANGUL = re.compile(r"[가-힣]")
+# 학수번호처럼 보이는 칸: 영문·숫자만, 공백 없음 (예: CSC4004, csc, RGC1001-01)
+CODE_LIKE = re.compile(r"^[A-Za-z][A-Za-z0-9-]{1,14}$")
 NAME_HEADERS = frozenset({"교과목명", "과목명", "교과목"})
+TIME_HEADERS = frozenset({"강의시간", "수업시간"})
+ROOM_HEADERS = frozenset({"강의실"})
+# 수강신청목록 머리글에 나오는 단어. 한 줄에 두 개 이상 있어야 머리글로 본다.
+HEADER_WORDS = (
+    NAME_HEADERS
+    | TIME_HEADERS
+    | ROOM_HEADERS
+    | frozenset(
+        {"번호", "학수번호", "분반", "이수구분", "영역", "학점", "교수", "교수명", "캠퍼스"}
+    )
+)
+SUMMARY_WORDS = frozenset({"합계", "총계", "소계"})
 
 
 @dataclass(frozen=True)
@@ -133,15 +148,23 @@ def parse_room(room: str | None) -> tuple[str | None, str | None, str | None]:
 
 def parse_pasted_timetable(text: str) -> ParseResult:
     result = ParseResult()
+    # (원래 줄 번호, 칸들). 경고의 줄 번호가 엑셀 행 번호와 맞도록 빈 줄을 빼기 전에 센다.
     rows = [
-        row for row in csv.reader(io.StringIO(text), delimiter="\t") if any(c.strip() for c in row)
+        (line_no, row)
+        for line_no, row in enumerate(csv.reader(io.StringIO(text), delimiter="\t"), start=1)
+        if any(c.strip() for c in row)
     ]
     if not rows:
         result.warnings.append("붙여넣은 내용이 비어 있습니다.")
         return result
 
-    if any(PERIOD_TIME.search(cell) for row in rows for cell in row):
+    if _looks_like_course_list(rows):
         _parse_course_list(rows, result)
+        if not result.courses and not result.warnings:
+            result.warnings.append(
+                "수강신청목록에서 수업 시간이 있는 과목을 찾지 못했습니다. "
+                "원격수업처럼 시간이 없는 과목은 시간표에 넣지 않습니다."
+            )
     else:
         _parse_grid(rows, result)
 
@@ -153,46 +176,114 @@ def parse_pasted_timetable(text: str) -> ParseResult:
     return result
 
 
+def _normalize_header(cell: str) -> str:
+    return cell.replace(" ", "")
+
+
+def _header_columns(cells: list[str]) -> dict[str, int] | None:
+    """수강신청목록 머리글이면 열 위치({"name", "time", "room"} 중 있는 것)를 돌려준다.
+
+    알려진 머리글 단어가 두 개 이상이고 과목명 머리글이 있어야 머리글로 본다
+    (데이터 줄의 `교과목` 같은 값 하나만으로 머리글로 오인하지 않게).
+    """
+    words = [_normalize_header(c) for c in cells]
+    if sum(w in HEADER_WORDS for w in words) < 2:
+        return None
+    columns: dict[str, int] = {}
+    for i, word in enumerate(words):
+        for key, names in (("name", NAME_HEADERS), ("time", TIME_HEADERS), ("room", ROOM_HEADERS)):
+            if word in names and key not in columns:
+                columns[key] = i
+    return columns if "name" in columns else None
+
+
+def _looks_like_course_list(rows: list[tuple[int, list[str]]]) -> bool:
+    """강의시간 칸(`월 1교시(09:00) ~ …`)이나 수강신청목록 머리글이 있으면 목록형이다."""
+    for _, row in rows:
+        if any(PERIOD_TIME.search(cell) for cell in row):
+            return True
+        columns = _header_columns([c.strip() for c in row])
+        if columns is not None and "time" in columns:
+            return True
+    return False
+
+
 def _course_name(cells: list[str], time_col: int, name_col: int | None) -> str | None:
-    """목록형 한 줄에서 과목명을 찾는다. 머리글이 없으면 분반(01) 바로 앞 칸을 쓴다."""
-    if name_col is not None and name_col < time_col and cells[name_col]:
+    """목록형 한 줄에서 과목명을 찾는다.
+
+    머리글이 있으면 그 열을 쓴다. 없으면 분반(01) 바로 앞 칸, 그다음 한글이 든 칸,
+    그다음 학수번호 모양이 아닌 칸 순서로 찾는다 (학수번호를 과목명으로 쓰지 않게).
+    """
+    if name_col is not None and name_col < len(cells) and cells[name_col]:
         return cells[name_col]
     before = cells[:time_col]
     for i in range(1, len(before)):
         if SECTION.match(before[i]) and before[i - 1] and not NUMBER.match(before[i - 1]):
-            return before[i - 1]
-    return next((c for c in before[1:] if c and not NUMBER.match(c)), None)
+            if not CODE_LIKE.match(before[i - 1]):
+                return before[i - 1]
+    candidates = [c for c in before[1:] if c and not NUMBER.match(c)]
+    return next(
+        (c for c in candidates if HANGUL.search(c)),
+        next((c for c in candidates if not CODE_LIKE.match(c)), None),
+    )
 
 
-def _parse_course_list(rows: list[list[str]], result: ParseResult) -> None:
+def _is_course_row(cells: list[str], name_col: int | None) -> bool:
+    """시간이 없는 줄이 수업 줄인지 본다. 제목 줄·합계 줄은 수업 줄이 아니다."""
+    filled = [c for c in cells if c]
+    if len(filled) <= 1 or any(_normalize_header(c) in SUMMARY_WORDS for c in cells):
+        return False
+    if name_col is not None:
+        return name_col < len(cells) and bool(cells[name_col])
+    return cells[0].isdigit() or any(SECTION.match(c) for c in cells)
+
+
+def _leftover_time(cell: str) -> str:
+    """강의시간 칸에서 읽은 부분을 빼고 남은 글자. 비어 있지 않으면 일부를 못 읽은 것이다."""
+    return PERIOD_TIME.sub("", cell).replace(",", " ").strip()
+
+
+def _parse_course_list(rows: list[tuple[int, list[str]]], result: ParseResult) -> None:
     """수강신청목록(한 줄 = 수업 하나)을 읽는다."""
-    name_col: int | None = None
+    columns: dict[str, int] = {}
+    seen_course_row = False
     seen: set[ParsedCourse] = set()
-    for line_no, row in enumerate(rows, start=1):
+    for line_no, row in rows:
         cells = [cell.strip() for cell in row]
-        header_col = next(
-            (i for i, c in enumerate(cells) if c.replace(" ", "") in NAME_HEADERS), None
-        )
-        if header_col is not None:
-            name_col = header_col
-            continue
+        if not seen_course_row:
+            header = _header_columns(cells)
+            if header is not None:
+                columns = header
+                continue
+        name_col = columns.get("name")
 
         time_col = next((i for i, c in enumerate(cells) if PERIOD_TIME.search(c)), None)
         if time_col is None:
-            # 번호로 시작하는 줄만 수업 줄이다. 제목·합계 줄은 조용히 넘긴다.
-            if cells and cells[0].isdigit():
-                result.warnings.append(
-                    f"{line_no}번째 줄은 수업 시간이 없어 건너뛰었습니다: {' '.join(cells)[:30]!r}"
-                )
+            if not _is_course_row(cells, name_col):
+                continue  # 제목·합계 줄은 조용히 넘긴다
+            seen_course_row = True
+            header_time = columns.get("time")
+            unreadable = header_time is not None and header_time < len(cells) and cells[header_time]
+            reason = "수업 시간을 읽지 못해" if unreadable else "수업 시간이 없어"
+            preview = " ".join(filter(None, cells))[:30]
+            result.warnings.append(f"{line_no}번째 줄은 {reason} 건너뛰었습니다: {preview!r}")
             continue
+        seen_course_row = True
 
         name = _course_name(cells, time_col, name_col)
         if not name:
             result.warnings.append(f"{line_no}번째 줄의 과목명을 찾지 못해 건너뛰었습니다.")
             continue
-        room = cells[time_col + 1] if time_col + 1 < len(cells) and cells[time_col + 1] else None
+        room_col = columns.get("room", time_col + 1)
+        room = cells[room_col] if room_col < len(cells) and cells[room_col] else None
         number, building, description = parse_room(room)
 
+        leftover = _leftover_time(cells[time_col])
+        if leftover:
+            result.warnings.append(
+                f"{line_no}번째 줄 '{name[:20]}'의 수업 시간 중 읽지 못한 부분을 건너뛰었습니다: "
+                f"{leftover[:30]!r}"
+            )
         for segment in PERIOD_TIME.finditer(cells[time_col]):
             hours = (int(segment["sh"]), int(segment["eh"]))
             mins = (int(segment["sm"]), int(segment["em"]))
@@ -220,15 +311,15 @@ def _parse_course_list(rows: list[list[str]], result: ParseResult) -> None:
                     result.courses.append(course)
 
 
-def _parse_grid(rows: list[list[str]], result: ParseResult) -> None:
+def _parse_grid(rows: list[tuple[int, list[str]]], result: ParseResult) -> None:
     """시간표 엑셀(격자형)을 읽는다."""
-    days = _header_days(rows[0])
+    days = _header_days(rows[0][1])
     if days is not None:
         rows = rows[1:]
 
     # (요일, 과목명, 주차, 강의실) → 30분 칸들의 (시작, 끝) 분
     slots: dict[tuple[str, str, str | None, str | None], list[tuple[int, int]]] = {}
-    for line_no, row in enumerate(rows, start=2 if days is not None else 1):
+    for line_no, row in rows:
         time = TIME_RANGE.match(row[0]) if row else None
         if time is None:
             result.warnings.append(

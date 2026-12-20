@@ -125,7 +125,8 @@ def _fallback_floor_places_for_room(
         for p in graph.places.values()
         if p.building_id in bset and p.floor == target_floor and p.category == "BUILDING"
     ]
-    floor_places.sort(key=lambda p: p.name)
+    # 동이 나뉜 건물(예: 사회과학관·경영관)은 입력한 동 이름이 들어간 층 장소를 먼저 보여 준다
+    floor_places.sort(key=lambda p: (bldg_q not in normalize_token(p.name), p.name))
     return floor_places
 
 
@@ -143,6 +144,9 @@ def search_places(
     clamped_limit = max(1, min(30, limit))
     raw_q_lower = cleaned.lower()
     compact_q = normalize_token(cleaned)
+    if not compact_q:
+        # '·', '-' 같은 구분자만 들어오면 모든 장소가 매칭되므로 결과를 비운다
+        return {"items": []}
     # '4142호' -> '4142' 호실 접미사 유연성 확보
     words = [
         w.removesuffix("호") if len(w) >= 4 and w.endswith("호") else w for w in raw_q_lower.split()

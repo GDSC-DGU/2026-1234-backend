@@ -168,7 +168,7 @@ async def test_route_from_previous_class_in_other_building(
 
     assert body["next"]["name"] == "교양"
     assert body["origin"]["placeName"] == "신공학관"
-    assert body["route"]["summary"]["to"]["name"] == "혜화관 3층"
+    assert body["route"]["summary"]["to"]["name"] == "혜화관 301호"
     assert body["route"]["segments"]
     assert "신공학관에서 걸어서 약" in body["message"]
 

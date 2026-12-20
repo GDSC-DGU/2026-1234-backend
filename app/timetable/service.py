@@ -109,7 +109,7 @@ def _to_course(course: CourseInput, course_id: int | None = None) -> Course:
         **course.model_dump(),
         id=course_id,
         floor=floor,
-        location=navigation.locate_room(course.building_name, floor),
+        location=navigation.locate_room(course.building_name, floor, course.room_number),
     )
 
 
