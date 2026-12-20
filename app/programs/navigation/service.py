@@ -203,8 +203,12 @@ def find_route_tool(engine: Engine, args: FindRouteInput) -> ToolOk | ToolNeedCl
             {"action": step.action, "text": step.text, "seconds": step.seconds}
             for step in route.steps
         ],
+        # 호실·층 데이터가 없으면 건물까지 안내하므로, 요청한 이름과 to.name을 비교할 수 있게 둔다
+        "requested": {"from": args.from_place, "to": args.to_place},
         "note": (
-            "지도와 경로선은 화면 카드로 함께 보여 준다. 답변에는 걸리는 시간과 주요 단계만 쓴다."
+            "지도와 경로선은 화면 카드로 함께 보여 준다. 답변에는 걸리는 시간과 주요 단계만 쓴다. "
+            "requested의 호실·층과 from/to의 이름이 다르면, 그 호실·층은 길안내 데이터가 없어 "
+            "건물(또는 층)까지만 안내한다고 짧게 알린다."
         ),
     }
     ui = {

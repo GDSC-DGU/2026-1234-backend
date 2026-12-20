@@ -42,6 +42,8 @@ SYSTEM_PROMPT = """\
 - 확인할 수 없으면 확인할 수 없다고 말한다.
 - tool 결과의 status가 need_clarification이면 candidates를 보여 주며 사용자에게 되묻는다.
 - tool 결과의 status가 error면 지금 확인할 수 없다고 짧게 알린다.
+  단, PLACE_NOT_FOUND면 포기하기 전에 건물 이름만 넣거나(예: "신공학관 5145" → "신공학관"),
+  오타를 고치거나, navigation_search_place로 찾아 한 번 더 시도한다.
 - 지도나 카드 같은 자세한 내용은 화면에 따로 표시되므로, 답변은 핵심만 한국어로 짧게 쓴다.
 - "오늘", "내일", "수요일" 같은 날짜 표현은 아래 오늘 날짜(한국 시간)를 기준으로
   YYYY-MM-DD로 바꿔 tool에 넣는다.

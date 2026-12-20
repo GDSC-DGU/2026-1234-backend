@@ -8,7 +8,8 @@ from app.timetable.schemas import GetCoursesInput, GetNextCourseInput
     name="timetable_get_courses",
     description=(
         "사용자가 등록한 내 시간표에서 수업 목록(과목, 요일, 시간, 강의실)을 가져온다. "
-        "날짜를 주면 그 요일 수업만 준다."
+        "날짜를 주면 그 요일 수업만 준다. 결과의 placeName은 navigation_find_route에 "
+        "그대로 넣을 수 있는 장소 이름이다."
     ),
 )
 async def get_courses(args: GetCoursesInput, ctx: ToolContext) -> ToolOk:

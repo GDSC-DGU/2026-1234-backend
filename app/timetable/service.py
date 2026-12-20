@@ -397,6 +397,12 @@ async def next_course(
 
 # ---- 채팅 tool (LLM이 부른다. 입구는 tools.py) ----
 
+# 수업 사이 길을 물으면 LLM이 building+room("신공학관 5145")을 붙여 넣지 않고 placeName을 쓰게 한다
+ROUTE_BETWEEN_COURSES_NOTE = (
+    "수업 사이 길을 물으면 두 수업의 placeName을 그대로 navigation_find_route의 "
+    "from_place, to_place로 넣는다. placeName이 null이면 building을 넣는다."
+)
+
 NO_TIMETABLE_NOTE = (
     "등록된 시간표가 없다. 시간표 화면에서 직접 입력하거나 nDRIMS 엑셀을 붙여넣어 "
     "등록할 수 있다고 짧게 안내한다."
@@ -440,9 +446,8 @@ async def courses_tool(ctx: ToolContext, args: GetCoursesInput) -> ToolOk:
         "date": args.date.isoformat() if args.date else None,
         "day": f"{DAY_KO[day]}요일" if day else "전체",
         "courses": [_course_llm(c) for c in picked],
+        "note": ROUTE_BETWEEN_COURSES_NOTE if picked else "이 요일에는 수업이 없다.",
     }
-    if not picked:
-        llm["note"] = "이 요일에는 수업이 없다."
     return ToolOk(llm=llm)
 
 
