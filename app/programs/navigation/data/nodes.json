@@ -1301,7 +1301,7 @@
  },
  {
   "id": 131,
-  "sourceName": "만해관 2층 입구",
+  "sourceName": "만해관 동측 입구",
   "x": 1701.0,
   "y": 2874.0,
   "floor": 0,
@@ -1311,17 +1311,17 @@
  },
  {
   "id": 132,
-  "sourceName": "만해관 2층 입구 안",
+  "sourceName": "만해관 동측 입구 안",
   "x": 1671.0,
   "y": 2866.0,
-  "floor": 2,
+  "floor": 1,
   "buildingId": 7,
   "showDetail": false,
   "isHub": false
  },
  {
   "id": 133,
-  "sourceName": "만해관 2층 입구 앞",
+  "sourceName": "만해관 동측 입구 앞",
   "x": 1715.0,
   "y": 2879.0,
   "floor": 0,

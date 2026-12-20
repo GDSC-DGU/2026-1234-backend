@@ -199,3 +199,20 @@ def test_snap_location_projects_arbitrary_indoor_coordinate_onto_corridor() -> N
     assert snapped.building_id == 21
     assert snapped.nearest_node_id in engine.graph.nodes
     assert snapped.distance_px < 30.0
+
+
+@pytest.mark.parametrize(("from_id", "to_id"), [(125, 25), (25, 125)])
+async def test_manhae_first_floor_links_to_hyehwa_fourth_floor(
+    client: AsyncClient, from_id: int, to_id: int
+) -> None:
+    # 만해관 동측 입구는 1층으로 들어간다 (만해관 1층 = 125, 혜화관 4층 = 25).
+    # 혜화관 4층 입구와 이어진 길로, 건물 안에서 층을 오르내리지 않고 바로 오간다
+    response = await client.post(
+        "/api/v1/routes", json={"from": {"placeId": from_id}, "to": {"placeId": to_id}}
+    )
+
+    assert response.status_code == 200
+    route = response.json()
+    assert route["summary"]["floorChanges"] == 0
+    assert route["summary"]["totalSeconds"] < 60
+    assert all(seg["floor"] in (0, 1) for seg in route["segments"] if seg["buildingId"] == 7)
