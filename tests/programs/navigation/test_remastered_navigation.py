@@ -232,3 +232,36 @@ def test_same_node_rooms_have_kcal_matching_walk_time() -> None:
     assert summary["totalSeconds"] >= 5
     assert summary["totalKcal"] == round(summary["totalSeconds"] * FLAT_WALK_KCAL_PER_SECOND, 1)
     assert summary["totalKcal"] > 0
+
+
+@pytest.mark.parametrize(
+    "query",
+    ["신공학관 5145", "신공학관 5145호", "신공학관5145", "신공학관 5층", "신공 6층"],
+)
+def test_room_or_floor_without_guide_data_falls_back_to_building(query: str) -> None:
+    # 신공학관 5·6층은 길안내 데이터가 없다 → 못 찾는다고 하지 않고 건물까지 안내한다
+    items = search_places(get_engine().graph, query)["items"]
+
+    assert [item["name"] for item in items] == ["신공학관"]
+
+
+def test_floor_query_uses_floor_place_when_it_exists() -> None:
+    items = search_places(get_engine().graph, "혜화관 3층")["items"]
+
+    assert items[0]["name"] == "혜화관 3층"
+
+
+@pytest.mark.parametrize("query", ["5145호", "5145"])
+def test_room_number_does_not_match_across_joined_words(query: str) -> None:
+    # 예전에는 '514' + '514호'가 이어 붙어 '514514호' 안의 '5145'로 혜화관 514호가 걸렸다
+    names = [item["name"] for item in search_places(get_engine().graph, query)["items"]]
+
+    assert "혜화관 514호" not in names
+    assert "법학관 451호" not in names
+
+
+@pytest.mark.parametrize("query", ["혜화관301", "혜화관 301"])
+def test_compact_building_and_room_still_match(query: str) -> None:
+    items = search_places(get_engine().graph, query)["items"]
+
+    assert items[0]["name"] == "혜화관 301호"

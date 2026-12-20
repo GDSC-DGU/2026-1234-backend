@@ -54,6 +54,19 @@ async def test_tools_listed(client: AsyncClient) -> None:
 # ---- 경로 ----
 
 
+async def test_find_route_between_timetable_rooms(client: AsyncClient) -> None:
+    # 시간표 강의실을 호실째로 넣어도 길을 찾는다. 신공학관 5층은 데이터가 없어 건물까지 안내한다.
+    body = await invoke(
+        client, "navigation_find_route", from_place="신공학관 5145", to_place="혜화관 301"
+    )
+
+    assert body["status"] == "ok", body
+    assert body["llm"]["from"]["name"] == "신공학관"
+    assert body["llm"]["to"]["name"] == "혜화관 301호"
+    assert body["llm"]["requested"] == {"from": "신공학관 5145", "to": "혜화관 301"}
+    assert body["llm"]["totalSeconds"] > 0
+
+
 async def test_find_route_same_as_api(client: AsyncClient) -> None:
     body = await invoke(client, "navigation_find_route", from_place="정문", to_place="중앙도서관")
 

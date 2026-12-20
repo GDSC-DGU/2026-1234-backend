@@ -120,6 +120,9 @@ async def test_courses_of_one_day_in_time_order(ctx: ToolContext, timetable: Non
     assert first["startTime"] == "13:00"
     assert first["building"] == "신공학관"
     assert first["placeName"] == "신공학관"
+    # 수업 사이 길안내에는 placeName을 쓰라고 알려 준다
+    assert "placeName" in response.llm["note"]
+    assert "navigation_find_route" in response.llm["note"]
 
 
 async def test_whole_week_and_day_without_classes(ctx: ToolContext, timetable: None) -> None:
