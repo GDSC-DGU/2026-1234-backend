@@ -27,3 +27,8 @@ async def save(session: AsyncSession, user: User) -> User:
 async def list_all(session: AsyncSession) -> Sequence[User]:
     result = await session.execute(select(User).order_by(User.id))
     return result.scalars().all()
+
+
+async def delete(session: AsyncSession, user: User) -> None:
+    """사용자 행을 지운다 (커밋은 부른 쪽이 한다)."""
+    await session.delete(user)

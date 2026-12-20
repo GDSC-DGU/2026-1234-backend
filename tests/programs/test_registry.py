@@ -156,3 +156,29 @@ def test_function_with_two_arguments_is_rejected() -> None:
 def test_load_programs_fails_loudly_on_typo() -> None:
     with pytest.raises(ModuleNotFoundError):
         load_programs(["app.programs.no_such_program.tools"])
+
+
+# ---- 카드 소유자: 채팅에서 부른 tool 결과에는 사용자를 기록한다 ----
+
+
+async def hello_with_card(args: HelloInput) -> ToolOk:
+    return ToolOk(llm={"greeting": f"안녕, {args.name}"}, ui={"card": args.name})
+
+
+@pytest.mark.anyio
+async def test_invoke_records_owner_from_context() -> None:
+    from types import SimpleNamespace
+
+    registry = ToolRegistry()
+    registry.register("demo_card", "카드가 있는 인사", hello_with_card)
+    store = MemoryResultStore(ttl_seconds=60, max_items=10)
+    alice = ToolContext(user=SimpleNamespace(id=7))  # type: ignore[arg-type]  # id만 쓴다
+
+    owned = await service.invoke_tool(registry, store, "demo_card", {"name": "a"}, 5, alice)
+    public = await service.invoke_tool(registry, store, "demo_card", {"name": "b"}, 5)
+
+    assert isinstance(owned, InvokeOkResponse) and isinstance(public, InvokeOkResponse)
+    assert owned.result_id and public.result_id
+    assert await service.get_ui_result(store, owned.result_id, owner_id=7) is not None
+    assert await service.get_ui_result(store, owned.result_id, owner_id=8) is None  # 다른 사용자
+    assert await service.get_ui_result(store, public.result_id, owner_id=8) is not None  # 공용

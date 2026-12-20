@@ -68,3 +68,8 @@ async def replace_courses(
 async def delete_courses(session: AsyncSession, user_id: int) -> None:
     await session.execute(delete(TimetableCourse).where(TimetableCourse.user_id == user_id))
     await session.commit()
+
+
+async def delete_courses_for_user(session: AsyncSession, user_id: int) -> None:
+    """회원 탈퇴: 시간표를 지운다 (커밋은 부른 쪽이 한다)."""
+    await session.execute(delete(TimetableCourse).where(TimetableCourse.user_id == user_id))

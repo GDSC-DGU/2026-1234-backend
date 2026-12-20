@@ -119,3 +119,14 @@ async def add_messages(
     for message in messages:
         await session.refresh(message)
     return messages
+
+
+async def delete_user_data(session: AsyncSession, user_id: int) -> None:
+    """회원 탈퇴: 사용자의 메시지·대화·하루 사용량을 지운다 (커밋은 부른 쪽이 한다).
+
+    PostgreSQL은 FK의 ON DELETE CASCADE로도 지워지지만, 로컬 SQLite는 FK 검사가 꺼져 있어
+    직접 지운다.
+    """
+    await session.execute(delete(Message).where(Message.user_id == user_id))
+    await session.execute(delete(Conversation).where(Conversation.user_id == user_id))
+    await session.execute(delete(DailyUsage).where(DailyUsage.user_id == user_id))
