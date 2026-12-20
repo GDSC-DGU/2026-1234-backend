@@ -5,7 +5,11 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.core.database import Base
-from app.programs.result_store import DbResultStore, MemoryResultStore
+from app.programs.result_store import (
+    DbResultStore,
+    MemoryResultStore,
+    delete_results_for_user,
+)
 
 
 class FakeClock:
@@ -142,3 +146,45 @@ async def test_db_store_unknown_id(session: AsyncSession) -> None:
     store = DbResultStore(session, ttl_seconds=60, clock=FakeUtcClock())
 
     assert await store.get("r_없음") is None
+
+
+# ---- 카드 소유자 ----
+
+
+@pytest.mark.anyio
+async def test_memory_store_hides_other_users_result() -> None:
+    store = MemoryResultStore(ttl_seconds=60, max_items=10, clock=FakeClock())
+
+    result_id = await store.put("timetable_get_next_course", {"next": "인공지능"}, owner_id=1)
+
+    assert await store.get(result_id, owner_id=1) is not None
+    assert await store.get(result_id, owner_id=2) is None
+    assert await store.get(result_id) is None  # 사용자를 모르면 남의 결과도 못 본다
+
+
+@pytest.mark.anyio
+async def test_db_store_hides_other_users_result(session: AsyncSession) -> None:
+    store = DbResultStore(session, ttl_seconds=60, clock=FakeUtcClock())
+
+    owned = await store.put("timetable_get_next_course", {"next": "인공지능"}, owner_id=1)
+    public = await store.put("cafeteria_get_menu", {"menu": "제육"})
+
+    stored = await store.get(owned, owner_id=1)
+    assert stored is not None and stored.owner_id == 1
+    assert await store.get(owned, owner_id=2) is None
+    assert await store.get(public, owner_id=2) is not None
+
+
+@pytest.mark.anyio
+async def test_delete_results_for_user(session: AsyncSession) -> None:
+    store = DbResultStore(session, ttl_seconds=60, clock=FakeUtcClock())
+    alice_result = await store.put("t_a", {"a": 1}, owner_id=1)
+    bob_result = await store.put("t_b", {"b": 1}, owner_id=2)
+    public = await store.put("t_c", {"c": 1})
+
+    await delete_results_for_user(session, 1)
+    await session.commit()
+
+    assert await store.get(alice_result, owner_id=1) is None
+    assert await store.get(bob_result, owner_id=2) is not None
+    assert await store.get(public) is not None

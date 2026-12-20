@@ -185,3 +185,71 @@ def test_invalid_time_row_is_skipped(time: str) -> None:
 
     assert summary(text) == [("MON", "09:00", "09:30", "과목")]
     assert any("올바르지 않아" in w for w in result.warnings)
+
+
+def test_course_list_headerless_uses_name_not_course_code() -> None:
+    # 분반이 2~3자리 숫자가 아니어도 학수번호(CSC4006)를 과목명으로 쓰지 않는다
+    text = (
+        "1\tCSC4006\t자료구조\tA\t전공\t3.0\t월 1교시(09:00) ~ 2교시(10:15)\t301(혜화관 402-301)\n"
+    )
+
+    assert summary(text) == [("MON", "09:00", "10:15", "자료구조")]
+
+
+def test_course_list_unreadable_time_part_is_warned() -> None:
+    text = "1\tcsc\t과목\t01\t월 1교시(09:00) ~ 2교시(10:15), 수 1교시 ~ 2교시\t\n"
+    result = parse_pasted_timetable(text)
+
+    assert summary(text) == [("MON", "09:00", "10:15", "과목")]
+    assert any("읽지 못한 부분" in w and "수 1교시" in w for w in result.warnings)
+
+
+def test_course_list_header_without_any_time_is_not_grid() -> None:
+    # 시간이 있는 과목이 하나도 없어도 머리글로 목록형임을 알아보고 맞는 안내를 준다
+    text = COURSE_LIST_HEADER + "1\tcsc\t원격수업\t01\t전공\t전문\t3.0\t\t\t교수자1\t서울\n"
+    result = parse_pasted_timetable(text)
+
+    assert result.courses == []
+    assert any("시간이 없어" in w for w in result.warnings)
+    assert not any("시간표 엑셀의 표 부분" in w for w in result.warnings)
+
+
+def test_course_list_untimed_row_without_number_column_is_warned() -> None:
+    header = "학수번호\t교과목명\t분반\t강의시간\t강의실\n"
+    text = (
+        header + "csc\t원격수업\t01\t\t\n" + "csc\t테스트2\t01\t월 1교시(09:00) ~ 2교시(10:15)\t\n"
+    )
+    result = parse_pasted_timetable(text)
+
+    assert [c.name for c in result.courses] == ["테스트2"]
+    assert len(result.warnings) == 1
+    assert "원격수업" in result.warnings[0]
+
+
+def test_course_list_room_column_follows_header() -> None:
+    # 강의실 열이 강의시간 바로 다음이 아니어도 머리글 위치를 따른다
+    header = "교과목명\t강의시간\t교수\t강의실\n"
+    text = header + "과목\t월 1교시(09:00) ~ 2교시(10:15)\t교수자1\t301(혜화관 402-301)\n"
+    course = parse_pasted_timetable(text).courses[0]
+
+    assert (course.room_number, course.building_name) == ("301", "혜화관")
+
+
+def test_course_list_header_like_value_in_data_row_is_kept() -> None:
+    # 머리글 뒤 데이터 줄에 '분반', '학점' 같은 글자가 있어도 머리글로 다시 읽지 않는다
+    text = (
+        COURSE_LIST_HEADER
+        + "1\tcsc\t테스트1\t01\t분반\t학점\t3.0\t월 1교시(09:00) ~ 2교시(10:15)\t\t교수자1\t서울\n"
+        + "2\tcsc\t테스트2\t01\t전공\t전문\t3.0\t화 1교시(09:00) ~ 2교시(10:15)\t\t교수자2\t서울\n"
+    )
+
+    assert [name for *_, name in summary(text)] == ["테스트1", "테스트2"]
+
+
+def test_warning_line_number_counts_blank_lines() -> None:
+    text = (
+        COURSE_LIST_HEADER + "\n\n" + "1\tcsc\t원격수업\t01\t전공\t전문\t3.0\t\t\t교수자1\t서울\n"
+    )
+    result = parse_pasted_timetable(text)
+
+    assert result.warnings[0].startswith("4번째 줄")

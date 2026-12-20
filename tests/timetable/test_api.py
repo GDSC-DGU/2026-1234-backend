@@ -60,9 +60,9 @@ async def test_add_course_links_navigation(client: AsyncClient) -> None:
     course = await add(client, MANUAL)
 
     assert course["floor"] == 4
-    # 신공학관 4층은 길안내 데이터가 있어서 층까지 안내한다
+    # 4142호는 길안내에 강의실로 등록돼 있어서 그 강의실까지 안내한다
     assert course["location"]["precision"] == "FLOOR"
-    assert course["location"]["placeName"] == "신공학관 4층"
+    assert course["location"]["placeName"] == "신공학관 4142호 (대강당)"
 
 
 async def test_add_course_with_alias_building(client: AsyncClient) -> None:

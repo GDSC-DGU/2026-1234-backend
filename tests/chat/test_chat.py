@@ -269,3 +269,26 @@ async def test_ai_failure_does_not_use_daily_limit(
     assert failed.status_code == 502
     assert ok.status_code == 201
     assert ok.json()["remainingToday"] == 0
+
+
+# ---- 카드 소유자: 다른 사용자가 만든 tool 결과는 카드로 붙지 않는다 ----
+
+
+async def test_other_users_result_is_not_attached_as_card(
+    client: AsyncClient, ai: RecordingAi, store: MemoryResultStore
+) -> None:
+    bob_id = (await client.get("/api/v1/users/me", headers=BOB)).json()["id"]
+    alice_id = (await client.get("/api/v1/users/me", headers=ALICE)).json()["id"]
+    bobs = await store.put("timetable_get_next_course", {"next": "밥의 수업"}, owner_id=bob_id)
+    mine = await store.put("timetable_get_next_course", {"next": "내 수업"}, owner_id=alice_id)
+    ai.result_ids = [bobs, mine]
+    conversation_id = await new_conversation(client)
+
+    await client.post(
+        f"/api/v1/conversations/{conversation_id}/messages",
+        json={"content": "다음 수업 어디야?"},
+        headers=ALICE,
+    )
+
+    detail = (await client.get(f"/api/v1/conversations/{conversation_id}", headers=ALICE)).json()
+    assert [c["ui"] for c in detail["messages"][1]["cards"]] == [{"next": "내 수업"}]

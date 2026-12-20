@@ -109,7 +109,7 @@ def _to_course(course: CourseInput, course_id: int | None = None) -> Course:
         **course.model_dump(),
         id=course_id,
         floor=floor,
-        location=navigation.locate_room(course.building_name, floor),
+        location=navigation.locate_room(course.building_name, floor, course.room_number),
     )
 
 
@@ -487,3 +487,8 @@ async def next_course_tool(ctx: ToolContext, args: GetNextCourseInput, now: date
         llm["note"] = " ".join(notes)
     # 화면 카드는 GET /api/v1/timetables/me/next 응답과 같은 형식이다.
     return ToolOk(llm=llm, ui=result.model_dump(mode="json", by_alias=True))
+
+
+async def delete_user_data(session: AsyncSession, user_id: int) -> None:
+    """회원 탈퇴: 시간표를 지운다 (커밋은 부른 쪽이 한다)."""
+    await repository.delete_courses_for_user(session, user_id)

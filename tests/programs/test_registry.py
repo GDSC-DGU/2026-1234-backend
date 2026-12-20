@@ -1,10 +1,16 @@
+import asyncio
+
 import pytest
 from pydantic import BaseModel, Field
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from app.auth.models import User
+from app.core.database import Base
 from app.programs import service
 from app.programs.registry import ToolRegistry, load_programs
 from app.programs.result_store import MemoryResultStore
-from app.programs.schemas import InvokeOkResponse, ToolContext, ToolOk
+from app.programs.schemas import InvokeErrorResponse, InvokeOkResponse, ToolContext, ToolOk
 
 
 class HelloInput(BaseModel):
@@ -156,3 +162,55 @@ def test_function_with_two_arguments_is_rejected() -> None:
 def test_load_programs_fails_loudly_on_typo() -> None:
     with pytest.raises(ModuleNotFoundError):
         load_programs(["app.programs.no_such_program.tools"])
+
+
+def test_skills_list_hides_tools_that_need_context() -> None:
+    # skills API로는 누가 물었는지 몰라 항상 LOGIN_REQUIRED가 나므로 목록에서 뺀다
+    registry = ToolRegistry()
+    registry.register("demo_hello", "인사한다", hello)
+    registry.register("demo_ctx", "문맥 받기", hello_with_context)
+
+    assert [t.name for t in service.list_tools(registry)] == ["demo_hello"]
+
+
+async def add_duplicate_user(args: HelloInput, ctx: ToolContext) -> ToolOk:
+    ctx.session.add(User(firebase_uid="uid-dup", email="dup@dgu.ac.kr"))  # type: ignore[union-attr]
+    await ctx.session.flush()  # type: ignore[union-attr]  # 중복이라 IntegrityError
+    return ToolOk(llm={})
+
+
+async def slow_writer(args: HelloInput, ctx: ToolContext) -> ToolOk:
+    ctx.session.add(User(firebase_uid="uid-slow", email="slow@dgu.ac.kr"))  # type: ignore[union-attr]
+    await ctx.session.flush()  # type: ignore[union-attr]
+    await asyncio.sleep(1)
+    return ToolOk(llm={})
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("tool", "code"), [(add_duplicate_user, "TOOL_FAILED"), (slow_writer, "TOOL_TIMEOUT")]
+)
+async def test_failed_context_tool_leaves_chat_session_usable(tool: object, code: str) -> None:
+    engine = create_async_engine("sqlite+aiosqlite://")
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    registry = ToolRegistry()
+    registry.register("demo_ctx", "문맥 쓰기", tool)  # type: ignore[arg-type]
+    store = MemoryResultStore(ttl_seconds=60, max_items=10)
+
+    async with async_sessionmaker(engine, expire_on_commit=False)() as session:
+        owner = User(firebase_uid="uid-dup", email="owner@dgu.ac.kr")
+        session.add(owner)
+        await session.flush()
+        context = ToolContext(user=owner, session=session)
+
+        result = await service.invoke_tool(registry, store, "demo_ctx", {"name": "a"}, 0.2, context)
+
+        assert isinstance(result, InvokeErrorResponse) and result.error.code == code
+        # tool 작업만 되돌아가고, 채팅이 하던 작업(owner)은 남아 이어서 저장할 수 있다
+        session.add(User(firebase_uid="uid-after", email="after@dgu.ac.kr"))
+        await session.commit()
+        emails = set(await session.scalars(select(User.email)))
+        assert emails == {"owner@dgu.ac.kr", "after@dgu.ac.kr"}
+        assert await session.scalar(select(func.count()).select_from(User)) == 2
+    await engine.dispose()

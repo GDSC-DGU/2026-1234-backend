@@ -18,12 +18,18 @@ class StoredResult:
     tool_name: str
     ui: dict[str, Any]
     created_at: float
+    owner_id: int | None = None  # 만든 사용자. None이면 공용 결과
+
+
+def visible_to(item: StoredResult, owner_id: int | None) -> bool:
+    """공용 결과는 누구나, 주인이 있는 결과는 주인만 볼 수 있다."""
+    return item.owner_id is None or item.owner_id == owner_id
 
 
 class ResultStore(Protocol):
-    async def put(self, tool_name: str, ui: dict[str, Any]) -> str: ...
+    async def put(self, tool_name: str, ui: dict[str, Any], owner_id: int | None = None) -> str: ...
 
-    async def get(self, result_id: str) -> StoredResult | None: ...
+    async def get(self, result_id: str, owner_id: int | None = None) -> StoredResult | None: ...
 
 
 def _new_result_id() -> str:
@@ -47,19 +53,21 @@ class DbResultStore:
         self._ttl = timedelta(seconds=ttl_seconds)
         self._clock = clock
 
-    async def put(self, tool_name: str, ui: dict[str, Any]) -> str:
+    async def put(self, tool_name: str, ui: dict[str, Any], owner_id: int | None = None) -> str:
         now = self._clock()
         await self._session.execute(
             delete(StoredToolResult).where(StoredToolResult.created_at < now - self._ttl)
         )
         result_id = _new_result_id()
         self._session.add(
-            StoredToolResult(id=result_id, tool_name=tool_name, ui=ui, created_at=now)
+            StoredToolResult(
+                id=result_id, tool_name=tool_name, ui=ui, created_at=now, user_id=owner_id
+            )
         )
         await self._session.commit()
         return result_id
 
-    async def get(self, result_id: str) -> StoredResult | None:
+    async def get(self, result_id: str, owner_id: int | None = None) -> StoredResult | None:
         result = await self._session.execute(
             select(StoredToolResult).where(StoredToolResult.id == result_id)
         )
@@ -71,7 +79,8 @@ class DbResultStore:
             created_at = created_at.replace(tzinfo=self._clock().tzinfo)
         if self._clock() - created_at >= self._ttl:
             return None
-        return StoredResult(row.id, row.tool_name, row.ui, created_at.timestamp())
+        item = StoredResult(row.id, row.tool_name, row.ui, created_at.timestamp(), row.user_id)
+        return item if visible_to(item, owner_id) else None
 
 
 class MemoryResultStore:
@@ -88,22 +97,22 @@ class MemoryResultStore:
         self._clock = clock
         self._items: OrderedDict[str, StoredResult] = OrderedDict()
 
-    async def put(self, tool_name: str, ui: dict[str, Any]) -> str:
+    async def put(self, tool_name: str, ui: dict[str, Any], owner_id: int | None = None) -> str:
         self._remove_expired()
         while len(self._items) >= self._max_items:
             self._items.popitem(last=False)
         result_id = _new_result_id()
-        self._items[result_id] = StoredResult(result_id, tool_name, ui, self._clock())
+        self._items[result_id] = StoredResult(result_id, tool_name, ui, self._clock(), owner_id)
         return result_id
 
-    async def get(self, result_id: str) -> StoredResult | None:
+    async def get(self, result_id: str, owner_id: int | None = None) -> StoredResult | None:
         item = self._items.get(result_id)
         if item is None:
             return None
         if self._is_expired(item):
             del self._items[result_id]
             return None
-        return item
+        return item if visible_to(item, owner_id) else None
 
     def _is_expired(self, item: StoredResult) -> bool:
         return self._clock() - item.created_at >= self._ttl
@@ -115,3 +124,8 @@ class MemoryResultStore:
             if not self._is_expired(oldest):
                 break
             self._items.popitem(last=False)
+
+
+async def delete_results_for_user(session: AsyncSession, user_id: int) -> None:
+    """회원 탈퇴: 그 사용자가 만든 tool 결과를 지운다 (커밋은 부른 쪽이 한다)."""
+    await session.execute(delete(StoredToolResult).where(StoredToolResult.user_id == user_id))
