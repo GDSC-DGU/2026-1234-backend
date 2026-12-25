@@ -220,11 +220,11 @@ def test_separator_only_query_returns_nothing(query: str) -> None:
 
 
 def test_same_node_rooms_have_kcal_matching_walk_time() -> None:
-    # 같은 복도 노드를 쓰는 옆 강의실(혜화관 103호 → 105호)은 간선이 없어도
+    # 같은 복도 노드를 쓰는 옆 강의실(혜화관 105호 → 107호)은 간선이 없어도
     # 시간·칼로리를 함께 보정한다
     graph = get_engine().graph
-    src = next(p for p in graph.places.values() if p.name == "혜화관 103호")
-    dst = next(p for p in graph.places.values() if p.name == "혜화관 105호")
+    src = next(p for p in graph.places.values() if p.name == "혜화관 105호")
+    dst = next(p for p in graph.places.values() if p.name == "혜화관 107호")
     assert src.node_id == dst.node_id
 
     summary = format_route_response(graph, src, dst, [])["summary"]
@@ -265,3 +265,37 @@ def test_compact_building_and_room_still_match(query: str) -> None:
     items = search_places(get_engine().graph, query)["items"]
 
     assert items[0]["name"] == "혜화관 301호"
+
+
+@pytest.mark.parametrize(("from_id", "to_id"), [(125, 25), (25, 125)])
+async def test_manhae_first_floor_links_to_hyehwa_fourth_floor(
+    client: AsyncClient, from_id: int, to_id: int
+) -> None:
+    # 만해관 동측 입구는 1층으로 들어간다 (만해관 1층 = 125, 혜화관 4층 = 25).
+    # 혜화관 4층 입구와 이어진 길로, 건물 안에서 층을 오르내리지 않고 바로 오간다
+    response = await client.post(
+        "/api/v1/routes", json={"from": {"placeId": from_id}, "to": {"placeId": to_id}}
+    )
+
+    assert response.status_code == 200
+    route = response.json()
+    assert route["summary"]["floorChanges"] == 0
+    assert route["summary"]["totalSeconds"] < 60
+    assert all(seg["floor"] in (0, 1) for seg in route["segments"] if seg["buildingId"] == 7)
+
+
+async def test_hyehwa_103_from_fourth_floor_entrance_uses_central_stairs(
+    client: AsyncClient,
+) -> None:
+    # 혜화관 103호는 1층 엘리베이터 앞 남측 복도에 있다 (혜화관 4층 = 25, 103호 = 61).
+    # 4층 입구 옆 중앙 계단(4층 728 → 1층 722)으로 내려가야 한다.
+    # 끝의 서측 비상계단(779)은 돌아가는 길이다
+    response = await client.post(
+        "/api/v1/routes", json={"from": {"placeId": 25}, "to": {"placeId": 61}}
+    )
+
+    assert response.status_code == 200
+    node_ids = [p["nodeId"] for seg in response.json()["segments"] for p in seg["points"]]
+    assert {728, 722} <= set(node_ids)
+    assert 779 not in node_ids
+    assert node_ids[-1] == 754
