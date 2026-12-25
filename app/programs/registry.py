@@ -34,6 +34,8 @@ class RegisteredTool:
     func: ToolFunc
     timeout: float | None
     wants_context: bool = False  # 두 번째 인자로 ToolContext를 받는지
+    requires_user: bool = False  # 로그인한 사용자가 없으면 항상 실패하는지
+    requires_location: bool = False  # 현재 위치가 없으면 쓸모가 없는지
 
     def input_schema(self) -> dict[str, Any]:
         return self.input_model.model_json_schema()
@@ -44,7 +46,14 @@ class ToolRegistry:
         self._tools: dict[str, RegisteredTool] = {}
 
     def register(
-        self, name: str, description: str, func: ToolFunc, timeout: float | None = None
+        self,
+        name: str,
+        description: str,
+        func: ToolFunc,
+        timeout: float | None = None,
+        *,
+        requires_user: bool = False,
+        requires_location: bool = False,
     ) -> RegisteredTool:
         if len(name) > TOOL_NAME_MAX_LENGTH or not TOOL_NAME_PATTERN.fullmatch(name):
             raise ValueError(f"tool 이름은 '<프로그램>_<기능>' 형식이어야 합니다: {name}")
@@ -60,13 +69,30 @@ class ToolRegistry:
             func=func,
             timeout=timeout,
             wants_context=wants_context,
+            requires_user=requires_user,
+            requires_location=requires_location,
         )
         self._tools[name] = registered
         return registered
 
-    def tool(self, name: str, description: str, timeout: float | None = None) -> Callable[[F], F]:
+    def tool(
+        self,
+        name: str,
+        description: str,
+        timeout: float | None = None,
+        *,
+        requires_user: bool = False,
+        requires_location: bool = False,
+    ) -> Callable[[F], F]:
         def decorator(func: F) -> F:
-            self.register(name, description, func, timeout)
+            self.register(
+                name,
+                description,
+                func,
+                timeout,
+                requires_user=requires_user,
+                requires_location=requires_location,
+            )
             return func
 
         return decorator

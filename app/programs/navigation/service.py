@@ -9,8 +9,10 @@ from typing import Any
 
 from app.common.exceptions import AppException
 from app.common.schemas import ItemsResponse
-from app.programs.navigation import repository
+from app.programs.navigation import geo, repository
 from app.programs.navigation.engine import ApiError, Engine
+from app.programs.navigation.geo import Confidence, GroundedLocation, UnavailableReason
+from app.programs.navigation.graph import PlaceRecord
 from app.programs.navigation.schemas import (
     BuildingDetailResponse,
     BuildingSummary,
@@ -26,7 +28,13 @@ from app.programs.navigation.schemas import (
     RouteResponse,
     SearchPlaceInput,
 )
-from app.programs.schemas import Candidate, ToolError, ToolNeedClarification, ToolOk
+from app.programs.schemas import (
+    Candidate,
+    ToolError,
+    ToolNeedClarification,
+    ToolOk,
+    UserLocation,
+)
 
 # 엔진 데이터의 이미지 URL은 `/static/...`이다. 배포 시 Firebase Hosting이 `/api/**`만
 # 백엔드로 넘기므로 `/api/static/...`으로 바꿔서 준다 (app/main.py의 mount와 짝).
@@ -162,14 +170,90 @@ def resolve_place(engine: Engine, query: str, field: str) -> PlaceSummary | Tool
     )
 
 
-def find_route_tool(engine: Engine, args: FindRouteInput) -> ToolOk | ToolNeedClarification:
-    origin = resolve_place(engine, args.from_place, "from_place")
-    if isinstance(origin, ToolNeedClarification):
-        return origin
+# 현재 위치를 못 쓸 때 출발지 후보로 보여 줄 캠퍼스 입구 (places.json의 이름)
+DEFAULT_ORIGINS = ("정문", "후문", "동대입구 방향 입구", "충무로 방향 입구")
+
+# (프롬프트에 넣을 짧은 이유, 사용자에게 되물을 때의 이유)
+UNAVAILABLE_TEXT: dict[UnavailableReason, tuple[str, str]] = {
+    UnavailableReason.NOT_PROVIDED: ("제공되지 않음", "현재 위치를 받지 못했어요."),
+    UnavailableReason.STALE: (
+        "사용할 수 없음 (위치 정보가 오래됨)",
+        "현재 위치 정보가 오래되어 쓸 수 없어요.",
+    ),
+    UnavailableReason.LOW_ACCURACY: (
+        "사용할 수 없음 (정확도 낮음)",
+        "현재 위치의 정확도가 낮아 출발지를 확인할 수 없어요.",
+    ),
+    UnavailableReason.OFF_CAMPUS: (
+        "사용할 수 없음 (캠퍼스 밖)",
+        "현재 위치가 캠퍼스 밖이거나 캠퍼스 보행로에서 멀어요.",
+    ),
+}
+
+
+def _to_summary(place: PlaceRecord) -> PlaceSummary:
+    return PlaceSummary.model_validate(place.to_summary_dict())
+
+
+def _meters(value: float | None) -> int | None:
+    return round(value) if value is not None else None
+
+
+def _ask_origin(here: GroundedLocation) -> ToolNeedClarification:
+    """현재 위치를 출발지로 바로 쓸 수 없을 때 되묻는다."""
+    if here.reason is not None:
+        return ToolNeedClarification(
+            field="from_place",
+            message=f"{UNAVAILABLE_TEXT[here.reason][1]} 출발할 장소(예: 정문)를 알려 주세요.",
+            candidates=[Candidate(value=name, label=name) for name in DEFAULT_ORIGINS],
+        )
+    candidates = [_place_candidate(_to_summary(p)) for p in here.candidates]
+    if here.building is None:
+        message = "현재 위치가 정확하지 않아요. 가까운 곳 중 어디에서 출발하시나요?"
+    elif len(candidates) > 1:
+        name = here.building.name
+        candidates[0] = candidates[0].model_copy(update={"label": f"{name}(실외)"})
+        message = f"현재 {name} 부근으로 확인돼요. 실외이신가요, 아니면 몇 층에 계신가요?"
+    else:
+        name = here.building.name
+        message = f"현재 {name} 부근으로 확인돼요. {name}에서 출발할까요?"
+    return ToolNeedClarification(field="from_place", message=message, candidates=candidates)
+
+
+def _resolve_origin(
+    engine: Engine, from_place: str | None, location: UserLocation | None
+) -> tuple[PlaceSummary, dict[str, Any]] | ToolNeedClarification:
+    """(출발지, llm에 넣을 출발지 근거). 사용자가 말한 출발지가 현재 위치보다 먼저다."""
+    if from_place is not None:
+        origin = resolve_place(engine, from_place, "from_place")
+        if isinstance(origin, ToolNeedClarification):
+            return origin
+        return origin, {"originSource": "place"}
+
+    here = geo.ground_location(engine.graph, location)
+    if here.confidence is not Confidence.HIGH_CONFIDENCE or here.place is None:
+        return _ask_origin(here)
+    return _to_summary(here.place), {
+        "originSource": "current_location",
+        "originNote": f"현재 위치({here.place.name} 인근) 기준",
+        "originAccuracyMeters": _meters(here.accuracy_meters),
+        "originDistanceMeters": _meters(here.distance_meters),
+    }
+
+
+def find_route_tool(
+    engine: Engine, args: FindRouteInput, location: UserLocation | None = None
+) -> ToolOk | ToolNeedClarification:
+    resolved = _resolve_origin(engine, args.from_place, location)
+    if isinstance(resolved, ToolNeedClarification):
+        return resolved
+    origin, origin_info = resolved
     destination = resolve_place(engine, args.to_place, "to_place")
     if isinstance(destination, ToolNeedClarification):
         return destination
     if origin.id == destination.id:
+        if args.from_place is None:
+            raise ToolError("SAME_PLACE", f"현재 위치가 이미 {destination.name} 인근입니다.")
         raise ToolError("SAME_PLACE", "출발지와 도착지가 같습니다.")
 
     request = RouteRequest.model_validate(
@@ -189,6 +273,7 @@ def find_route_tool(engine: Engine, args: FindRouteInput) -> ToolOk | ToolNeedCl
     llm = {
         "from": _place_llm(origin),
         "to": _place_llm(destination),
+        **origin_info,
         "options": {
             "mode": args.mode,
             "avoidRoad": args.avoid_road,
@@ -216,6 +301,26 @@ def find_route_tool(engine: Engine, args: FindRouteInput) -> ToolOk | ToolNeedCl
         "route": route.model_dump(mode="json", by_alias=True),
     }
     return ToolOk(llm=llm, ui=ui)
+
+
+def get_current_location_tool(engine: Engine, location: UserLocation | None) -> ToolOk:
+    here = geo.ground_location(engine.graph, location)
+    if here.reason is not None:
+        note = f"{UNAVAILABLE_TEXT[here.reason][1]} 위치를 지어내지 말고 이 이유를 알려 준다."
+    elif here.confidence is Confidence.NEEDS_CONFIRMATION:
+        note = "추정한 위치다. 추정이라고 밝힌다. 몇 층인지는 GPS로 알 수 없다."
+    else:
+        note = "'OO 인근'이라고 답한다. 정확한 지점이 아니라 가장 가까운 장소다."
+    return ToolOk(
+        llm={
+            "confidence": here.confidence.value,
+            "place": _place_llm(_to_summary(here.place)) if here.place else None,
+            "accuracyMeters": _meters(here.accuracy_meters),
+            "distanceMeters": _meters(here.distance_meters),
+            "candidates": [p.name for p in here.candidates],
+            "note": note,
+        }
+    )
 
 
 def search_place_tool(engine: Engine, args: SearchPlaceInput) -> ToolOk:
@@ -366,6 +471,29 @@ def locate_room(
         place_name=building_place.name if building_place else None,
         precision="BUILDING",
     )
+
+
+def describe_location(location: UserLocation | None) -> str:
+    """AI 프롬프트에 넣을 현재 위치 한 줄. 위경도는 넣지 않는다."""
+    here = geo.ground_location(repository.get_engine().graph, location)
+    if here.reason is not None:
+        return f"현재 위치: {UNAVAILABLE_TEXT[here.reason][0]}"
+    assert here.place is not None  # reason이 없으면 항상 장소가 있다
+    meters = _meters(here.accuracy_meters)
+    accuracy = f"정확도 약 {meters}m" if meters is not None else "정확도 모름"
+    if here.confidence is Confidence.NEEDS_CONFIRMATION:
+        indoor = "실내 가능, " if here.building is not None else ""
+        return f"현재 위치: {here.place.name} 인근 추정 ({indoor}{accuracy})"
+    outdoor = " 실외" if here.place.floor == 0 else ""
+    return f"현재 위치: {here.place.name} 인근{outdoor} ({accuracy})"
+
+
+def current_place(location: UserLocation | None) -> PlaceSummary | None:
+    """현재 위치를 출발지로 바로 써도 될 때만 가장 가까운 장소를 돌려준다."""
+    here = geo.ground_location(repository.get_engine().graph, location)
+    if here.confidence is not Confidence.HIGH_CONFIDENCE or here.place is None:
+        return None
+    return _to_summary(here.place)
 
 
 def get_place(place_id: int) -> PlaceSummary | None:

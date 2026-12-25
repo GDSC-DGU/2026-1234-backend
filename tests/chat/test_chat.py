@@ -9,6 +9,7 @@ from app.core.config import Settings
 from app.main import app
 from app.programs.dependencies import get_result_store
 from app.programs.result_store import MemoryResultStore
+from app.programs.schemas import UserLocation
 from tests.conftest import auth
 
 pytestmark = pytest.mark.anyio
@@ -25,7 +26,13 @@ class RecordingAi:
         self.result_ids: list[str] = []
         self.fail = False
 
-    async def respond(self, conversation_id: int, messages: list[ChatTurn]) -> AiReply:
+    async def respond(
+        self,
+        conversation_id: int,
+        messages: list[ChatTurn],
+        *,
+        location: UserLocation | None = None,
+    ) -> AiReply:
         if self.fail:
             raise RuntimeError("AI down")
         self.calls.append(messages)

@@ -28,13 +28,14 @@ logger = logging.getLogger(__name__)
 def list_tools(registry: ToolRegistry) -> list[ToolInfo]:
     """AI 서비스(/api/v1/skills)용 tool 목록.
 
-    사용자 문맥이 필요한 tool(내 시간표 등)은 뺀다. 이 경로는 누가 물었는지 몰라서
-    불러도 항상 LOGIN_REQUIRED가 나기 때문이다. 채팅 에이전트는 registry에서 직접 전체를 쓴다.
+    사용자(내 시간표 등)나 현재 위치가 꼭 필요한 tool은 뺀다. 이 경로는 누가 어디서 물었는지
+    몰라서 불러도 쓸모가 없기 때문이다. 문맥이 없어도 동작하는 tool(길안내)은 보여 준다.
+    채팅 에이전트는 registry에서 직접 전체를 쓴다.
     """
     return [
         ToolInfo(name=t.name, description=t.description, input_schema=t.input_schema())
         for t in registry.all()
-        if not t.wants_context
+        if not (t.requires_user or t.requires_location)
     ]
 
 

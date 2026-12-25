@@ -195,11 +195,12 @@ PLACE_EXAMPLES = "예: 정문, 중도, 신공학관 4층, 혜화관 1층, 학식
 
 
 class FindRouteInput(BaseModel):
-    from_place: str = Field(
+    from_place: str | None = Field(
+        None,
         min_length=1,
         max_length=50,
         description=f"출발 장소 이름이나 줄임말. {PLACE_EXAMPLES}. "
-        "현재 위치는 알 수 없으므로 사용자가 말하지 않았으면 먼저 물어본다",
+        "사용자가 출발지를 말하지 않았으면 비운다 (현재 위치에서 출발)",
     )
     to_place: str = Field(
         min_length=1, max_length=50, description=f"도착 장소 이름이나 줄임말. {PLACE_EXAMPLES}"
@@ -211,6 +212,10 @@ class FindRouteInput(BaseModel):
     avoid_stairs: bool = Field(
         False, description="계단을 쓰지 않는다(엘리베이터 이용). 켜면 길이 없을 수 있다"
     )
+
+
+class GetCurrentLocationInput(BaseModel):
+    """입력 없음. 위치는 채팅 요청에서 온다."""
 
 
 class SearchPlaceInput(BaseModel):

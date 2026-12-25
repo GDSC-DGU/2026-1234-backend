@@ -81,5 +81,5 @@ async def send_message(
     store: Annotated[ResultStore, Depends(get_result_store)],
 ) -> SendMessageResponse:
     return await service.send_message(
-        session, conversation_id, user, body.content, ai, store, settings
+        session, conversation_id, user, body.content, ai, store, settings, location=body.location
     )
