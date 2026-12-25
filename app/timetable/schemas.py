@@ -127,3 +127,10 @@ class GetNextCourseInput(BaseModel):
     avoid_stairs: bool = Field(
         False, description="계단을 피한다 (휠체어, 무거운 짐 등). 사용자가 원할 때만 true"
     )
+    from_current_location: bool = Field(
+        False,
+        description=(
+            "사용자가 '현재 위치에서', '여기서', '지금 있는 곳에서'처럼 출발지를 현재 위치로 "
+            "말했을 때만 true. 수업 강의실보다 현재 위치(GPS)를 먼저 쓴다"
+        ),
+    )

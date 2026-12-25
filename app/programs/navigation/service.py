@@ -220,10 +220,22 @@ def _ask_origin(here: GroundedLocation) -> ToolNeedClarification:
     return ToolNeedClarification(field="from_place", message=message, candidates=candidates)
 
 
+# LLM이 from_place를 비우지 않고 이런 말을 그대로 넣어도 현재 위치로 본다 (띄어쓰기 무시)
+CURRENT_LOCATION_WORDS = frozenset(
+    {"현재위치", "내위치", "지금위치", "여기", "이곳", "지금여기", "현위치", "내현재위치"}
+)
+
+
+def _means_current_location(from_place: str) -> bool:
+    return _normalize(from_place) in CURRENT_LOCATION_WORDS
+
+
 def _resolve_origin(
     engine: Engine, from_place: str | None, location: UserLocation | None
 ) -> tuple[PlaceSummary, dict[str, Any]] | ToolNeedClarification:
     """(출발지, llm에 넣을 출발지 근거). 사용자가 말한 출발지가 현재 위치보다 먼저다."""
+    if from_place is not None and _means_current_location(from_place):
+        from_place = None
     if from_place is not None:
         origin = resolve_place(engine, from_place, "from_place")
         if isinstance(origin, ToolNeedClarification):
@@ -252,7 +264,7 @@ def find_route_tool(
     if isinstance(destination, ToolNeedClarification):
         return destination
     if origin.id == destination.id:
-        if args.from_place is None:
+        if origin_info["originSource"] == "current_location":
             raise ToolError("SAME_PLACE", f"현재 위치가 이미 {destination.name} 인근입니다.")
         raise ToolError("SAME_PLACE", "출발지와 도착지가 같습니다.")
 

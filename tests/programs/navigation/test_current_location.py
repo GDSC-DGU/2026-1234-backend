@@ -47,6 +47,23 @@ def test_omitted_origin_uses_current_location() -> None:
     assert result.llm["originDistanceMeters"] == 51
 
 
+@pytest.mark.parametrize("words", ["현재 위치", "현재위치", "여기", "내 위치"])
+def test_current_location_words_in_origin_use_gps(words: str) -> None:
+    # LLM이 from_place를 비우지 않고 "현재 위치"를 그대로 넣어도 GPS로 출발한다
+    result = find(outdoor(), "상록원", from_place=words)
+
+    assert isinstance(result, ToolOk)
+    assert result.llm["originSource"] == "current_location"
+    assert result.llm["from"]["name"] == OUTDOOR_PLACE
+
+
+def test_current_location_words_without_gps_ask_origin() -> None:
+    result = find(None, "상록원", from_place="현재 위치")
+
+    assert isinstance(result, ToolNeedClarification)
+    assert result.field == "from_place"
+
+
 def test_current_location_card_has_same_shape_as_named_origin() -> None:
     here = find(outdoor(), "상록원")
     named = find(None, "상록원", from_place=OUTDOOR_PLACE)

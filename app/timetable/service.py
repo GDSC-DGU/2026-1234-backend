@@ -280,12 +280,15 @@ async def next_course(
     mode: RouteMode = "FASTEST",
     avoid_stairs: bool = False,
     location: UserLocation | None = None,
+    prefer_location: bool = False,
 ) -> NextCourseResponse:
     """지금 시간과 시간표로 다음 수업을 찾고, 출발지를 정할 수 있으면 경로도 만든다.
 
     출발지: 요청한 장소 > 지금 듣는 수업 강의실 > 오늘 직전 수업 강의실 > 현재 위치(GPS)
     (요청한 장소 말고는 다음 수업이 오늘일 때만). 못 정하면 경로 없이 돌려준다.
     현재 위치는 확실할 때만 쓴다. 건물 안이거나 부정확하면 쓰지 않는다.
+    prefer_location이면 (사용자가 "현재 위치에서"라고 했으면) 요청한 장소 다음으로 현재 위치를
+    먼저 쓴다. 현재 위치를 못 쓰면 수업 강의실로 대신하지 않고 출발지 없이 돌려준다.
     """
     now = now.astimezone(KST)
     courses = (await get_timetable(session, user)).courses
@@ -327,6 +330,9 @@ async def next_course(
                 "PLACE_NOT_FOUND", f"존재하지 않는 장소입니다. ({from_place_id})"
             )
         origin = NextOrigin(place_id=place.id, place_name=place.name, source="REQUEST")
+    elif prefer_location:
+        if (here := navigation.current_place(location)) is not None:
+            origin = NextOrigin(place_id=here.id, place_name=here.name, source="CURRENT_LOCATION")
     elif days_ahead == 0:
         sources: tuple[tuple[Course | None, OriginSource], ...] = (
             (current, "CURRENT_CLASS"),
@@ -465,7 +471,12 @@ async def next_course_tool(ctx: ToolContext, args: GetNextCourseInput, now: date
     """지금 수업·다음 수업과, 지금·직전 수업 강의실(없으면 현재 위치)에서 출발하는 경로."""
     session, user = _owner(ctx)
     result = await next_course(
-        session, user, now, avoid_stairs=args.avoid_stairs, location=ctx.location
+        session,
+        user,
+        now,
+        avoid_stairs=args.avoid_stairs,
+        location=ctx.location,
+        prefer_location=args.from_current_location,
     )
     if result.next is None:
         return ToolOk(llm={"next": None, "note": NO_TIMETABLE_NOTE})
@@ -475,6 +486,12 @@ async def next_course_tool(ctx: ToolContext, args: GetNextCourseInput, now: date
     if route is not None:
         notes.append("지도와 경로선은 화면 카드로 함께 보여 준다. 답변에는 걸리는 시간만 쓴다.")
     elif result.origin is None and result.route_error is None:
+        if args.from_current_location:
+            # 사용자가 원한 출발지(현재 위치)를 못 썼다는 걸 먼저 알리게 한다
+            notes.append(
+                "사용자는 현재 위치에서 출발하길 원했지만 현재 위치를 출발지로 쓸 수 없다 "
+                f"({navigation.describe_location(ctx.location)}). 이 사실을 먼저 짧게 알린다."
+            )
         notes.append(
             "출발지를 몰라 경로가 없다. 길을 물었다면 지금 어디인지 묻고, "
             "답을 받으면 next.placeName을 도착지로 navigation_find_route를 부른다."

@@ -204,6 +204,35 @@ async def test_next_course_prefers_previous_class_over_location(
     assert after.llm == before.llm
 
 
+async def test_next_course_from_current_location_beats_previous_class(
+    ctx: ToolContext, set_now: Callable, timetable: None
+) -> None:
+    # 오전 수업이 끝나고 실외에 있을 때 "현재 위치에서 다음 수업 가는 길"을 물은 경우
+    set_now(kst(23, 12, 1))
+    here = dataclasses.replace(ctx, location=outdoor())
+
+    response = await invoke_ok("timetable_get_next_course", here, from_current_location=True)
+
+    assert response.llm["origin"] == {"placeName": OUTDOOR_PLACE, "source": "CURRENT_LOCATION"}
+    assert response.llm["route"]["totalSeconds"] > 0
+    assert f"현재 위치({OUTDOOR_PLACE} 인근)에서 걸어서 약" in response.llm["summary"]
+
+
+async def test_next_course_from_current_location_without_gps_does_not_use_classroom(
+    ctx: ToolContext, set_now: Callable, timetable: None
+) -> None:
+    # 현재 위치를 못 쓰면 직전 수업 강의실로 대신하지 않고, 못 쓴 이유와 함께 출발지를 묻는다
+    set_now(kst(23, 12, 1))
+    here = dataclasses.replace(ctx, location=outdoor(accuracy=40))
+
+    response = await invoke_ok("timetable_get_next_course", here, from_current_location=True)
+
+    assert response.llm["origin"] is None
+    assert response.llm["route"] is None
+    assert "현재 위치에서 출발하길 원했지만" in response.llm["note"]
+    assert "navigation_find_route" in response.llm["note"]
+
+
 async def test_next_course_ignores_uncertain_location(
     ctx: ToolContext, set_now: Callable, timetable: None
 ) -> None:
