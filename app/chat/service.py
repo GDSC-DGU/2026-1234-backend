@@ -19,6 +19,7 @@ from app.common.exceptions import AppException, NotFoundException
 from app.core.config import Settings
 from app.programs import service as programs_service
 from app.programs.result_store import ResultStore
+from app.programs.schemas import UserLocation
 
 logger = logging.getLogger(__name__)
 
@@ -119,7 +120,9 @@ async def send_message(
     ai: AiClient,
     store: ResultStore,
     settings: Settings,
+    location: UserLocation | None = None,
 ) -> SendMessageResponse:
+    """메시지를 AI에 보내고 답변과 함께 저장한다. location은 AI에 넘기기만 하고 저장하지 않는다."""
     conversation = await _get_owned(session, conversation_id, user)
 
     # AI를 부르기 전에 오늘 사용량을 먼저 1 예약한다 (동시 요청도 한도를 넘지 못함).
@@ -141,7 +144,7 @@ async def send_message(
     turns.append(ChatTurn(role="user", content=content))
 
     try:
-        reply = await ai.respond(conversation.id, turns)
+        reply = await ai.respond(conversation.id, turns, location=location)
     except Exception as exc:
         await repository.release_daily_message(session, user.id, day)  # 실패한 질문은 세지 않는다
         logger.exception("AI 서비스 호출 실패 (conversation=%s)", conversation.id)

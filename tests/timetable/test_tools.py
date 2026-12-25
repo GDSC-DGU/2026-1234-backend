@@ -3,6 +3,7 @@
 샘플 시간표는 test_next.py와 같다 (월·수 3개, 화·목 2개, 모두 신공학관).
 """
 
+import dataclasses
 import json
 from collections.abc import AsyncIterator, Callable
 from datetime import datetime
@@ -31,6 +32,7 @@ from app.programs.schemas import (
 from app.timetable import service as timetable_service
 from app.timetable.service import KST
 from tests.conftest import auth
+from tests.geo_helpers import OUTDOOR_PLACE, at_pixel, outdoor
 
 pytestmark = pytest.mark.anyio
 
@@ -173,6 +175,57 @@ async def test_next_course_with_route_from_previous_class(
     assert response.llm["route"]["steps"]
     assert "화면 카드" in response.llm["note"]
     assert "신공학관에서 걸어서 약" in response.llm["summary"]
+
+
+async def test_next_course_uses_current_location_without_class_origin(
+    ctx: ToolContext, set_now: Callable, timetable: None
+) -> None:
+    set_now(kst(23, 9))  # 월 09:00, 첫 수업 전이라 수업 출발지가 없다
+    here = dataclasses.replace(ctx, location=outdoor())
+
+    response = await invoke_ok("timetable_get_next_course", here)
+
+    assert response.llm["origin"] == {"placeName": OUTDOOR_PLACE, "source": "CURRENT_LOCATION"}
+    assert response.llm["route"]["totalSeconds"] > 0
+    assert f"현재 위치({OUTDOOR_PLACE} 인근)에서 걸어서 약" in response.llm["summary"]
+
+
+async def test_next_course_prefers_previous_class_over_location(
+    client: AsyncClient, ctx: ToolContext, set_now: Callable, timetable: None
+) -> None:
+    set_now(kst(23, 12, 1))
+    before = await invoke_ok("timetable_get_next_course", ctx)
+    assert before.llm["origin"] is not None
+
+    after = await invoke_ok(
+        "timetable_get_next_course", dataclasses.replace(ctx, location=outdoor())
+    )
+
+    assert after.llm == before.llm
+
+
+async def test_next_course_ignores_uncertain_location(
+    ctx: ToolContext, set_now: Callable, timetable: None
+) -> None:
+    set_now(kst(23, 9))
+    here = dataclasses.replace(ctx, location=outdoor(accuracy=40))
+
+    response = await invoke_ok("timetable_get_next_course", here)
+
+    assert response.llm["origin"] is None
+    assert "navigation_find_route" in response.llm["note"]
+
+
+async def test_next_course_when_already_near_classroom(
+    ctx: ToolContext, set_now: Callable, timetable: None
+) -> None:
+    set_now(kst(23, 9))
+    here = dataclasses.replace(ctx, location=at_pixel(703, 2696, floor=0))  # 신공학관
+
+    response = await invoke_ok("timetable_get_next_course", here)
+
+    assert response.llm["routeError"] == "SAME_PLACE"
+    assert "이미 신공학관 인근" in response.llm["summary"]
 
 
 class ScriptedLlm:

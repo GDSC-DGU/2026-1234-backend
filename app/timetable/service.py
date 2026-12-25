@@ -11,7 +11,7 @@ from app.auth.models import User
 from app.common.exceptions import AppException, NotFoundException
 from app.programs.navigation import service as navigation
 from app.programs.navigation.schemas import RouteMode
-from app.programs.schemas import ToolContext, ToolError, ToolOk
+from app.programs.schemas import ToolContext, ToolError, ToolOk, UserLocation
 from app.timetable import repository
 from app.timetable.models import TimetableCourse
 from app.timetable.parser import parse_pasted_timetable, parse_room
@@ -279,11 +279,13 @@ async def next_course(
     from_place_id: int | None = None,
     mode: RouteMode = "FASTEST",
     avoid_stairs: bool = False,
+    location: UserLocation | None = None,
 ) -> NextCourseResponse:
     """지금 시간과 시간표로 다음 수업을 찾고, 출발지를 정할 수 있으면 경로도 만든다.
 
-    출발지: 요청한 장소 > 지금 듣는 수업 강의실 > 오늘 직전 수업 강의실 (다음 수업이 오늘일 때만).
-    GPS가 없어서 이 순서로 정하고, 못 정하면 경로 없이 돌려준다.
+    출발지: 요청한 장소 > 지금 듣는 수업 강의실 > 오늘 직전 수업 강의실 > 현재 위치(GPS)
+    (요청한 장소 말고는 다음 수업이 오늘일 때만). 못 정하면 경로 없이 돌려준다.
+    현재 위치는 확실할 때만 쓴다. 건물 안이거나 부정확하면 쓰지 않는다.
     """
     now = now.astimezone(KST)
     courses = (await get_timetable(session, user)).courses
@@ -336,6 +338,8 @@ async def next_course(
                 origin = NextOrigin(place_id=found[0], place_name=found[1], source=source)
                 origin_course = course
                 break
+        if origin is None and (here := navigation.current_place(location)) is not None:
+            origin = NextOrigin(place_id=here.id, place_name=here.name, source="CURRENT_LOCATION")
 
     route = None
     route_error: str | None = None
@@ -364,9 +368,13 @@ async def next_course(
         f"다음 수업: {_when(upcoming, days_ahead, starts_in)} {upcoming.name} · {_where(upcoming)}"
     )
     building = upcoming.location.building_name if upcoming.location else ""
+    from_here = origin is not None and origin.source == "CURRENT_LOCATION"
     if route:
         minutes = max(1, math.ceil(route.summary.total_seconds / 60))
-        parts.append(f"{origin.place_name if origin else ''}에서 걸어서 약 {minutes}분")
+        start = origin.place_name if origin else ""
+        if from_here:
+            start = f"현재 위치({start} 인근)"
+        parts.append(f"{start}에서 걸어서 약 {minutes}분")
         if upcoming.location and upcoming.location.precision == "BUILDING" and upcoming.floor:
             label = navigation.floor_label(upcoming.floor)
             parts.append(f"{label} 안내 데이터가 없어 {building}까지 안내합니다")
@@ -377,7 +385,9 @@ async def next_course(
             "층 사이 길안내 데이터는 아직 없습니다"
         )
     elif route_error == "SAME_PLACE":
-        parts.append("같은 곳에서 이어지는 수업입니다")
+        parts.append(
+            f"이미 {building} 인근입니다" if from_here else "같은 곳에서 이어지는 수업입니다"
+        )
     elif route_error == "NO_LOCATION":
         parts.append("강의실 건물을 몰라 길안내를 할 수 없습니다")
     elif origin is None:
@@ -452,9 +462,11 @@ async def courses_tool(ctx: ToolContext, args: GetCoursesInput) -> ToolOk:
 
 
 async def next_course_tool(ctx: ToolContext, args: GetNextCourseInput, now: datetime) -> ToolOk:
-    """지금 수업·다음 수업과, 지금·직전 수업 강의실에서 출발하는 경로."""
+    """지금 수업·다음 수업과, 지금·직전 수업 강의실(없으면 현재 위치)에서 출발하는 경로."""
     session, user = _owner(ctx)
-    result = await next_course(session, user, now, avoid_stairs=args.avoid_stairs)
+    result = await next_course(
+        session, user, now, avoid_stairs=args.avoid_stairs, location=ctx.location
+    )
     if result.next is None:
         return ToolOk(llm={"next": None, "note": NO_TIMETABLE_NOTE})
 

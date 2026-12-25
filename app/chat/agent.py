@@ -11,13 +11,14 @@ import datetime as dt
 import json
 import logging
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
 
 from app.chat.ai_client import AiReply, ChatTurn
 from app.chat.schemas import MessageRole
 from app.common.exceptions import NotFoundException
 from app.programs import service as programs_service
+from app.programs.navigation import service as navigation_service
 from app.programs.registry import ToolRegistry
 from app.programs.result_store import ResultStore
 from app.programs.schemas import (
@@ -25,6 +26,7 @@ from app.programs.schemas import (
     InvokeNeedClarificationResponse,
     InvokeOkResponse,
     ToolContext,
+    UserLocation,
 )
 
 logger = logging.getLogger(__name__)
@@ -124,9 +126,11 @@ class LlmClient(Protocol):
     ) -> LlmStep: ...
 
 
-def build_system_prompt(today: dt.date) -> str:
-    # 날짜처럼 바뀌는 값은 맨 끝에 둔다 (앞부분이 같아야 LLM 쪽 캐시가 잘 맞는다)
-    return f"{SYSTEM_PROMPT}\n오늘 날짜(한국 시간): {today.isoformat()} ({_weekday(today)})"
+def build_system_prompt(today: dt.date, location_line: str | None = None) -> str:
+    # 날짜처럼 바뀌는 값은 맨 끝에 둔다 (앞부분이 같아야 LLM 쪽 캐시가 잘 맞는다).
+    # 위치는 날짜보다 자주 바뀌므로 더 뒤에 둔다.
+    prompt = f"{SYSTEM_PROMPT}\n오늘 날짜(한국 시간): {today.isoformat()} ({_weekday(today)})"
+    return f"{prompt}\n{location_line}" if location_line else prompt
 
 
 def _weekday(day: dt.date) -> str:
@@ -169,8 +173,17 @@ class AgentAiClient:
             for t in self._registry.all()
         ]
 
-    async def respond(self, conversation_id: int, messages: list[ChatTurn]) -> AiReply:
-        system = build_system_prompt(self._today())
+    async def respond(
+        self,
+        conversation_id: int,
+        messages: list[ChatTurn],
+        *,
+        location: UserLocation | None = None,
+    ) -> AiReply:
+        # 이 클라이언트는 요청 본문을 모르는 채 만들어지므로, 위치는 부를 때 문맥에 넣는다
+        context = replace(self._context, location=location)
+        # LLM에는 위경도 대신 계산해 둔 요약만 준다 (좌표를 주면 거리·장소를 지어내기 쉽다)
+        system = build_system_prompt(self._today(), navigation_service.describe_location(location))
         tools = self.tool_specs()
         transcript: list[TranscriptItem] = [HistoryTurn(m.role, m.content) for m in messages]
         result_ids: list[str] = []
@@ -181,7 +194,7 @@ class AgentAiClient:
                 return AiReply(reply=step.text.strip() or FALLBACK_REPLY, result_ids=result_ids)
             transcript.append(step)
             # 같은 DB 세션을 쓰므로 tool은 한 번에 하나씩 실행한다
-            results = [await self._run(call, result_ids) for call in step.tool_calls]
+            results = [await self._run(call, result_ids, context) for call in step.tool_calls]
             transcript.append(ToolResults(results))
 
         logger.warning(
@@ -190,7 +203,7 @@ class AgentAiClient:
         final = await self._llm.next_step(system, transcript, [])
         return AiReply(reply=final.text.strip() or FALLBACK_REPLY, result_ids=result_ids)
 
-    async def _run(self, call: ToolCall, result_ids: list[str]) -> ToolResult:
+    async def _run(self, call: ToolCall, result_ids: list[str], context: ToolContext) -> ToolResult:
         if call.parse_error is not None:
             body = {
                 "status": "error",
@@ -205,7 +218,7 @@ class AgentAiClient:
                 call.name,
                 call.arguments,
                 self._tool_timeout,
-                self._context,
+                context,
             )
         except NotFoundException:
             body = {

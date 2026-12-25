@@ -81,7 +81,7 @@ class TimetableResponse(CamelModel):
 
 # ---- 다음 수업 ----
 
-OriginSource = Literal["REQUEST", "CURRENT_CLASS", "PREVIOUS_CLASS"]
+OriginSource = Literal["REQUEST", "CURRENT_CLASS", "PREVIOUS_CLASS", "CURRENT_LOCATION"]
 
 
 class NextOrigin(CamelModel):
@@ -89,7 +89,8 @@ class NextOrigin(CamelModel):
     place_name: str
     source: OriginSource = Field(
         description=(
-            "REQUEST=요청한 출발지, CURRENT_CLASS=지금 듣는 수업, PREVIOUS_CLASS=오늘 직전 수업"
+            "REQUEST=요청한 출발지, CURRENT_CLASS=지금 듣는 수업, PREVIOUS_CLASS=오늘 직전 수업, "
+            "CURRENT_LOCATION=현재 위치(GPS)에서 가까운 장소. 채팅에서만 나온다"
         )
     )
 

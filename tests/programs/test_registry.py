@@ -164,13 +164,16 @@ def test_load_programs_fails_loudly_on_typo() -> None:
         load_programs(["app.programs.no_such_program.tools"])
 
 
-def test_skills_list_hides_tools_that_need_context() -> None:
-    # skills API로는 누가 물었는지 몰라 항상 LOGIN_REQUIRED가 나므로 목록에서 뺀다
+def test_skills_list_hides_tools_that_need_user_or_location() -> None:
+    # skills API로는 누가 어디서 물었는지 몰라 항상 실패하므로 목록에서 뺀다.
+    # 문맥을 받기만 하고 없어도 동작하는 tool(navigation_find_route)은 그대로 보여 준다.
     registry = ToolRegistry()
     registry.register("demo_hello", "인사한다", hello)
     registry.register("demo_ctx", "문맥 받기", hello_with_context)
+    registry.tool("demo_user", "로그인 필요", requires_user=True)(hello_with_context)
+    registry.tool("demo_place", "위치 필요", requires_location=True)(hello_with_context)
 
-    assert [t.name for t in service.list_tools(registry)] == ["demo_hello"]
+    assert [t.name for t in service.list_tools(registry)] == ["demo_hello", "demo_ctx"]
 
 
 async def add_duplicate_user(args: HelloInput, ctx: ToolContext) -> ToolOk:

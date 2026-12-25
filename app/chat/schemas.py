@@ -4,6 +4,7 @@ from typing import Any, Literal
 from pydantic import Field
 
 from app.common.schemas import CamelModel
+from app.programs.schemas import UserLocation
 
 MessageRole = Literal["user", "assistant"]
 
@@ -40,6 +41,9 @@ class CreateConversationRequest(CamelModel):
 
 class SendMessageRequest(CamelModel):
     content: str = Field(min_length=1, max_length=2000)
+    location: UserLocation | None = Field(
+        None, description="현재 위치(GPS). 길안내 출발지를 정할 때만 쓰고 저장하지 않는다"
+    )
 
 
 class SendMessageResponse(CamelModel):

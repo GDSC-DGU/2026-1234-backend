@@ -5,7 +5,7 @@
 """
 
 from dataclasses import dataclass, field
-from typing import Annotated, Protocol
+from typing import Annotated, Any, Protocol
 
 import httpx
 from fastapi import Depends
@@ -18,7 +18,7 @@ from app.core.config import Settings, get_settings
 from app.programs.dependencies import get_registry, get_result_store
 from app.programs.registry import ToolRegistry
 from app.programs.result_store import ResultStore
-from app.programs.schemas import ToolContext
+from app.programs.schemas import ToolContext, UserLocation
 
 
 @dataclass(frozen=True)
@@ -35,13 +35,25 @@ class AiReply:
 
 
 class AiClient(Protocol):
-    async def respond(self, conversation_id: int, messages: list[ChatTurn]) -> AiReply: ...
+    async def respond(
+        self,
+        conversation_id: int,
+        messages: list[ChatTurn],
+        *,
+        location: UserLocation | None = None,
+    ) -> AiReply: ...
 
 
 class FakeAiClient:
     """AI 서비스 연결 전 임시 응답. 받은 메시지를 그대로 돌려준다."""
 
-    async def respond(self, conversation_id: int, messages: list[ChatTurn]) -> AiReply:
+    async def respond(
+        self,
+        conversation_id: int,
+        messages: list[ChatTurn],
+        *,
+        location: UserLocation | None = None,
+    ) -> AiReply:
         last = messages[-1].content if messages else ""
         return AiReply(reply=f"(AI 연결 전 임시 답변) 받은 메시지: {last}")
 
@@ -68,11 +80,19 @@ class HttpAiClient:
         self._timeout = timeout_seconds
         self._transport = transport
 
-    async def respond(self, conversation_id: int, messages: list[ChatTurn]) -> AiReply:
-        payload = {
+    async def respond(
+        self,
+        conversation_id: int,
+        messages: list[ChatTurn],
+        *,
+        location: UserLocation | None = None,
+    ) -> AiReply:
+        payload: dict[str, Any] = {
             "conversationId": conversation_id,
             "messages": [{"role": m.role, "content": m.content} for m in messages],
         }
+        if location is not None:
+            payload["location"] = location.model_dump(mode="json", by_alias=True)
         async with httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client:
             response = await client.post(self._url, json=payload, headers=self._headers)
             response.raise_for_status()
