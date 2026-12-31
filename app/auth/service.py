@@ -1,10 +1,12 @@
+from typing import Any
+
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import repository
 from app.auth.firebase import FirebaseIdentity
-from app.auth.models import User
-from app.auth.schemas import UserResponse
+from app.auth.models import User, UserSettings
+from app.auth.schemas import UpdateUserSettingsRequest, UserResponse, UserSettingsResponse
 from app.common.exceptions import EmailNotAllowedException
 from app.core.config import Settings
 
@@ -74,10 +76,42 @@ def to_response(user: User, settings: Settings) -> UserResponse:
     )
 
 
+async def get_user_settings(session: AsyncSession, user: User) -> UserSettingsResponse:
+    saved = await repository.get_settings(session, user.id)
+    if saved is None:
+        return UserSettingsResponse()
+    return UserSettingsResponse(character=saved.character, home_widgets=saved.home_widgets)
+
+
+async def update_user_settings(
+    session: AsyncSession, user: User, request: UpdateUserSettingsRequest
+) -> UserSettingsResponse:
+    """보낸 필드만 바꾼다."""
+    user_id = user.id
+    changes = request.model_dump(exclude_unset=True)
+    try:
+        saved = await _save_settings(session, user_id, changes)
+    except IntegrityError:
+        # 같은 사용자의 첫 저장 두 개가 동시에 들어온 경우: 먼저 저장된 행에 이어서 바꾼다.
+        await session.rollback()
+        saved = await _save_settings(session, user_id, changes)
+    return UserSettingsResponse(character=saved.character, home_widgets=saved.home_widgets)
+
+
+async def _save_settings(
+    session: AsyncSession, user_id: int, changes: dict[str, Any]
+) -> UserSettings:
+    saved = await repository.get_settings(session, user_id) or UserSettings(user_id=user_id)
+    for field, value in changes.items():
+        setattr(saved, field, value)
+    return await repository.save_settings(session, saved)
+
+
 async def delete_account(session: AsyncSession, user: User) -> None:
     """회원 탈퇴: 사용자와 그 사용자의 모든 데이터를 한 번에 지운다.
 
-    지우는 것: 대화·메시지, 하루 사용량, 시간표, 채팅에서 만든 tool 결과(카드 데이터), 사용자 정보.
+    지우는 것: 대화·메시지, 하루 사용량, 시간표, 채팅에서 만든 tool 결과(카드 데이터), 화면 설정,
+    사용자 정보.
     한 트랜잭션이라 중간에 실패하면 아무것도 지워지지 않는다.
     Firebase(Google) 계정은 지우지 않는다. 같은 계정으로 다시 로그인하면 새 사용자로 가입된다.
     """
@@ -91,5 +125,6 @@ async def delete_account(session: AsyncSession, user: User) -> None:
     await chat_service.delete_user_data(session, user_id)
     await timetable_service.delete_user_data(session, user_id)
     await programs_service.delete_user_results(session, user_id)
+    await repository.delete_settings(session, user_id)
     await repository.delete(session, user)
     await session.commit()
