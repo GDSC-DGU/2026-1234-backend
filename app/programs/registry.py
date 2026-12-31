@@ -15,6 +15,7 @@ PROGRAM_MODULES: list[str] = [
     "app.programs.notice.tools",
     "app.programs.navigation.tools",
     "app.timetable.tools",
+    "app.programs.guide.tools",
 ]
 
 # <프로그램>_<기능>. OpenAI·Claude tool 이름 규칙(영문·숫자·_·-, 64자 이하) 안에 들어간다.
