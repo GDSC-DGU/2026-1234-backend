@@ -111,7 +111,7 @@ async def delete_account(session: AsyncSession, user: User) -> None:
     """회원 탈퇴: 사용자와 그 사용자의 모든 데이터를 한 번에 지운다.
 
     지우는 것: 대화·메시지, 하루 사용량, 시간표, 채팅에서 만든 tool 결과(카드 데이터), 화면 설정,
-    사용자 정보.
+    저장한 경로(공유 링크 포함), 사용자 정보.
     한 트랜잭션이라 중간에 실패하면 아무것도 지워지지 않는다.
     Firebase(Google) 계정은 지우지 않는다. 같은 계정으로 다시 로그인하면 새 사용자로 가입된다.
     """
@@ -119,12 +119,14 @@ async def delete_account(session: AsyncSession, user: User) -> None:
     # auth.dependencies → auth.service → chat → auth.dependencies 순환 import가 된다.
     from app.chat import service as chat_service
     from app.programs import service as programs_service
+    from app.programs.navigation import service as navigation_service
     from app.timetable import service as timetable_service
 
     user_id = user.id
     await chat_service.delete_user_data(session, user_id)
     await timetable_service.delete_user_data(session, user_id)
     await programs_service.delete_user_results(session, user_id)
+    await navigation_service.delete_user_data(session, user_id)
     await repository.delete_settings(session, user_id)
     await repository.delete(session, user)
     await session.commit()

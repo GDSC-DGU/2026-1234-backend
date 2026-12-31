@@ -11,6 +11,7 @@ from app.chat import models as chat_models  # noqa: F401  테이블 등록용
 from app.core.config import get_settings
 from app.core.database import Base
 from app.programs import models as programs_models  # noqa: F401  테이블 등록용
+from app.programs.navigation import models as navigation_models  # noqa: F401  테이블 등록용
 from app.timetable import models as timetable_models  # noqa: F401  테이블 등록용
 
 # this is the Alembic Config object, which provides
