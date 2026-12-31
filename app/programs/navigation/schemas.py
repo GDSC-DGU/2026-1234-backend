@@ -175,8 +175,9 @@ class BuildingDetailResponse(CamelModel):
     facilities: list[Facility]
 
 
-class RoomLocation(CamelModel):
+class RoomLocation(CamelModel, frozen=True):
     """강의실(건물 이름 + 층)을 길안내 장소로 바꾼 결과. 시간표 같은 다른 기능이 쓴다.
+    같은 결과를 기억해 두고 여러 요청에 함께 쓰므로 값을 바꾸지 못하게 한다.
 
     precision: FLOOR=그 층까지 안내 가능, BUILDING=건물까지만 안내 가능(그 층 데이터 없음)
     """

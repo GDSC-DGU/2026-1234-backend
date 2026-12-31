@@ -3,9 +3,10 @@ from collections.abc import Sequence
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.common.time import DAYS
 from app.timetable.models import TimetableCourse
 
-DAY_ORDER = {"MON": 0, "TUE": 1, "WED": 2, "THU": 3, "FRI": 4, "SAT": 5, "SUN": 6}
+DAY_ORDER = {day: i for i, day in enumerate(DAYS)}
 
 
 async def list_courses(session: AsyncSession, user_id: int) -> list[TimetableCourse]:

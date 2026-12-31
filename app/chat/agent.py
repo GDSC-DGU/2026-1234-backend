@@ -3,8 +3,8 @@
 흐름: 대화 + tool 목록을 LLM에 보낸다 → LLM이 tool 사용을 요청하면 백엔드 안에서 바로 실행하고
 결과를 돌려준다 → LLM이 tool 없이 답할 때까지 반복한다 → 답변과 화면 카드용 result_id를 돌려준다.
 
-어떤 LLM을 쓸지는 아직 정하지 않았다. `LlmClient`를 구현한 어댑터(Claude, Gemini 등)를 하나 만들어
-`AgentAiClient`에 넘기면 된다. 이 파일은 특정 회사의 SDK를 쓰지 않는다.
+이 파일은 특정 회사의 LLM을 모른다. `LlmClient`를 구현한 어댑터를 `AgentAiClient`에 넘겨 쓴다.
+지금 쓰는 어댑터는 OpenAI 호환 API용 `llm_openai.py`다.
 """
 
 import datetime as dt
@@ -14,9 +14,12 @@ from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
 
-from app.chat.ai_client import AiReply, ChatTurn
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.chat.ai_types import AiReply, ChatTurn
 from app.chat.schemas import MessageRole
 from app.common.exceptions import NotFoundException
+from app.common.time import today_kst
 from app.programs import service as programs_service
 from app.programs.navigation import service as navigation_service
 from app.programs.registry import ToolRegistry
@@ -31,7 +34,6 @@ from app.programs.schemas import (
 
 logger = logging.getLogger(__name__)
 
-KST = dt.timezone(dt.timedelta(hours=9), "KST")
 DEFAULT_MAX_STEPS = 5  # LLM이 tool을 쓰는 왕복 최대 횟수 (무한 반복·비용 방지)
 FALLBACK_REPLY = "죄송해요, 지금은 답변을 만들지 못했어요. 잠시 후 다시 물어봐 주세요."
 
@@ -138,10 +140,6 @@ def _weekday(day: dt.date) -> str:
     return "월화수목금토일"[day.weekday()] + "요일"
 
 
-def _today_kst() -> dt.date:
-    return dt.datetime.now(KST).date()
-
-
 def _dump(data: dict[str, Any]) -> str:
     return json.dumps(data, ensure_ascii=False, default=str)
 
@@ -156,7 +154,7 @@ class AgentAiClient:
         store: ResultStore,
         tool_timeout_seconds: float,
         max_steps: int = DEFAULT_MAX_STEPS,
-        today: Callable[[], dt.date] = _today_kst,
+        today: Callable[[], dt.date] = today_kst,
         context: ToolContext | None = None,
     ) -> None:
         self._llm = llm
@@ -197,12 +195,18 @@ class AgentAiClient:
             # 같은 DB 세션을 쓰므로 tool은 한 번에 하나씩 실행한다
             results = [await self._run(call, result_ids, context) for call in step.tool_calls]
             transcript.append(ToolResults(results))
+            await self._release_connection()
 
         logger.warning(
             "tool 왕복이 %s번을 넘어 답변만 요청합니다 (대화 %s)", self._max_steps, conversation_id
         )
         final = await self._llm.next_step(system, transcript, [])
         return AiReply(reply=final.text.strip() or FALLBACK_REPLY, result_ids=result_ids)
+
+    async def _release_connection(self) -> None:
+        """tool이 연 트랜잭션을 끝내, 다음 LLM 답변을 기다리는 동안 DB 연결을 붙잡지 않게 한다."""
+        if isinstance(self._context.session, AsyncSession):
+            await self._context.session.commit()
 
     async def _run(self, call: ToolCall, result_ids: list[str], context: ToolContext) -> ToolResult:
         if call.parse_error is not None:

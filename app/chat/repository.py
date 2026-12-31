@@ -103,13 +103,6 @@ async def release_daily_message(session: AsyncSession, user_id: int, day: date) 
     await session.commit()
 
 
-async def get_daily_count(session: AsyncSession, user_id: int, day: date) -> int:
-    result = await session.execute(
-        select(DailyUsage.count).where(DailyUsage.user_id == user_id, DailyUsage.day == day)
-    )
-    return result.scalar_one_or_none() or 0
-
-
 async def add_messages(
     session: AsyncSession, conversation: Conversation, messages: list[Message]
 ) -> list[Message]:

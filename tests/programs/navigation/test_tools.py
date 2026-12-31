@@ -6,7 +6,7 @@ from httpx import AsyncClient
 
 import app.programs.navigation.tools  # noqa: F401  (tool 등록)
 from app.core.config import Settings
-from app.programs.navigation import service
+from app.programs.navigation import tool_service
 from app.programs.navigation.repository import get_engine
 from app.programs.navigation.schemas import FindRouteInput, GetBuildingInput
 from app.programs.schemas import ToolOk
@@ -159,7 +159,7 @@ async def test_find_route_missing_destination(client: AsyncClient) -> None:
 
 
 def test_find_route_ui_is_route_response() -> None:
-    result = service.find_route_tool(
+    result = tool_service.find_route_tool(
         get_engine(), FindRouteInput(from_place="정문", to_place="중앙도서관")
     )
 
@@ -173,7 +173,7 @@ def test_find_route_ui_is_route_response() -> None:
 
 def test_find_route_ui_uses_public_image_urls() -> None:
     # 샘플 route_04: 혜화관 → 신공학관 3층은 단면도가 있는 실내 구간을 지난다
-    result = service.find_route_tool(
+    result = tool_service.find_route_tool(
         get_engine(), FindRouteInput(from_place="혜화관", to_place="신공학관 3층")
     )
 
@@ -224,7 +224,7 @@ async def test_get_building_unknown(client: AsyncClient) -> None:
 
 
 def test_get_building_ui_is_building_detail() -> None:
-    result = service.get_building_tool(get_engine(), GetBuildingInput(building="신공학관"))
+    result = tool_service.get_building_tool(get_engine(), GetBuildingInput(building="신공학관"))
 
     assert isinstance(result, ToolOk)
     assert result.ui is not None

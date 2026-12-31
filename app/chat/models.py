@@ -1,14 +1,11 @@
-from datetime import UTC, date, datetime
+from datetime import date, datetime
 from typing import Any
 
 from sqlalchemy import JSON, Date, DateTime, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.common.time import utc_now
 from app.core.database import Base
-
-
-def utc_now() -> datetime:
-    return datetime.now(UTC)
 
 
 class Conversation(Base):
@@ -31,7 +28,7 @@ class Conversation(Base):
 class Message(Base):
     __tablename__ = "messages"
     __table_args__ = (
-        # 하루 질문 수 세기: user_id + role + created_at
+        # 회원 탈퇴 때 사용자의 메시지를 찾는 데 쓴다 (맨 앞이 user_id)
         Index("ix_messages_user_role_created", "user_id", "role", "created_at"),
     )
 
@@ -39,7 +36,7 @@ class Message(Base):
     conversation_id: Mapped[int] = mapped_column(
         ForeignKey("conversations.id", ondelete="CASCADE"), index=True
     )
-    # 대화 주인. 하루 질문 수를 대화 테이블과 join 없이 세려고 메시지에도 둔다.
+    # 대화 주인. 회원 탈퇴 때 대화 테이블과 join 없이 지우려고 메시지에도 둔다.
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     role: Mapped[str] = mapped_column(String(20))  # "user" | "assistant"
     content: Mapped[str] = mapped_column(Text)

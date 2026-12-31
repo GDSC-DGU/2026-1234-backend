@@ -1,4 +1,4 @@
-from app.programs.navigation import service
+from app.programs.navigation import tool_service
 from app.programs.navigation.repository import get_engine
 from app.programs.navigation.schemas import (
     FindRouteInput,
@@ -22,7 +22,7 @@ from app.programs.schemas import ToolContext, ToolNeedClarification, ToolOk
     ),
 )
 async def find_route(args: FindRouteInput, ctx: ToolContext) -> ToolOk | ToolNeedClarification:
-    return service.find_route_tool(get_engine(), args, ctx.location)
+    return tool_service.find_route_tool(get_engine(), args, ctx.location)
 
 
 @tool(
@@ -34,7 +34,7 @@ async def find_route(args: FindRouteInput, ctx: ToolContext) -> ToolOk | ToolNee
     requires_location=True,
 )
 async def get_current_location(args: GetCurrentLocationInput, ctx: ToolContext) -> ToolOk:
-    return service.get_current_location_tool(get_engine(), ctx.location)
+    return tool_service.get_current_location_tool(get_engine(), ctx.location)
 
 
 @tool(
@@ -45,7 +45,7 @@ async def get_current_location(args: GetCurrentLocationInput, ctx: ToolContext) 
     ),
 )
 async def search_place(args: SearchPlaceInput) -> ToolOk:
-    return service.search_place_tool(get_engine(), args)
+    return tool_service.search_place_tool(get_engine(), args)
 
 
 @tool(
@@ -55,4 +55,4 @@ async def search_place(args: SearchPlaceInput) -> ToolOk:
     ),
 )
 async def get_building(args: GetBuildingInput) -> ToolOk | ToolNeedClarification:
-    return service.get_building_tool(get_engine(), args)
+    return tool_service.get_building_tool(get_engine(), args)

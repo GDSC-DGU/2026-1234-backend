@@ -4,6 +4,7 @@ from typing import Any
 
 import httpx
 
+from app.common.time import today_kst as today_kst  # tools.py와 테스트가 여기서 가져다 쓴다
 from app.programs.cafeteria import source
 from app.programs.cafeteria.schemas import Cafeteria, DayMenu, GetMenuInput, TodayMenuResponse
 from app.programs.schemas import Candidate, ToolError, ToolNeedClarification, ToolOk
@@ -21,10 +22,6 @@ SELECTED_CLOSED_NOTE = (
     "선택한 식당({closed})은 이 날 휴무이거나 아직 식단이 올라오지 않았습니다. "
     "이 날 영업하는 식당: {open}"
 )
-
-
-def today_kst() -> dt.date:
-    return dt.datetime.now(source.KST).date()
 
 
 def _normalize(text: str) -> str:

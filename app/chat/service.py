@@ -1,13 +1,13 @@
 import logging
-from datetime import UTC, date, datetime, timedelta, timezone
+from datetime import timedelta
 
 from fastapi import status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.models import User
 from app.chat import repository
-from app.chat.ai_client import AiClient, ChatTurn
-from app.chat.models import Conversation, Message, utc_now
+from app.chat.ai_types import AiClient, ChatTurn
+from app.chat.models import Conversation, Message
 from app.chat.schemas import (
     Card,
     ConversationDetail,
@@ -16,6 +16,7 @@ from app.chat.schemas import (
     SendMessageResponse,
 )
 from app.common.exceptions import AppException, NotFoundException
+from app.common.time import today_kst, utc_now
 from app.core.config import Settings
 from app.programs import service as programs_service
 from app.programs.result_store import ResultStore
@@ -25,13 +26,6 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_TITLE = "새 대화"
 TITLE_FROM_MESSAGE_LENGTH = 30
-KST = timezone(timedelta(hours=9))  # 한국은 서머타임이 없어 고정 +9시간
-
-
-def start_of_today_kst(now: datetime) -> datetime:
-    """한국 시간 오늘 0시를 UTC로 돌려준다. 하루 질문 수는 이 시각부터 센다."""
-    today = now.astimezone(KST).date()
-    return datetime(today.year, today.month, today.day, tzinfo=KST).astimezone(UTC)
 
 
 def to_message_response(message: Message) -> MessageResponse:
@@ -92,15 +86,6 @@ async def delete_conversation(session: AsyncSession, conversation_id: int, user:
     await repository.delete_conversation(session, conversation)
 
 
-def today_kst(now: datetime) -> date:
-    return now.astimezone(KST).date()
-
-
-async def remaining_today(session: AsyncSession, user: User, settings: Settings) -> int:
-    used = await repository.get_daily_count(session, user.id, today_kst(utc_now()))
-    return max(0, settings.daily_message_limit - used)
-
-
 async def _collect_cards(store: ResultStore, result_ids: list[str], owner_id: int) -> list[dict]:
     cards = []
     for result_id in result_ids:
@@ -126,7 +111,7 @@ async def send_message(
     conversation = await _get_owned(session, conversation_id, user)
 
     # AI를 부르기 전에 오늘 사용량을 먼저 1 예약한다 (동시 요청도 한도를 넘지 못함).
-    day = today_kst(utc_now())
+    day = today_kst()
     used = await repository.reserve_daily_message(
         session, user.id, day, settings.daily_message_limit
     )
@@ -142,6 +127,8 @@ async def send_message(
     )
     turns = [ChatTurn(role=m.role, content=m.content) for m in history]  # type: ignore[arg-type]
     turns.append(ChatTurn(role="user", content=content))
+    # 조회가 연 트랜잭션을 끝낸다. AI 답변을 기다리는 수십 초 동안 DB 연결을 붙잡지 않기 위해서다.
+    await session.commit()
 
     try:
         reply = await ai.respond(conversation.id, turns, location=location)

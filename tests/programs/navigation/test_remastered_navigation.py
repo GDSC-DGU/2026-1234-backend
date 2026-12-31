@@ -3,13 +3,15 @@
 """
 
 from dataclasses import FrozenInstanceError
+from typing import Any
 
 import pytest
 from httpx import AsyncClient
 
-from app.programs.navigation import service
+from app.programs.navigation import place_lookup, service
 from app.programs.navigation.formatter import FLAT_WALK_KCAL_PER_SECOND, format_route_response
 from app.programs.navigation.repository import STATIC_DIR, get_engine
+from app.programs.navigation.schemas import RoomLocation
 from app.programs.navigation.search import search_places
 
 pytestmark = pytest.mark.anyio
@@ -299,3 +301,24 @@ async def test_hyehwa_103_from_fourth_floor_entrance_uses_central_stairs(
     assert {728, 722} <= set(node_ids)
     assert 779 not in node_ids
     assert node_ids[-1] == 754
+
+
+def test_locate_room_searches_same_room_only_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    # 시간표를 볼 때마다 수업 수만큼 불려서, 같은 강의실은 다시 찾지 않는다
+    searched = []
+    original = place_lookup.locate_room
+
+    def counting(*args: Any) -> RoomLocation | None:
+        searched.append(args[1:])
+        return original(*args)
+
+    monkeypatch.setattr(place_lookup, "locate_room", counting)
+    service.locate_room.cache_clear()
+
+    first = service.locate_room("신공학관", 4, "4142")
+    second = service.locate_room("신공학관", 4, "4142")
+    other = service.locate_room("신공학관", 5, "5145")
+
+    assert first == second
+    assert other != first
+    assert searched == [("신공학관", 4, "4142"), ("신공학관", 5, "5145")]

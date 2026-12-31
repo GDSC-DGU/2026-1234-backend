@@ -4,7 +4,9 @@ import httpx
 import pytest
 
 from app.chat.agent import AgentAiClient
-from app.chat.ai_client import ChatTurn, FakeAiClient, HttpAiClient, get_ai_client
+from app.chat.ai_client import FakeAiClient, HttpAiClient
+from app.chat.ai_types import ChatTurn
+from app.chat.dependencies import get_ai_client
 from app.core.config import Settings
 from app.programs.registry import ToolRegistry
 from app.programs.result_store import MemoryResultStore

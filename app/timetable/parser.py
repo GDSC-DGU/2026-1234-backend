@@ -23,16 +23,9 @@ import io
 import re
 from dataclasses import dataclass, field
 
-DAYS = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
-DAY_BY_KOREAN = {
-    "월": "MON",
-    "화": "TUE",
-    "수": "WED",
-    "목": "THU",
-    "금": "FRI",
-    "토": "SAT",
-    "일": "SUN",
-}
+from app.common.time import DAY_KO, DAYS
+
+DAY_BY_KOREAN = {korean: day for day, korean in DAY_KO.items()}
 
 TIME_RANGE = re.compile(r"^\s*(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})\s*$")
 WEEKS = re.compile(r"^\d+\s*주차\s*[~-]\s*\d+\s*주차$")

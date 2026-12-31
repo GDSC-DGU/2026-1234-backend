@@ -19,8 +19,9 @@ uv run pytest                             # 테스트
 uv run ruff check --fix . && uv run ruff format .   # 린트 + 포맷
 uv run alembic revision --autogenerate -m "설명"     # 마이그레이션 생성
 uv run alembic upgrade head               # 마이그레이션 적용
-docker compose up -d db                   # 로컬 PostgreSQL
 ```
+
+로컬 DB는 따로 띄우지 않는다. `.env`의 `DATABASE_URL`을 비우면 SQLite(`local.db`)를 쓴다.
 
 ## 폴더 구조 (프로그램 단위)
 
@@ -30,10 +31,11 @@ docker compose up -d db                   # 로컬 PostgreSQL
 ```
 app/
 ├── main.py            # FastAPI 앱 생성, 라우터 등록만 한다
-├── core/              # 설정(config.py), DB 세션(database.py), 보안(security.py) — 공용
-├── common/            # 공용 예외, 응답 형식, 유틸
+├── core/              # 설정(config.py), DB 세션(database.py) — 공용
+├── common/            # 공용 예외, 응답 형식, 캐시, 한국 시간(time.py)
 ├── auth/              # 로그인, 사용자
 ├── chat/              # 채팅 창구, 대화 기록, AI 서비스 호출
+├── timetable/         # 내 시간표. 프로그램처럼 tools.py가 있다 (사용자별 데이터라 따로 둔다)
 └── programs/          # 채팅이 부르는 프로그램(skill)
     ├── registry.py        # @tool 데코레이터, 프로그램 목록(PROGRAM_MODULES)
     ├── schemas.py         # tool 결과(ToolOk 등), skills API 모델
@@ -47,12 +49,14 @@ app/
         ├── service.py     # 비즈니스 로직
         └── repository.py  # DB 접근
 tests/
-├── auth/, chat/
+├── auth/, chat/, common/, timetable/
 └── programs/<프로그램>/
 migrations/            # Alembic
 ```
 
-- `auth/`, `chat/`도 프로그램 폴더와 같은 파일 구성(router, schemas, models, service, repository)을 따른다.
+- `auth/`, `chat/`, `timetable/`도 프로그램 폴더와 같은 파일 구성(router, schemas, models, service, repository)을 따른다.
+- `service.py`가 너무 커지면 같은 폴더 안에서 파일을 나눈다. 예: `navigation/`의 `tool_service.py`(AI tool 로직),
+  `place_lookup.py`(이름으로 장소 찾기). 다른 프로그램은 그래도 `service.py`만 쓴다.
 - 한 프로그램 안의 기능은 쪼개지 않는다. 예: 건물 정보는 별도 프로그램이 아니라 `navigation/` 안에 둔다.
 - 다른 프로그램의 router, repository, models를 import하지 않는다. 필요하면 그 프로그램의 `service.py` 함수만 쓴다.
 - 새 프로그램은 `tools.py`에 `@tool` 함수를 만들고 `app/programs/registry.py`의 `PROGRAM_MODULES`에 한 줄 추가한다. tool 이름은 `<프로그램>_<기능>` (예: `cafeteria_get_menu`).

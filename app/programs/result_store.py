@@ -9,7 +9,8 @@ from typing import Any, Protocol
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.programs.models import StoredToolResult, utc_now
+from app.common.time import utc_now
+from app.programs.models import StoredToolResult
 
 
 @dataclass(frozen=True)

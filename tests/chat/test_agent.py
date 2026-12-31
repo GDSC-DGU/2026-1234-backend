@@ -16,7 +16,7 @@ from app.chat.agent import (
     ToolSpec,
     TranscriptItem,
 )
-from app.chat.ai_client import ChatTurn
+from app.chat.ai_types import ChatTurn
 from app.programs.registry import ToolRegistry
 from app.programs.result_store import MemoryResultStore
 from app.programs.schemas import (
