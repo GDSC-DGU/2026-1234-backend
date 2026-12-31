@@ -113,7 +113,50 @@ class NextCourseResponse(CamelModel):
     message: str = Field(description="화면에 그대로 보여 줄 수 있는 한 줄 요약")
 
 
+# ---- 연강 이동 체크 ----
+
+TransferStatus = Literal["OK", "TIGHT", "LATE", "UNKNOWN"]
+
+
+class Transfer(CamelModel):
+    day: Day
+    from_course: Course = Field(description="먼저 끝나는 수업")
+    to_course: Course = Field(description="바로 다음 수업")
+    break_minutes: int = Field(description="두 수업 사이 쉬는 시간(분)")
+    walk_seconds: int | None = Field(description="걷는 시간(초). 계산할 수 없으면 null")
+    status: TransferStatus = Field(
+        description=(
+            "OK=여유 있음, TIGHT=도착해도 5분이 안 남음, LATE=쉬는 시간보다 오래 걸림, "
+            "UNKNOWN=이동 시간을 계산할 수 없음"
+        )
+    )
+    route_error: str | None = Field(
+        description=(
+            "UNKNOWN인 이유. NO_LOCATION(강의실 건물을 모름), "
+            "FLOOR_ROUTE_UNAVAILABLE(같은 건물 다른 층인데 층 사이 데이터 없음), NO_ROUTE 등"
+        )
+    )
+    approximate: bool = Field(
+        description="층 데이터가 없는 강의실이 있어 건물까지만 계산했으면 true (실제로는 더 걸림)"
+    )
+    message: str = Field(description="화면에 그대로 보여 줄 수 있는 한 줄 설명")
+
+
+class TransfersResponse(CamelModel):
+    transfers: list[Transfer] = Field(description="쉬는 시간이 30분 이하인 연강. 요일·시간 순")
+    message: str = Field(description="화면에 그대로 보여 줄 수 있는 한 줄 요약")
+
+
 # ---- 채팅 tool 입력 (LLM이 채운다) ----
+
+
+class CheckTransfersInput(BaseModel):
+    date: dt.date | None = Field(
+        None, description="이 날짜(YYYY-MM-DD)의 요일 연강만 본다. 비우면 일주일 전체"
+    )
+    avoid_stairs: bool = Field(
+        False, description="계단을 피한다 (휠체어, 무거운 짐 등). 사용자가 원할 때만 true"
+    )
 
 
 class GetCoursesInput(BaseModel):
