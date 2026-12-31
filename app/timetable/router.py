@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Query, status
 
 from app.auth.dependencies import CurrentUser, SessionDep
 from app.programs.navigation.schemas import RouteMode
-from app.timetable import service
+from app.timetable import service, transfer_service
 from app.timetable.schemas import (
     Course,
     CourseInput,
@@ -14,6 +14,7 @@ from app.timetable.schemas import (
     ParseTimetableResponse,
     SaveTimetableRequest,
     TimetableResponse,
+    TransfersResponse,
 )
 
 router = APIRouter(prefix="/api/v1/timetables", tags=["timetable"])
@@ -50,6 +51,20 @@ async def read_next_course(
     avoid_stairs: Annotated[bool, Query(alias="avoidStairs")] = False,
 ) -> NextCourseResponse:
     return await service.next_course(session, user, now, from_place_id, mode, avoid_stairs)
+
+
+@router.get(
+    "/me/transfers",
+    response_model=TransfersResponse,
+    status_code=status.HTTP_200_OK,
+    summary="연강 이동 체크 (쉬는 시간 안에 다음 강의실까지 갈 수 있는지)",
+)
+async def read_my_transfers(
+    user: CurrentUser,
+    session: SessionDep,
+    avoid_stairs: Annotated[bool, Query(alias="avoidStairs")] = False,
+) -> TransfersResponse:
+    return await transfer_service.check_transfers(session, user, avoid_stairs=avoid_stairs)
 
 
 # ---- 직접 입력 (수업 하나씩) ----
