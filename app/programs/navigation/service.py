@@ -1,16 +1,19 @@
 """길안내 로직. 엔진을 부르고, 에러와 이미지 URL을 우리 API 형식으로 바꾼다.
 
 API(router.py)가 쓰는 함수는 위쪽에, 다른 기능(시간표, 채팅)이 쓰는 함수는 아래쪽에 있다.
-AI tool은 tool_service.py, 이름으로 장소를 찾는 부분은 place_lookup.py에 있다.
+AI tool은 tool_service.py, 이름으로 장소를 찾는 부분은 place_lookup.py,
+경로 저장·공유는 saved_route_service.py에 있다.
 """
 
 from collections.abc import Callable
 from functools import lru_cache
 from typing import Any
 
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.common.exceptions import AppException
 from app.common.schemas import ItemsResponse
-from app.programs.navigation import geo, place_lookup, repository
+from app.programs.navigation import geo, place_lookup, repository, saved_route_repository
 from app.programs.navigation.engine import Engine
 from app.programs.navigation.geo import Confidence, UnavailableReason
 from app.programs.navigation.graph import NavigationError
@@ -178,3 +181,8 @@ def route_between(
         }
     )
     return find_route(repository.get_engine(), request)
+
+
+async def delete_user_data(session: AsyncSession, user_id: int) -> None:
+    """회원 탈퇴: 저장한 경로를 지운다 (커밋은 부른 쪽이 한다)."""
+    await saved_route_repository.delete_for_user(session, user_id)

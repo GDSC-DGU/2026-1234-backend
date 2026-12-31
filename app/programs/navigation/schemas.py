@@ -3,9 +3,10 @@
 맨 아래에 AI tool 입력 모델이 있다.
 """
 
+from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.common.schemas import CamelModel
 
@@ -137,6 +138,45 @@ class RouteResponse(CamelModel):
     summary: RouteSummary
     segments: list[RouteSegment]
     steps: list[RouteStep]
+
+
+# ---- 경로 저장·공유 ----
+
+
+class SaveRouteRequest(RouteRequest):
+    """`POST /routes`에 보낸 본문을 그대로 보내면 된다. compare는 저장하지 않는다."""
+
+    title: str | None = Field(
+        None, max_length=100, description="저장할 이름. 없으면 '출발지 → 도착지'"
+    )
+
+    @field_validator("title")
+    @classmethod
+    def reject_blank(cls, value: str | None) -> str | None:
+        if value is not None and not value.strip():
+            raise ValueError("이름을 입력해 주세요.")
+        return value
+
+
+class SavedRouteResponse(CamelModel):
+    id: int
+    title: str
+    from_: PlaceRef = Field(alias="from")
+    to: PlaceRef
+    options: RouteOptions
+    total_seconds: int = Field(description="저장할 때 계산한 시간(초)")
+    share_token: str | None = Field(description="공유 중이면 토큰, 아니면 null")
+    created_at: datetime
+
+
+class SharedRouteResponse(CamelModel):
+    """공유 링크로 연 경로. 로그인 없이 볼 수 있어 만든 사람 정보는 넣지 않는다."""
+
+    title: str
+    from_: PlaceRef = Field(alias="from")
+    to: PlaceRef
+    options: RouteOptions
+    route: RouteResponse = Field(description="지금 다시 계산한 경로. POST /routes 응답과 같다")
 
 
 # ---- 건물 ----
