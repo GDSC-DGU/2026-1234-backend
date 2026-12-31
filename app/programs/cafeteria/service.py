@@ -5,7 +5,7 @@ from typing import Any
 import httpx
 
 from app.programs.cafeteria import source
-from app.programs.cafeteria.schemas import Cafeteria, GetMenuInput
+from app.programs.cafeteria.schemas import Cafeteria, DayMenu, GetMenuInput, TodayMenuResponse
 from app.programs.schemas import Candidate, ToolError, ToolNeedClarification, ToolOk
 
 logger = logging.getLogger(__name__)
@@ -40,8 +40,8 @@ def match_cafeterias(query: str, names: list[str]) -> list[str]:
     ]
 
 
-async def get_menu(args: GetMenuInput, today: dt.date) -> ToolOk | ToolNeedClarification:
-    day = args.date or today
+async def _load_day_menu(day: dt.date) -> tuple[DayMenu, bool]:
+    """(그날 메뉴, 오래된 캐시인지). 못 읽으면 ToolError."""
     try:
         loaded = await source.load_day_menu(day)
     except (httpx.HTTPError, TimeoutError) as exc:
@@ -51,8 +51,26 @@ async def get_menu(args: GetMenuInput, today: dt.date) -> ToolOk | ToolNeedClari
         raise ToolError(
             "SOURCE_CHANGED", "학식 사이트 형식이 바뀌어 메뉴를 읽지 못했습니다."
         ) from exc
+    return loaded.value, loaded.stale
 
-    cafeterias = loaded.value.cafeterias
+
+async def get_today_menu(today: dt.date) -> TodayMenuResponse:
+    """홈 화면의 '오늘의 학식' 카드용. 모든 식당의 오늘 메뉴를 준다."""
+    menu, stale = await _load_day_menu(today)
+    return TodayMenuResponse(
+        date=menu.date,
+        cafeterias=menu.cafeterias,
+        stale=stale,
+        note=ALL_CLOSED_NOTE if all(c.closed for c in menu.cafeterias) else None,
+        url=source.day_url(today),
+    )
+
+
+async def get_menu(args: GetMenuInput, today: dt.date) -> ToolOk | ToolNeedClarification:
+    day = args.date or today
+    menu, stale = await _load_day_menu(day)
+
+    cafeterias = menu.cafeterias
     if args.cafeteria:
         names = [c.name for c in cafeterias]
         matched = match_cafeterias(args.cafeteria, names)
@@ -64,7 +82,7 @@ async def get_menu(args: GetMenuInput, today: dt.date) -> ToolOk | ToolNeedClari
             )
         cafeterias = [c for c in cafeterias if c.name == matched[0]]
 
-    llm = _llm(day, today, loaded.stale, cafeterias, loaded.value.cafeterias)
+    llm = _llm(day, today, stale, cafeterias, menu.cafeterias)
     return ToolOk(llm=llm, ui={**llm, "url": source.day_url(day)})
 
 

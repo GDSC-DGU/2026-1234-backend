@@ -32,3 +32,12 @@ class Cafeteria(CamelModel):
 class DayMenu(CamelModel):
     date: dt.date
     cafeterias: list[Cafeteria]
+
+
+# ---- API 응답 ----
+
+
+class TodayMenuResponse(DayMenu):
+    stale: bool  # 학식 사이트에 접속하지 못해 전에 읽어 둔 메뉴를 준 경우 true
+    note: str | None  # 모두 휴무이거나 식단이 없을 때의 안내 문구
+    url: str  # 생협 식단 페이지
