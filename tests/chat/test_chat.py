@@ -4,7 +4,8 @@ from collections.abc import Iterator
 import pytest
 from httpx import AsyncClient
 
-from app.chat.ai_client import AiReply, ChatTurn, get_ai_client
+from app.chat.ai_types import AiReply, ChatTurn
+from app.chat.dependencies import get_ai_client
 from app.core.config import Settings
 from app.main import app
 from app.programs.dependencies import get_result_store

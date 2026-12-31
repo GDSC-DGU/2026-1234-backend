@@ -14,10 +14,9 @@ import httpx
 from bs4 import BeautifulSoup, Tag
 
 from app.common.cache import CacheResult, TtlCache
+from app.common.time import KST
 from app.programs.cafeteria.schemas import Cafeteria, DayMenu, MealMenu
 
-# 한국은 서머타임이 없어 고정 +9시간이면 된다 (ZoneInfo는 Windows에 tzdata가 없으면 실패)
-KST = dt.timezone(dt.timedelta(hours=9), "KST")
 BASE_URL = "https://dgucoop.dongguk.edu/store/store.php"
 USER_AGENT = "Mozilla/5.0 (compatible; gdg1234-bot)"
 TIMEOUT_SECONDS = 5  # httpx 단계별(연결·읽기 등) 제한

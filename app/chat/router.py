@@ -4,7 +4,8 @@ from fastapi import APIRouter, Depends, status
 
 from app.auth.dependencies import CurrentUser, SessionDep, SettingsDep
 from app.chat import service
-from app.chat.ai_client import AiClient, get_ai_client
+from app.chat.ai_types import AiClient
+from app.chat.dependencies import get_ai_client
 from app.chat.schemas import (
     ConversationDetail,
     ConversationSummary,

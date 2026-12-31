@@ -15,7 +15,7 @@ from httpx import AsyncClient
 from sqlalchemy import select
 
 from app.auth.models import User
-from app.chat import llm_openai
+from app.chat import dependencies
 from app.chat.agent import LlmStep, ToolCall, ToolResults, ToolSpec, TranscriptItem
 from app.core.config import Settings
 from app.core.database import get_session
@@ -286,7 +286,7 @@ async def test_chat_reads_my_timetable_through_agent(
     llm = ScriptedLlm(
         [LlmStep(text="", tool_calls=[call]), LlmStep(text="10:30 소프트웨어공학이에요.")]
     )
-    monkeypatch.setattr(llm_openai, "OpenAiCompatibleLlm", lambda *args, **kwargs: llm)
+    monkeypatch.setattr(dependencies, "OpenAiCompatibleLlm", lambda *args, **kwargs: llm)
     set_now(kst(23, 9))  # 월 09:00
     created = await client.post("/api/v1/conversations", json={}, headers=ALICE)
     conversation_id = created.json()["id"]

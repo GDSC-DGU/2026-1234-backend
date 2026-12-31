@@ -13,9 +13,6 @@ from app.programs.navigation import formatter, pathfinder, search
 from app.programs.navigation.graph import CampusGraph, NavigationError, SnappedLocation
 from app.programs.navigation.pathfinder import CostPolicy
 
-# 기존 service.py 호환 별칭
-ApiError = NavigationError
-
 
 class NavigationEngine:
     def __init__(self, data_dir: Path) -> None:

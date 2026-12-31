@@ -25,8 +25,11 @@ class NavigationError(Exception):
         self.code = code
         self.message = message
 
-    def body(self) -> dict[str, dict[str, str]]:
-        return {"error": {"code": self.code, "message": self.message}}
+
+def floor_label(floor: int) -> str:
+    if floor == 0:
+        return "실외"
+    return f"B{-floor}층" if floor < 0 else f"{floor}층"
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,7 +103,6 @@ class FacilitySpec:
 class BuildingRecord:
     id: int
     name: str
-    slug: str
     aliases: tuple[str, ...]
     x: float
     y: float
@@ -286,7 +288,6 @@ class CampusGraph:
             buildings[bid] = BuildingRecord(
                 id=bid,
                 name=str(item["name"]),
-                slug=str(item.get("slug", "")),
                 aliases=tuple(str(a) for a in item.get("aliases", [])),
                 x=float(item["position"]["x"]),
                 y=float(item["position"]["y"]),

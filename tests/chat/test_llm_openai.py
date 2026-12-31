@@ -16,7 +16,7 @@ from app.chat.agent import (
     ToolResults,
     ToolSpec,
 )
-from app.chat.ai_client import ChatTurn
+from app.chat.ai_types import ChatTurn
 from app.chat.llm_openai import OpenAiCompatibleLlm, inline_refs, parse_step, to_openai_tools
 from app.programs.notice.schemas import DetailInput
 from app.programs.registry import ToolRegistry

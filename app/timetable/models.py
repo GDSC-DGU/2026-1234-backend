@@ -1,13 +1,10 @@
-from datetime import UTC, datetime
+from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app.common.time import utc_now
 from app.core.database import Base
-
-
-def utc_now() -> datetime:
-    return datetime.now(UTC)
 
 
 class TimetableCourse(Base):

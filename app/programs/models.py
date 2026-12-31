@@ -1,14 +1,10 @@
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import JSON, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
-
-
-def utc_now() -> datetime:
-    return datetime.now(UTC)
 
 
 class StoredToolResult(Base):

@@ -6,7 +6,7 @@ import pytest
 from httpx import AsyncClient
 
 from app.core.config import Settings
-from app.programs.navigation import service
+from app.programs.navigation import service, tool_service
 from app.programs.navigation.repository import get_engine
 from app.programs.navigation.schemas import FindRouteInput
 from app.programs.schemas import ToolError, ToolNeedClarification, ToolOk, UserLocation
@@ -31,7 +31,7 @@ def find(
     location: UserLocation | None, to: str, from_place: str | None = None
 ) -> ToolOk | ToolNeedClarification:
     args = FindRouteInput(from_place=from_place, to_place=to)
-    return service.find_route_tool(get_engine(), args, location)
+    return tool_service.find_route_tool(get_engine(), args, location)
 
 
 # ---- 출발지 자동 적용 ----
@@ -168,7 +168,7 @@ def test_unavailable_location_asks_origin(location: UserLocation | None, text: s
 
 
 def test_get_current_location() -> None:
-    result = service.get_current_location_tool(get_engine(), outdoor())
+    result = tool_service.get_current_location_tool(get_engine(), outdoor())
 
     assert result.ui is None
     assert result.llm["confidence"] == "HIGH_CONFIDENCE"
@@ -177,7 +177,7 @@ def test_get_current_location() -> None:
 
 
 def test_get_current_location_inside_building_is_an_estimate() -> None:
-    result = service.get_current_location_tool(get_engine(), inside("신공학관"))
+    result = tool_service.get_current_location_tool(get_engine(), inside("신공학관"))
 
     assert result.llm["confidence"] == "NEEDS_CONFIRMATION"
     assert result.llm["place"]["name"] == "신공학관"
@@ -186,7 +186,7 @@ def test_get_current_location_inside_building_is_an_estimate() -> None:
 
 
 def test_get_current_location_unavailable() -> None:
-    result = service.get_current_location_tool(get_engine(), OFF_CAMPUS)
+    result = tool_service.get_current_location_tool(get_engine(), OFF_CAMPUS)
 
     assert result.llm["confidence"] == "UNAVAILABLE"
     assert result.llm["place"] is None

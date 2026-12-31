@@ -9,7 +9,7 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy import text
 
-from app.chat import llm_openai
+from app.chat import dependencies
 from app.chat.agent import (
     SYSTEM_PROMPT,
     LlmStep,
@@ -19,7 +19,8 @@ from app.chat.agent import (
     TranscriptItem,
     build_system_prompt,
 )
-from app.chat.ai_client import ChatTurn, FakeAiClient, HttpAiClient
+from app.chat.ai_client import FakeAiClient, HttpAiClient
+from app.chat.ai_types import ChatTurn
 from app.core.config import Settings
 from app.core.database import Base, get_session
 from app.main import app
@@ -53,7 +54,7 @@ def llm(settings: Settings, monkeypatch: pytest.MonkeyPatch) -> ScriptedLlm:
     settings.llm_api_key = "k"
     call = ToolCall(id="c1", name="navigation_find_route", arguments={"to_place": "상록원"})
     scripted = ScriptedLlm([LlmStep(text="", tool_calls=[call]), LlmStep(text="안내할게요.")])
-    monkeypatch.setattr(llm_openai, "OpenAiCompatibleLlm", lambda *args, **kwargs: scripted)
+    monkeypatch.setattr(dependencies, "OpenAiCompatibleLlm", lambda *args, **kwargs: scripted)
     return scripted
 
 

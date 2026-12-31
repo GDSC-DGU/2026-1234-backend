@@ -24,7 +24,6 @@ class Settings(BaseSettings):
     service_api_key: str = ""
     tool_timeout_seconds: float = 10
     result_ttl_seconds: float = 1800
-    result_store_max_items: int = 1000
 
     # 채팅
     daily_message_limit: int = 50  # 1인당 하루(한국 시간) 보낼 수 있는 메시지 수
