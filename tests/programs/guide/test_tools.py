@@ -67,3 +67,41 @@ async def test_unknown_topic_is_rejected(client: AsyncClient) -> None:
     )
 
     assert response.json()["status"] == "error"
+
+
+# ---- GET /api/v1/guides/usage (추천 질문 버튼용, 로그인 불필요) ----
+
+
+async def test_usage_api_without_login(client: AsyncClient) -> None:
+    response = await client.get("/api/v1/guides/usage")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["topic"] == "ALL"
+    assert body["title"] == "아코봇 처음 쓰는 법"
+    assert len(body["sections"]) == 5
+    assert body["examples"]
+    assert body["markdown"].startswith("**아코봇 처음 쓰는 법**")
+    assert "- 왼쪽 메뉴 '내 시간표'" in body["markdown"]
+    assert "이렇게 물어보세요" in body["markdown"]
+
+
+async def test_usage_api_one_topic(client: AsyncClient) -> None:
+    body = (await client.get("/api/v1/guides/usage", params={"topic": "LOCATION"})).json()
+
+    assert [s["title"] for s in body["sections"]] == ["현재 위치(GPS)"]
+    assert "캠퍼스 길안내" not in body["markdown"]
+
+
+async def test_usage_api_rejects_unknown_topic(client: AsyncClient) -> None:
+    response = await client.get("/api/v1/guides/usage", params={"topic": "SHOPPING"})
+
+    assert response.status_code == 400
+
+
+async def test_api_and_tool_share_the_same_text(client: AsyncClient) -> None:
+    api = (await client.get("/api/v1/guides/usage")).json()
+    tool = (await invoke(client))["llm"]
+
+    assert tool["sections"] == api["sections"]
+    assert tool["examples"] == api["examples"]
