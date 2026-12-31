@@ -1,9 +1,10 @@
 from collections.abc import Sequence
 
+from sqlalchemy import delete as sql_delete
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth.models import User
+from app.auth.models import User, UserSettings
 
 
 async def get_by_firebase_uid(session: AsyncSession, firebase_uid: str) -> User | None:
@@ -32,3 +33,18 @@ async def list_all(session: AsyncSession) -> Sequence[User]:
 async def delete(session: AsyncSession, user: User) -> None:
     """사용자 행을 지운다 (커밋은 부른 쪽이 한다)."""
     await session.delete(user)
+
+
+async def get_settings(session: AsyncSession, user_id: int) -> UserSettings | None:
+    return await session.get(UserSettings, user_id)
+
+
+async def save_settings(session: AsyncSession, settings: UserSettings) -> UserSettings:
+    session.add(settings)
+    await session.commit()
+    return settings
+
+
+async def delete_settings(session: AsyncSession, user_id: int) -> None:
+    """화면 설정을 지운다 (커밋은 부른 쪽이 한다)."""
+    await session.execute(sql_delete(UserSettings).where(UserSettings.user_id == user_id))

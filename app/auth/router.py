@@ -2,7 +2,7 @@ from fastapi import APIRouter, status
 
 from app.auth import service
 from app.auth.dependencies import AdminUser, CurrentUser, SessionDep, SettingsDep
-from app.auth.schemas import UserResponse
+from app.auth.schemas import UpdateUserSettingsRequest, UserResponse, UserSettingsResponse
 from app.common.schemas import ItemsResponse
 
 router = APIRouter(prefix="/api/v1")
@@ -27,6 +27,30 @@ async def read_me(user: CurrentUser, settings: SettingsDep) -> UserResponse:
 )
 async def delete_me(user: CurrentUser, session: SessionDep) -> None:
     await service.delete_account(session, user)
+
+
+@router.get(
+    "/users/me/settings",
+    response_model=UserSettingsResponse,
+    status_code=status.HTTP_200_OK,
+    tags=["users"],
+    summary="내 화면 설정 (캐릭터, 홈 화면 구성)",
+)
+async def read_my_settings(user: CurrentUser, session: SessionDep) -> UserSettingsResponse:
+    return await service.get_user_settings(session, user)
+
+
+@router.patch(
+    "/users/me/settings",
+    response_model=UserSettingsResponse,
+    status_code=status.HTTP_200_OK,
+    tags=["users"],
+    summary="내 화면 설정 바꾸기 (보낸 필드만 바뀐다)",
+)
+async def update_my_settings(
+    body: UpdateUserSettingsRequest, user: CurrentUser, session: SessionDep
+) -> UserSettingsResponse:
+    return await service.update_user_settings(session, user, body)
 
 
 @router.get(
