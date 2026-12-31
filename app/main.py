@@ -10,6 +10,7 @@ from app.chat.router import router as chat_router
 from app.common.exceptions import register_exception_handlers
 from app.core.config import get_settings
 from app.programs.cafeteria.router import router as cafeteria_router
+from app.programs.guide.router import router as guide_router
 from app.programs.navigation.repository import STATIC_DIR as NAVIGATION_STATIC_DIR
 from app.programs.navigation.router import router as navigation_router
 from app.programs.registry import load_programs
@@ -37,6 +38,7 @@ register_exception_handlers(app)
 app.include_router(auth_router)
 app.include_router(cafeteria_router)
 app.include_router(chat_router)
+app.include_router(guide_router)
 app.include_router(navigation_router)
 app.include_router(skills_router)
 app.include_router(timetable_router)
