@@ -1,11 +1,15 @@
-# Test your FastAPI endpoints
+# 로컬 서버(uv run fastapi dev app/main.py)를 켜고 실행한다. 로그인이 필요 없는 API만 있다.
 
-GET http://127.0.0.1:8000/
+### 지도 정보
+GET http://127.0.0.1:8000/api/v1/map
 Accept: application/json
 
-###
-
-GET http://127.0.0.1:8000/hello/User
+### 장소 검색
+GET http://127.0.0.1:8000/api/v1/places?q=신공
 Accept: application/json
 
-###
+### 길찾기: 정문(22) → 중앙도서관(16)
+POST http://127.0.0.1:8000/api/v1/routes
+Content-Type: application/json
+
+{ "from": { "placeId": 22 }, "to": { "placeId": 16 } }
