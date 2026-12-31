@@ -216,15 +216,21 @@ async def test_ai_failure_returns_502_and_saves_nothing(
     assert detail["messages"] == []
 
 
-async def test_empty_message_is_rejected(client: AsyncClient) -> None:
+@pytest.mark.parametrize("content", ["", "   ", "\n\t "], ids=["empty", "spaces", "newline-tab"])
+async def test_blank_message_is_rejected(
+    client: AsyncClient, ai: RecordingAi, content: str
+) -> None:
     conversation_id = await new_conversation(client)
 
     response = await client.post(
-        f"/api/v1/conversations/{conversation_id}/messages", json={"content": ""}, headers=ALICE
+        f"/api/v1/conversations/{conversation_id}/messages",
+        json={"content": content},
+        headers=ALICE,
     )
 
     assert response.status_code == 400
     assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+    assert ai.calls == []
 
 
 # ---- 검수 반영: 하루 사용량은 메시지 기록과 따로 센다 ----
