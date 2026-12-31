@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from app.common.schemas import CamelModel
 from app.programs.schemas import UserLocation
@@ -44,6 +44,13 @@ class SendMessageRequest(CamelModel):
     location: UserLocation | None = Field(
         None, description="현재 위치(GPS). 길안내 출발지를 정할 때만 쓰고 저장하지 않는다"
     )
+
+    @field_validator("content")
+    @classmethod
+    def reject_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("메시지를 입력해 주세요.")
+        return value
 
 
 class SendMessageResponse(CamelModel):
