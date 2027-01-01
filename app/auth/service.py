@@ -1,3 +1,4 @@
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from sqlalchemy.exc import IntegrityError
@@ -5,10 +6,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import repository
 from app.auth.firebase import FirebaseIdentity
-from app.auth.models import User, UserSettings
+from app.auth.models import User, UserSettings, WithdrawnAccount
 from app.auth.schemas import UpdateUserSettingsRequest, UserResponse, UserSettingsResponse
-from app.common.exceptions import EmailNotAllowedException
+from app.common.exceptions import EmailNotAllowedException, UnauthorizedException
+from app.common.time import today_kst, utc_now
 from app.core.config import Settings
+
+WITHDRAWN_RECORD_TTL = timedelta(days=1)
 
 
 def check_email_allowed(email: str, settings: Settings) -> None:
@@ -32,14 +36,12 @@ async def get_or_create_user(
 
     user = await repository.get_by_firebase_uid(session, identity.uid)
     if user is None:
-        new_user = User(
-            firebase_uid=identity.uid,
-            email=identity.email,
-            name=identity.name,
-            picture_url=identity.picture_url,
-        )
+        withdrawn = await repository.get_withdrawn(session, identity.uid)
+        if withdrawn is not None and identity.auth_time <= _withdrawn_at(withdrawn):
+            # 탈퇴 전에 로그인한 화면이 남아 있는 경우. 직접 다시 로그인해야 새로 가입된다.
+            raise UnauthorizedException("탈퇴한 계정입니다. 다시 로그인해 주세요.")
         try:
-            return await repository.add(session, new_user)
+            return await _sign_up(session, identity, withdrawn)
         except IntegrityError:
             # 같은 사용자의 첫 요청 두 개가 동시에 들어온 경우: 먼저 저장된 쪽을 쓴다.
             await session.rollback()
@@ -59,6 +61,33 @@ async def get_or_create_user(
         user.picture_url = identity.picture_url
         user = await repository.save(session, user)
     return user
+
+
+def _withdrawn_at(withdrawn: WithdrawnAccount) -> datetime:
+    # SQLite는 시간대를 저장하지 않는다 (넣을 때 UTC였다)
+    at = withdrawn.withdrawn_at
+    return at if at.tzinfo is not None else at.replace(tzinfo=UTC)
+
+
+async def _sign_up(
+    session: AsyncSession, identity: FirebaseIdentity, withdrawn: WithdrawnAccount | None
+) -> User:
+    """새 사용자를 저장한다. 오늘 탈퇴했다가 다시 온 사람은 그날 쓴 횟수에서 이어 센다."""
+    from app.chat import service as chat_service  # 순환 import 방지 (delete_account 참고)
+
+    user = User(
+        firebase_uid=identity.uid,
+        email=identity.email,
+        name=identity.name,
+        picture_url=identity.picture_url,
+    )
+    await repository.add(session, user)
+    if withdrawn is not None:
+        if withdrawn.day == today_kst():
+            chat_service.start_daily_usage(session, user.id, withdrawn.day, withdrawn.used)
+        await repository.delete_withdrawn(session, identity.uid)
+    await repository.delete_withdrawn_before(session, utc_now() - WITHDRAWN_RECORD_TTL)
+    return await repository.save(session, user)
 
 
 async def list_users(session: AsyncSession) -> list[User]:
@@ -112,6 +141,8 @@ async def delete_account(session: AsyncSession, user: User) -> None:
 
     지우는 것: 대화·메시지, 하루 사용량, 시간표, 채팅에서 만든 tool 결과(카드 데이터), 화면 설정,
     저장한 경로(공유 링크 포함), 사용자 정보.
+    남기는 것: 탈퇴 시각과 오늘 쓴 메시지 수 (WithdrawnAccount). 하루가 지나면 다음 가입·탈퇴 때
+    지운다.
     한 트랜잭션이라 중간에 실패하면 아무것도 지워지지 않는다.
     Firebase(Google) 계정은 지우지 않는다. 같은 계정으로 다시 로그인하면 새 사용자로 가입된다.
     """
@@ -123,10 +154,16 @@ async def delete_account(session: AsyncSession, user: User) -> None:
     from app.timetable import service as timetable_service
 
     user_id = user.id
-    await chat_service.delete_user_data(session, user_id)
+    now = utc_now()
+    today = today_kst(now)
+    used = await chat_service.delete_user_data(session, user_id, today)
     await timetable_service.delete_user_data(session, user_id)
     await programs_service.delete_user_results(session, user_id)
     await navigation_service.delete_user_data(session, user_id)
     await repository.delete_settings(session, user_id)
+    await repository.delete_withdrawn_before(session, now - WITHDRAWN_RECORD_TTL)
+    await repository.add_withdrawn(
+        session, user.firebase_uid, withdrawn_at=now, day=today, used=used
+    )
     await repository.delete(session, user)
     await session.commit()

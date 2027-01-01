@@ -11,6 +11,7 @@ from sqlalchemy.pool import StaticPool
 from app.auth.dependencies import bearer_scheme, get_identity
 from app.auth.firebase import FirebaseIdentity
 from app.common.exceptions import UnauthorizedException
+from app.common.time import utc_now
 from app.core.config import Settings, get_settings
 from app.core.database import Base, get_session
 from app.main import app
@@ -31,7 +32,11 @@ async def fake_identity(
         raise UnauthorizedException()
     email = credentials.credentials
     return FirebaseIdentity(
-        uid=f"uid-{email}", email=email, name=email.split("@")[0], picture_url=None
+        uid=f"uid-{email}",
+        email=email,
+        name=email.split("@")[0],
+        picture_url=None,
+        auth_time=utc_now(),  # 방금 로그인한 것으로 본다
     )
 
 

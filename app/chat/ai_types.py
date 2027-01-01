@@ -20,6 +20,10 @@ class AiReply:
     result_ids: list[str] = field(default_factory=list)
 
 
+class AiWorkedThenFailed(Exception):
+    """AI가 이미 일을 한 뒤에 실패했다. 하루 횟수를 돌려주지 않는다."""
+
+
 class AiClient(Protocol):
     async def respond(
         self,

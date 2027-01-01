@@ -4,7 +4,7 @@ from collections.abc import Iterator
 import pytest
 from httpx import AsyncClient
 
-from app.chat.ai_types import AiReply, ChatTurn
+from app.chat.ai_types import AiReply, AiWorkedThenFailed, ChatTurn
 from app.chat.dependencies import get_ai_client
 from app.core.config import Settings
 from app.main import app
@@ -26,6 +26,7 @@ class RecordingAi:
         self.calls: list[list[ChatTurn]] = []
         self.result_ids: list[str] = []
         self.fail = False
+        self.error: Exception | None = None
 
     async def respond(
         self,
@@ -36,6 +37,8 @@ class RecordingAi:
     ) -> AiReply:
         if self.fail:
             raise RuntimeError("AI down")
+        if self.error is not None:
+            raise self.error
         self.calls.append(messages)
         return AiReply(reply=f"답변 {len(self.calls)}", result_ids=self.result_ids)
 
@@ -306,3 +309,19 @@ async def test_other_users_result_is_not_attached_as_card(
 
     detail = (await client.get(f"/api/v1/conversations/{conversation_id}", headers=ALICE)).json()
     assert [c["ui"] for c in detail["messages"][1]["cards"]] == [{"next": "내 수업"}]
+
+
+@pytest.mark.parametrize("error", [AiWorkedThenFailed(), TimeoutError()], ids=["worked", "timeout"])
+async def test_failure_after_ai_worked_uses_daily_limit(
+    client: AsyncClient, ai: RecordingAi, settings: Settings, error: Exception
+) -> None:
+    settings.daily_message_limit = 2
+    url = f"/api/v1/conversations/{await new_conversation(client)}/messages"
+    ai.error = error
+
+    statuses = [
+        (await client.post(url, json={"content": "질문"}, headers=ALICE)).status_code
+        for _ in range(3)
+    ]
+
+    assert statuses == [502, 502, 429]

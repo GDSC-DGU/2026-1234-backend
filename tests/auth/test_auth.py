@@ -1,9 +1,18 @@
+from datetime import UTC, datetime, timedelta
+
 import pytest
+from google.auth.exceptions import TransportError
 from httpx import AsyncClient
+from sqlalchemy import select
 
 from app.auth import firebase
-from app.common.exceptions import UnauthorizedException
+from app.auth.dependencies import get_identity
+from app.auth.models import WithdrawnAccount
+from app.common.exceptions import AppException, UnauthorizedException
+from app.common.time import utc_now
 from app.core.config import Settings
+from app.core.database import get_session
+from app.main import app
 from tests.conftest import ADMIN_EMAIL, auth
 
 pytestmark = pytest.mark.anyio
@@ -75,6 +84,8 @@ def fake_claims(**overrides: object) -> dict[str, object]:
         "iss": "https://securetoken.google.com/test-project",
         "sub": "uid-1",
         "email": "Alice@DGU.ac.kr",
+        "email_verified": True,
+        "auth_time": 1_798_000_000,
         "name": "Alice",
     }
     return claims | overrides
@@ -88,8 +99,50 @@ async def test_valid_firebase_token(
     identity = await firebase.verify_id_token("token")
 
     assert identity == firebase.FirebaseIdentity(
-        uid="uid-1", email="alice@dgu.ac.kr", name="Alice", picture_url=None
+        uid="uid-1",
+        email="alice@dgu.ac.kr",
+        name="Alice",
+        picture_url=None,
+        auth_time=datetime.fromtimestamp(1_798_000_000, UTC),
     )
+
+
+@pytest.mark.parametrize("verified", [False, None, "true"])
+async def test_unverified_email_is_unauthorized(
+    monkeypatch: pytest.MonkeyPatch, project_settings: None, verified: object
+) -> None:
+    claims = fake_claims(email_verified=verified)
+    monkeypatch.setattr(firebase, "_verify", lambda token, project_id: claims)
+
+    with pytest.raises(UnauthorizedException):
+        await firebase.verify_id_token("token")
+
+
+async def test_google_key_server_down_is_503(
+    monkeypatch: pytest.MonkeyPatch, project_settings: None
+) -> None:
+    def raise_transport(token: str, project_id: str) -> dict[str, object]:
+        raise TransportError("connection failed")
+
+    monkeypatch.setattr(firebase, "_verify", raise_transport)
+
+    with pytest.raises(AppException) as caught:
+        await firebase.verify_id_token("token")
+    assert (caught.value.status_code, caught.value.code) == (503, "AUTH_UNAVAILABLE")
+
+
+def test_small_clock_difference_is_allowed(monkeypatch: pytest.MonkeyPatch) -> None:
+    received: dict[str, object] = {}
+
+    def record(token: str, request: object, **options: object) -> dict[str, object]:
+        received.update(options)
+        return {}
+
+    monkeypatch.setattr(firebase.id_token, "verify_firebase_token", record)
+
+    firebase._verify("token", "test-project")
+
+    assert received == {"audience": "test-project", "clock_skew_in_seconds": 10}
 
 
 async def test_invalid_firebase_token_is_unauthorized(
@@ -164,7 +217,7 @@ async def test_delete_me_removes_all_my_data(client: AsyncClient, settings: Sett
         json={"content": "다시 안녕"},
         headers=ALICE,
     )
-    assert sent.json()["remainingToday"] == 4  # 하루 사용량도 지워졌다
+    assert sent.json()["remainingToday"] == 3  # 탈퇴 전에 쓴 1번도 센다
 
     # 다른 사용자의 데이터는 그대로다
     assert len((await client.get("/api/v1/conversations", headers=BOB)).json()["items"]) == 1
@@ -175,3 +228,87 @@ async def test_delete_me_requires_login(client: AsyncClient) -> None:
     response = await client.delete("/api/v1/users/me")
 
     assert response.status_code == 401
+
+
+def log_in_at(auth_time: datetime) -> None:
+    """ALICE가 auth_time에 로그인해서 받은 토큰을 쓰는 것처럼 만든다."""
+    app.dependency_overrides[get_identity] = lambda: firebase.FirebaseIdentity(
+        uid="uid-alice",
+        email="alice@dgu.ac.kr",
+        name="alice",
+        picture_url=None,
+        auth_time=auth_time,
+    )
+
+
+async def send(client: AsyncClient) -> int:
+    """메시지를 하나 보내고 남은 횟수를 돌려준다. 한도를 넘으면 -1."""
+    conversation = (await client.post("/api/v1/conversations", json={})).json()
+    sent = await client.post(
+        f"/api/v1/conversations/{conversation['id']}/messages", json={"content": "안녕"}
+    )
+    return -1 if sent.status_code == 429 else sent.json()["remainingToday"]
+
+
+async def test_token_from_before_withdrawal_cannot_sign_up_again(client: AsyncClient) -> None:
+    log_in_at(utc_now() - timedelta(minutes=5))
+    await client.get("/api/v1/users/me")
+    assert (await client.delete("/api/v1/users/me")).status_code == 204
+
+    refused = [await client.get("/api/v1/users/me") for _ in range(2)]
+
+    assert [r.status_code for r in refused] == [401, 401]
+
+    log_in_at(utc_now() + timedelta(seconds=1))  # Google로 다시 로그인
+    assert (await client.get("/api/v1/users/me")).status_code == 200
+
+
+async def test_repeated_withdrawal_does_not_reset_daily_limit(
+    client: AsyncClient, settings: Settings
+) -> None:
+    settings.daily_message_limit = 3
+    remaining = []
+    for _ in range(4):
+        log_in_at(utc_now() + timedelta(seconds=1))
+        remaining.append(await send(client))
+        assert (await client.delete("/api/v1/users/me")).status_code == 204
+
+    assert remaining == [2, 1, 0, -1]
+
+
+async def test_usage_before_withdrawal_is_not_counted_next_day(
+    client: AsyncClient, settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings.daily_message_limit = 3
+    log_in_at(utc_now() + timedelta(seconds=1))
+    await send(client)
+    await client.delete("/api/v1/users/me")
+
+    tomorrow = (datetime.now(UTC) + timedelta(days=1, hours=9)).date()
+    monkeypatch.setattr("app.auth.service.today_kst", lambda: tomorrow)
+    monkeypatch.setattr("app.chat.service.today_kst", lambda: tomorrow)
+
+    assert await send(client) == 2
+
+
+async def test_withdrawal_record_has_no_personal_data_and_expires(client: AsyncClient) -> None:
+    old = WithdrawnAccount(
+        uid_hash="0" * 64,
+        withdrawn_at=utc_now() - timedelta(hours=25),
+        day=utc_now().date() - timedelta(days=1),
+        used=3,
+    )
+    async for session in app.dependency_overrides[get_session]():
+        session.add(old)
+        await session.commit()
+
+    log_in_at(utc_now())
+    await client.get("/api/v1/users/me")
+    await client.delete("/api/v1/users/me")
+
+    async for session in app.dependency_overrides[get_session]():
+        records = (await session.execute(select(WithdrawnAccount))).scalars().all()
+    # 하루 지난 기록은 지워지고, 방금 탈퇴한 기록에는 원래 uid가 그대로 남지 않는다
+    assert len(records) == 1
+    assert len(records[0].uid_hash) == 64
+    assert "uid-alice" not in records[0].uid_hash

@@ -1,12 +1,12 @@
 import logging
-from datetime import timedelta
+from datetime import date, timedelta
 
 from fastapi import status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.models import User
 from app.chat import repository
-from app.chat.ai_types import AiClient, ChatTurn
+from app.chat.ai_types import AiClient, AiWorkedThenFailed, ChatTurn
 from app.chat.models import Conversation, Message
 from app.chat.schemas import (
     Card,
@@ -133,7 +133,10 @@ async def send_message(
     try:
         reply = await ai.respond(conversation.id, turns, location=location)
     except Exception as exc:
-        await repository.release_daily_message(session, user.id, day)  # 실패한 질문은 세지 않는다
+        # 실패한 질문은 세지 않는다. 다만 AI가 이미 일을 했다면 비용이 들었으므로 센다
+        # (돌려주면 오래 걸리는 질문을 한도 없이 보낼 수 있다).
+        if not isinstance(exc, (AiWorkedThenFailed, TimeoutError)):
+            await repository.release_daily_message(session, user.id, day)
         logger.exception("AI 서비스 호출 실패 (conversation=%s)", conversation.id)
         raise AppException(
             status.HTTP_502_BAD_GATEWAY,
@@ -170,6 +173,14 @@ async def send_message(
     )
 
 
-async def delete_user_data(session: AsyncSession, user_id: int) -> None:
-    """회원 탈퇴: 대화 기록과 하루 사용량을 지운다 (커밋은 부른 쪽이 한다)."""
-    await repository.delete_user_data(session, user_id)
+def start_daily_usage(session: AsyncSession, user_id: int, day: date, count: int) -> None:
+    """다시 가입한 사용자의 오늘 사용량을 탈퇴 전 횟수에서 시작한다 (커밋은 부른 쪽이 한다)."""
+    repository.start_daily_usage(session, user_id, day, count)
+
+
+async def delete_user_data(session: AsyncSession, user_id: int, day: date) -> int:
+    """회원 탈퇴: 대화 기록과 하루 사용량을 지우고 day에 쓴 횟수를 돌려준다.
+
+    커밋은 부른 쪽이 한다.
+    """
+    return await repository.delete_user_data(session, user_id, day)
