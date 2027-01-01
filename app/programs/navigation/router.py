@@ -14,6 +14,7 @@ from app.programs.navigation import saved_route_service, service
 from app.programs.navigation.engine import Engine
 from app.programs.navigation.repository import get_engine
 from app.programs.navigation.schemas import (
+    MAX_SEARCH_QUERY_LENGTH,
     BuildingDetailResponse,
     BuildingSummary,
     MapInfoResponse,
@@ -52,7 +53,14 @@ async def read_map(engine: EngineDep) -> MapInfoResponse:
 )
 async def search_places(
     engine: EngineDep,
-    q: Annotated[str, Query(min_length=1, description="검색어. 별칭도 검색된다")],
+    q: Annotated[
+        str,
+        Query(
+            min_length=1,
+            max_length=MAX_SEARCH_QUERY_LENGTH,
+            description="검색어. 별칭도 검색된다",
+        ),
+    ],
     category: PlaceCategory | None = None,
     building_id: Annotated[int | None, Query(alias="buildingId")] = None,
     limit: Annotated[int, Query(description="기본 10, 1~30으로 맞춘다")] = 10,

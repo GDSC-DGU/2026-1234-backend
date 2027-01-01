@@ -1,12 +1,14 @@
 import asyncio
 import json
+import time
 from pathlib import Path
 
 import pytest
 from httpx import AsyncClient
 
 from app.programs.navigation.repository import STATIC_DIR, get_engine
-from app.programs.navigation.service import to_public_url
+from app.programs.navigation.schemas import MAX_SEARCH_QUERY_LENGTH
+from app.programs.navigation.service import search_places, to_public_url
 
 pytestmark = pytest.mark.anyio
 
@@ -82,6 +84,28 @@ async def test_search_blank_q_is_400(client: AsyncClient, q: str) -> None:
 
     assert response.status_code == 400
     assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+async def test_search_q_length_limit(client: AsyncClient) -> None:
+    longest = await client.get("/api/v1/places", params={"q": "가" * MAX_SEARCH_QUERY_LENGTH})
+    too_long = await client.get(
+        "/api/v1/places", params={"q": "가" * (MAX_SEARCH_QUERY_LENGTH + 1)}
+    )
+
+    assert longest.status_code == 200
+    assert too_long.status_code == 400
+    assert too_long.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_search_long_spaces_is_fast() -> None:
+    # 공백이 길게 이어져도 호실·층 정규식이 오래 걸리지 않아야 한다 (고치기 전에는 수십 초)
+    engine = get_engine()
+    started = time.perf_counter()
+
+    result = search_places(engine, "가" + " " * 20_000 + "x", None, None, 10)
+
+    assert result.items == []
+    assert time.perf_counter() - started < 1
 
 
 async def test_search_unknown_category_is_400(client: AsyncClient) -> None:

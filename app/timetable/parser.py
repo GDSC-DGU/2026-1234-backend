@@ -31,10 +31,12 @@ TIME_RANGE = re.compile(r"^\s*(\d{1,2}):(\d{2})\s*[-~]\s*(\d{1,2}):(\d{2})\s*$")
 WEEKS = re.compile(r"^\d+\s*주차\s*[~-]\s*\d+\s*주차$")
 # 5145(신공학관(기숙사) 401-5145 강의실) → 호실 5145, 안쪽 "신공학관(기숙사) 401-5145 강의실"
 ROOM = re.compile(r"^(?P<number>[^()\s]+)\s*\((?P<inner>.*)\)$")
-ROOM_INNER = re.compile(r"^(?P<building>.+?)\s+\d+-\S+(?:\s+(?P<description>.+))?$")
+# building은 공백이 아닌 글자로 끝낸다 (`.+?\s+`는 긴 공백에서 시간이 길이의 제곱으로 늘어난다)
+ROOM_INNER = re.compile(r"^(?P<building>.*?\S)\s+\d+-\S+(?:\s+(?P<description>.+))?$")
 # 수강신청목록의 강의시간: 화, 목 5교시(13:00) ~ 6교시(14:30)
+# 요일은 많아야 7개라 반복을 묶어 둔다 (`월,월,월…`이 길게 이어져도 느려지지 않게)
 PERIOD_TIME = re.compile(
-    r"(?P<days>[월화수목금토일](?:\s*,\s*[월화수목금토일])*)\s*"
+    r"(?P<days>[월화수목금토일](?:\s*,\s*[월화수목금토일]){0,6})\s*"
     r"\d+(?:\.\d+)?\s*교시\s*\(\s*(?P<sh>\d{1,2}):(?P<sm>\d{2})\s*\)\s*[~-]\s*"
     r"\d+(?:\.\d+)?\s*교시\s*\(\s*(?P<eh>\d{1,2}):(?P<em>\d{2})\s*\)"
 )
@@ -135,7 +137,7 @@ def parse_room(room: str | None) -> tuple[str | None, str | None, str | None]:
     inner = ROOM_INNER.match(match["inner"].strip())
     if not inner:
         return match["number"], None, None
-    building = re.sub(r"\(.*?\)", "", inner["building"]).strip() or None
+    building = re.sub(r"\([^()]*\)", "", inner["building"]).strip() or None
     return match["number"], building, inner["description"]
 
 
