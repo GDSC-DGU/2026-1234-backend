@@ -70,5 +70,9 @@ class HttpAiClient:
             except httpx.ReadTimeout as exc:  # 요청은 전달됐다. AI는 답을 만들고 있었다
                 raise AiWorkedThenFailed from exc
             response.raise_for_status()
-        body = AgentRespondResponse.model_validate(response.json())
+        try:
+            body = AgentRespondResponse.model_validate(response.json())
+        except ValueError as exc:  # 200을 받았으니 읽지 못해도 비용은 들었다
+            # 검증 오류 문구에는 답변 내용이 들어 있어 로그에 남지 않게 잇지 않는다 (from None)
+            raise AiWorkedThenFailed(f"읽을 수 없는 응답입니다 ({type(exc).__name__})") from None
         return AiReply(reply=body.reply, result_ids=body.result_ids)
