@@ -76,11 +76,17 @@ def to_openai_messages(system: str, transcript: list[TranscriptItem]) -> list[di
 
 
 def parse_step(body: dict[str, Any]) -> LlmStep:
-    """chat/completions 응답에서 첫 번째 답변을 읽는다. 형식이 다르면 ValueError."""
+    """chat/completions 응답에서 첫 번째 답변을 읽는다. 형식이 다르면 ValueError.
+
+    오류는 로그에 남으므로 답변 내용은 넣지 않고 어떤 키가 왔는지만 알린다.
+    """
     try:
         message = body["choices"][0]["message"]
-    except (KeyError, IndexError, TypeError) as exc:
-        raise ValueError(f"예상하지 못한 응답 형식입니다: {str(body)[:300]}") from exc
+    except (KeyError, IndexError, TypeError):
+        message = None
+    if not isinstance(message, dict):
+        keys = sorted(body) if isinstance(body, dict) else type(body).__name__
+        raise ValueError(f"예상하지 못한 응답 형식입니다 (키: {keys})")
 
     calls = []
     for raw in message.get("tool_calls") or []:
@@ -143,4 +149,7 @@ class OpenAiCompatibleLlm:
             except httpx.ReadTimeout as exc:  # 요청은 전달됐다. AI는 답을 만들고 있었다
                 raise AiWorkedThenFailed from exc
             response.raise_for_status()
-        return parse_step(response.json())
+        try:
+            return parse_step(response.json())
+        except Exception as exc:  # 200을 받았으니 읽지 못해도 비용은 들었다
+            raise AiWorkedThenFailed from exc

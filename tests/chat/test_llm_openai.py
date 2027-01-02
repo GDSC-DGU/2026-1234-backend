@@ -234,3 +234,33 @@ async def test_agent_with_adapter_end_to_end() -> None:
     tool_message = gateway.body(1)["messages"][-1]
     assert tool_message["role"] == "tool" and tool_message["tool_call_id"] == "call_1"
     assert json.loads(tool_message["content"]) == {"status": "ok", "result": {"menu": "제육볶음"}}
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        httpx.Response(200, json={"answer": "형식이 다름"}),
+        httpx.Response(200, json={"choices": []}),
+        httpx.Response(200, json={"choices": [{"message": None}]}),
+        httpx.Response(200, json=["목록"]),
+        httpx.Response(200, text="<html>점검 중</html>"),
+    ],
+    ids=["other-keys", "no-choices", "null-message", "list", "not-json"],
+)
+async def test_unreadable_answer_means_ai_worked(response: httpx.Response) -> None:
+    # 200을 받았으면 비용이 들었다. 하루 횟수를 돌려주면 한도 없이 보낼 수 있다
+    llm = OpenAiCompatibleLlm(
+        "https://gw.test/v1/", "key", "model", 5, transport=httpx.MockTransport(lambda _: response)
+    )
+
+    with pytest.raises(AiWorkedThenFailed):
+        await llm.next_step("s", [HistoryTurn("user", "q")], [])
+
+
+def test_unexpected_response_error_has_no_answer_text() -> None:
+    # 이 오류는 로그에 남는다. 답변에는 시간표 같은 개인 정보가 있을 수 있다
+    with pytest.raises(ValueError) as error:
+        parse_step({"answer": "월요일 인공지능 수업"})
+
+    assert "answer" in str(error.value)
+    assert "인공지능" not in str(error.value)

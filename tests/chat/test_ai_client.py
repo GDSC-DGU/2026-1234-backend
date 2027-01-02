@@ -1,4 +1,5 @@
 import json
+import traceback
 
 import httpx
 import pytest
@@ -97,3 +98,19 @@ def test_fake_client_when_llm_setting_is_missing(missing: str) -> None:
     llm[missing] = " "
 
     assert isinstance(pick(**llm), FakeAiClient)
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        httpx.Response(200, json={"text": "월요일 인공지능 수업"}),
+        httpx.Response(200, text="<p>월요일 인공지능 수업</p>"),
+    ],
+    ids=["other-keys", "not-json"],
+)
+async def test_http_client_unreadable_answer_means_ai_worked(response: httpx.Response) -> None:
+    with pytest.raises(AiWorkedThenFailed) as error:
+        await client_with(httpx.MockTransport(lambda _: response)).respond(1, TURNS)
+
+    # 이 오류는 로그에 남는다. 답변 내용은 남기지 않는다
+    assert "인공지능" not in "".join(traceback.format_exception(error.value))
