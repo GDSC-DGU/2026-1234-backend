@@ -55,10 +55,14 @@ def _to_response(route: SavedRoute) -> SavedRouteResponse:
     )
 
 
+def _not_found() -> NotFoundException:
+    return NotFoundException("SAVED_ROUTE_NOT_FOUND", "저장한 경로를 찾을 수 없습니다.")
+
+
 async def _get_own(session: AsyncSession, user: User, route_id: int) -> SavedRoute:
     route = await saved_route_repository.get(session, user.id, route_id)
     if route is None:
-        raise NotFoundException("SAVED_ROUTE_NOT_FOUND", "저장한 경로를 찾을 수 없습니다.")
+        raise _not_found()
     return route
 
 
@@ -129,15 +133,16 @@ async def start_sharing(session: AsyncSession, user: User, route_id: int) -> Sav
     """공유 토큰을 만든다. 이미 공유 중이면 쓰던 토큰을 그대로 준다."""
     route = await _get_own(session, user, route_id)
     if route.share_token is None:
-        route.share_token = secrets.token_urlsafe(16)  # 추측할 수 없는 22글자
-        await saved_route_repository.save(session, route)
+        token = secrets.token_urlsafe(16)  # 추측할 수 없는 22글자
+        await saved_route_repository.set_share_token_if_empty(session, user.id, route_id, token)
+        # 동시에 온 다른 요청이 먼저 공유했거나 경로를 지웠을 수 있어 다시 읽는다
+        route = await _get_own(session, user, route_id)
     return _to_response(route)
 
 
 async def stop_sharing(session: AsyncSession, user: User, route_id: int) -> None:
-    route = await _get_own(session, user, route_id)
-    route.share_token = None
-    await saved_route_repository.save(session, route)
+    if not await saved_route_repository.clear_share_token(session, user.id, route_id):
+        raise _not_found()
 
 
 async def read_shared(session: AsyncSession, engine: Engine, token: str) -> SharedRouteResponse:

@@ -171,7 +171,27 @@ async def test_summary_counts_risky_transfers(client: AsyncClient) -> None:
     body = await check(client)
 
     assert [t["status"] for t in body["transfers"]] == ["LATE", "TIGHT", "OK"]
-    assert body["message"] == "연강 3개 중 2개는 이동 시간이 빠듯해요."
+    assert body["message"] == "연강 3개 중 1개는 늦을 수 있고, 1개는 이동 시간이 빠듯해요."
+
+
+@pytest.mark.parametrize(
+    ("break_end", "message"),
+    [
+        ("10:05", "연강 1개 중 1개는 늦을 수 있어요."),
+        ("10:10", "연강 1개 중 1개는 이동 시간이 빠듯해요."),
+    ],
+    ids=["late", "tight"],
+)
+async def test_summary_of_one_risky_transfer(
+    client: AsyncClient, break_end: str, message: str
+) -> None:
+    await save(
+        client,
+        course("가", "09:00", "10:00", "혜화관", "301"),
+        course("나", break_end, "11:00", "신공학관", "3115"),
+    )
+
+    assert (await check(client))["message"] == message
 
 
 async def test_messages_without_transfers(client: AsyncClient) -> None:

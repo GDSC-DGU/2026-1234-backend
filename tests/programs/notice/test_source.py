@@ -1,5 +1,6 @@
 import datetime as dt
-from urllib.parse import quote
+from html import escape
+from urllib.parse import parse_qs, quote, urlsplit
 
 import httpx
 import pytest
@@ -91,6 +92,21 @@ def test_parse_detail_with_attachments(scholarship_detail_html: str) -> None:
     )
     assert len(d.attachments) == 2
     assert d.url == "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767024"
+
+
+def test_attachment_url_encodes_every_part() -> None:
+    link = escape("javascript:downGO('a&b.hwp','/files/공지 1&x=2/','실제#이름+1.hwp');")
+    files = f'<div class="view_files"><ul><li><a href="{link}">파일</a></li></ul></div>'
+    html = detail_page(f"본문{files}")
+
+    url = parse_detail(html, NoticeBoard.general, 1).attachments[0].url
+
+    assert parse_qs(urlsplit(url).query) == {
+        "filename": ["a&b.hwp"],
+        "filepath": ["/files/공지 1&x=2/"],
+        "filerealname": ["실제#이름+1.hwp"],
+    }
+    assert "&filepath=/files/" in url  # 폴더를 나누는 /는 학교 홈페이지와 같이 그대로 둔다
 
 
 def test_parse_detail_without_attachments(general_detail_html: str) -> None:

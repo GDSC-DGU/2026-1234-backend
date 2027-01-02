@@ -155,7 +155,7 @@ class SaveRouteRequest(RouteRequest):
     def reject_blank(cls, value: str | None) -> str | None:
         if value is not None and not value.strip():
             raise ValueError("이름을 입력해 주세요.")
-        return value
+        return value.strip() if value is not None else None
 
 
 class SavedRouteResponse(CamelModel):

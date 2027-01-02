@@ -1,8 +1,8 @@
 import datetime as dt
 from datetime import datetime
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 from app.common.schemas import CamelModel
 from app.programs.navigation.schemas import RoomLocation, RouteResponse
@@ -29,8 +29,10 @@ class ParseTimetableRequest(CamelModel):
     )
 
 
-class CourseInput(CamelModel):
-    """수업 하나. 직접 입력할 때는 name, day, startTime, endTime만 있으면 된다."""
+class CourseFields(CamelModel):
+    """수업의 공통 항목. 저장된 수업을 읽을 때도 쓰므로, 새로 추가하는 입력 규칙은 CourseInput에
+    넣는다 (여기에 넣으면 그 규칙 전에 저장된 수업이 있는 사용자는 시간표를 열지 못한다).
+    """
 
     name: str = Field(min_length=1, max_length=100, description="과목명")
     day: Day
@@ -59,7 +61,15 @@ class CourseInput(CamelModel):
         return self
 
 
-class Course(CourseInput):
+class CourseInput(CourseFields):
+    """수업 하나. 직접 입력할 때는 name, day, startTime, endTime만 있으면 된다."""
+
+    name: Annotated[str, StringConstraints(strip_whitespace=True)] = Field(
+        min_length=1, max_length=100, description="과목명 (앞뒤 공백은 지운다)"
+    )
+
+
+class Course(CourseFields):
     id: int | None = Field(description="저장된 수업 id. 미리보기(parse)에서는 null")
     floor: int | None = Field(description="호실 번호로 추정한 층. 모르면 null")
     location: RoomLocation | None = Field(description="길안내 장소. 건물을 못 찾으면 null")
