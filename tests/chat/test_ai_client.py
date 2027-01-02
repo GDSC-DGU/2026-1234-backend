@@ -1,3 +1,4 @@
+import asyncio
 import json
 import traceback
 
@@ -114,3 +115,16 @@ async def test_http_client_unreadable_answer_means_ai_worked(response: httpx.Res
 
     # 이 오류는 로그에 남는다. 답변 내용은 남기지 않는다
     assert "인공지능" not in "".join(traceback.format_exception(error.value))
+
+
+async def test_http_client_limits_total_time() -> None:
+    # httpx의 timeout은 데이터를 받는 간격이라, 조금씩 오래 보내면 전체 시간은 끝없이 길어진다
+    async def slow(request: httpx.Request) -> httpx.Response:
+        await asyncio.sleep(5)
+        return httpx.Response(200, json={"reply": "늦은 답"})
+
+    ai = HttpAiClient("https://agent.test", "k", 0.05, transport=httpx.MockTransport(slow))
+
+    async with asyncio.timeout(2):
+        with pytest.raises(AiWorkedThenFailed):
+            await ai.respond(1, [ChatTurn("user", "안녕")])

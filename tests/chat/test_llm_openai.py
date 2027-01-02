@@ -264,3 +264,65 @@ def test_unexpected_response_error_has_no_answer_text() -> None:
 
     assert "answer" in str(error.value)
     assert "인공지능" not in str(error.value)
+
+
+async def test_missing_tool_call_ids_match_between_request_and_result() -> None:
+    def no_id_reply() -> dict[str, Any]:
+        reply = tool_reply("", "demo_menu", '{"date": "2026-12-16"}')
+        calls = reply["choices"][0]["message"]["tool_calls"]
+        del calls[0]["id"]
+        calls.append({**calls[0], "id": None})
+        return reply
+
+    registry = ToolRegistry()
+    registry.register("demo_menu", "학식 메뉴", get_menu)
+    store = MemoryResultStore(ttl_seconds=60, max_items=10)
+    gateway = Gateway([no_id_reply(), no_id_reply(), text_reply("제육볶음이에요.")])
+
+    await AgentAiClient(make_llm(gateway), registry, store, tool_timeout_seconds=5).respond(
+        1, [ChatTurn("user", "학식")]
+    )
+
+    messages = gateway.body(2)["messages"]
+    requested = [c["id"] for m in messages if "tool_calls" in m for c in m["tool_calls"]]
+    answered = [m["tool_call_id"] for m in messages if m["role"] == "tool"]
+    assert requested == answered
+    assert len(set(requested)) == 4  # 왕복이 달라도 겹치지 않는다
+
+
+class CountingTransport(httpx.MockTransport):
+    """닫힌 횟수 = 이 transport를 쓴 httpx 클라이언트 수."""
+
+    closed = 0
+
+    async def aclose(self) -> None:
+        self.closed += 1
+
+
+@pytest.mark.parametrize("status", [200, 500], ids=["ok", "failed"])
+async def test_one_answer_uses_one_connection_client(status: int) -> None:
+    registry = ToolRegistry()
+    registry.register("demo_menu", "학식 메뉴", get_menu)
+    store = MemoryResultStore(ttl_seconds=60, max_items=10)
+    gateway = Gateway([tool_reply("c", "demo_menu", '{"date": "2026-12-16"}'), text_reply("끝")])
+
+    def reply(request: httpx.Request) -> httpx.Response:
+        response = gateway(request)
+        return (
+            response
+            if len(gateway.requests) == 1
+            else httpx.Response(status, json=text_reply("끝"))
+        )
+
+    transport = CountingTransport(reply)
+    llm = OpenAiCompatibleLlm("https://gw.test/v1/", "key", "model", 5, transport=transport)
+    agent = AgentAiClient(llm, registry, store, tool_timeout_seconds=5)
+
+    if status == 200:
+        await agent.respond(1, [ChatTurn("user", "학식")])
+    else:
+        with pytest.raises(AiWorkedThenFailed):
+            await agent.respond(1, [ChatTurn("user", "학식")])
+
+    assert len(gateway.requests) == 2
+    assert transport.closed == 1

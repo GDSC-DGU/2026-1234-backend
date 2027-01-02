@@ -6,7 +6,8 @@
 
 import copy
 import json
-from typing import Any
+import uuid
+from typing import Any, Self
 
 import httpx
 
@@ -88,8 +89,13 @@ def parse_step(body: dict[str, Any]) -> LlmStep:
         keys = sorted(body) if isinstance(body, dict) else type(body).__name__
         raise ValueError(f"예상하지 못한 응답 형식입니다 (키: {keys})")
 
+    # id가 없는 응답이면 만들어 넣는다. 되돌려 보낼 원본과 tool 결과가 같은 id를 써야 한다.
+    raw_calls = [
+        {**raw, "id": str(raw.get("id") or f"call_{uuid.uuid4().hex}")}
+        for raw in message.get("tool_calls") or []
+    ]
     calls = []
-    for raw in message.get("tool_calls") or []:
+    for raw in raw_calls:
         function = raw.get("function") or {}
         arguments_text = function.get("arguments") or "{}"
         try:
@@ -99,7 +105,7 @@ def parse_step(body: dict[str, Any]) -> LlmStep:
             arguments, error = {}, str(exc)
         calls.append(
             ToolCall(
-                id=str(raw.get("id") or f"call_{len(calls)}"),
+                id=raw["id"],
                 name=str(function.get("name") or ""),
                 arguments=arguments if isinstance(arguments, dict) else {},
                 parse_error=error,
@@ -107,13 +113,16 @@ def parse_step(body: dict[str, Any]) -> LlmStep:
         )
 
     payload: dict[str, Any] = {"role": "assistant", "content": message.get("content")}
-    if message.get("tool_calls"):
-        payload["tool_calls"] = message["tool_calls"]
+    if raw_calls:
+        payload["tool_calls"] = raw_calls
     return LlmStep(text=message.get("content") or "", tool_calls=calls, provider_payload=payload)
 
 
 class OpenAiCompatibleLlm:
-    """`LlmClient` 구현. 실패하면 예외를 던진다 (채팅이 502 AI_UNAVAILABLE로 바꾼다)."""
+    """`LlmClient` 구현. 실패하면 예외를 던진다 (채팅이 502 AI_UNAVAILABLE로 바꾼다).
+
+    `async with` 안에서는 여러 번 불러도 연결 하나를 다시 쓴다. 밖에서 부르면 매번 새로 연결한다.
+    """
 
     def __init__(
         self,
@@ -131,6 +140,19 @@ class OpenAiCompatibleLlm:
         self._timeout = timeout_seconds
         self._max_tokens = max_tokens
         self._transport = transport
+        self._client: httpx.AsyncClient | None = None  # async with 안에서만 있다
+
+    def _new_client(self) -> httpx.AsyncClient:
+        return httpx.AsyncClient(timeout=self._timeout, transport=self._transport)
+
+    async def __aenter__(self) -> Self:
+        self._client = self._new_client()
+        return self
+
+    async def __aexit__(self, *exc_info: object) -> None:
+        client, self._client = self._client, None
+        if client is not None:
+            await client.aclose()
 
     async def next_step(
         self, system: str, transcript: list[TranscriptItem], tools: list[ToolSpec]
@@ -143,13 +165,20 @@ class OpenAiCompatibleLlm:
         if tools:
             payload["tools"] = to_openai_tools(tools)
             payload["tool_choice"] = "auto"
-        async with httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client:
-            try:
-                response = await client.post(self._url, json=payload, headers=self._headers)
-            except httpx.ReadTimeout as exc:  # 요청은 전달됐다. AI는 답을 만들고 있었다
-                raise AiWorkedThenFailed from exc
-            response.raise_for_status()
+        if self._client is not None:
+            response = await self._post(self._client, payload)
+        else:
+            async with self._new_client() as client:
+                response = await self._post(client, payload)
         try:
             return parse_step(response.json())
         except Exception as exc:  # 200을 받았으니 읽지 못해도 비용은 들었다
             raise AiWorkedThenFailed from exc
+
+    async def _post(self, client: httpx.AsyncClient, payload: dict[str, Any]) -> httpx.Response:
+        try:
+            response = await client.post(self._url, json=payload, headers=self._headers)
+        except httpx.ReadTimeout as exc:  # 요청은 전달됐다. AI는 답을 만들고 있었다
+            raise AiWorkedThenFailed from exc
+        response.raise_for_status()
+        return response

@@ -33,9 +33,9 @@ async def list_all(session: AsyncSession) -> Sequence[User]:
     return result.scalars().all()
 
 
-async def delete(session: AsyncSession, user: User) -> None:
-    """사용자 행을 지운다 (커밋은 부른 쪽이 한다)."""
-    await session.delete(user)
+async def delete(session: AsyncSession, user_id: int) -> None:
+    """사용자 행을 지운다. 겹친 탈퇴 요청이 먼저 지웠어도 괜찮다 (커밋은 부른 쪽이 한다)."""
+    await session.execute(sql_delete(User).where(User.id == user_id))
 
 
 async def get_settings(session: AsyncSession, user_id: int) -> UserSettings | None:

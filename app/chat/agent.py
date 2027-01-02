@@ -7,17 +7,19 @@
 지금 쓰는 어댑터는 OpenAI 호환 API용 `llm_openai.py`다.
 """
 
+import asyncio
 import datetime as dt
 import json
 import logging
 import time
 from collections.abc import Callable
+from contextlib import AbstractAsyncContextManager, nullcontext
 from dataclasses import dataclass, field, replace
 from typing import Any, Protocol
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.chat.ai_types import AiReply, AiWorkedThenFailed, ChatTurn
+from app.chat.ai_types import RESPONSE_BUDGET_SECONDS, AiReply, AiWorkedThenFailed, ChatTurn
 from app.chat.schemas import MessageRole
 from app.common.exceptions import NotFoundException
 from app.common.time import today_kst
@@ -38,7 +40,9 @@ logger = logging.getLogger(__name__)
 DEFAULT_MAX_STEPS = 5  # LLM이 tool을 쓰는 왕복 최대 횟수 (무한 반복·비용 방지)
 # 메시지 하나에 실행할 tool 최대 개수. LLM은 왕복 한 번에 tool을 여러 개 부를 수 있어 따로 막는다.
 DEFAULT_MAX_TOOL_CALLS = 10
-DEFAULT_TOOL_BUDGET_SECONDS = 60.0  # 이 시간이 지나면 tool을 더 실행하지 않고 답변만 받는다
+# 이 시간이 지나면 tool을 더 쓰지 않고 답변만 받는다.
+# 전체 시간(RESPONSE_BUDGET_SECONDS)에서 남는 15초가 마지막 답변을 만드는 시간이다.
+DEFAULT_TOOL_BUDGET_SECONDS = 35.0
 FALLBACK_REPLY = "죄송해요, 지금은 답변을 만들지 못했어요. 잠시 후 다시 물어봐 주세요."
 
 SYSTEM_PROMPT = """\
@@ -130,6 +134,7 @@ class LlmClient(Protocol):
     """LLM 어댑터가 지킬 약속. 대화 기록과 tool 목록을 받아 다음 응답 한 번을 돌려준다.
 
     tools가 비어 있으면 tool 없이 답변만 해야 한다.
+    `async with`를 지원하면 답변 하나를 만드는 동안 열어 둔다 (연결을 다시 쓰기 위해서다).
     """
 
     async def next_step(
@@ -163,6 +168,10 @@ def _not_executed(call: ToolCall) -> ToolResult:
     return ToolResult(call.id, call.name, _dump(body), is_error=True)
 
 
+class _OutOfTime(AiWorkedThenFailed):
+    """LLM이 답을 만들던 중에 우리가 정한 시간이 끝났다."""
+
+
 class AgentAiClient:
     """`AiClient` 구현. LLM과 우리 tool로 답변을 만든다."""
 
@@ -177,6 +186,7 @@ class AgentAiClient:
         context: ToolContext | None = None,
         max_tool_calls: int = DEFAULT_MAX_TOOL_CALLS,
         tool_budget_seconds: float = DEFAULT_TOOL_BUDGET_SECONDS,
+        total_budget_seconds: float = RESPONSE_BUDGET_SECONDS,
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._llm = llm
@@ -186,6 +196,7 @@ class AgentAiClient:
         self._max_steps = max_steps
         self._max_tool_calls = max_tool_calls
         self._tool_budget = tool_budget_seconds
+        self._total_budget = total_budget_seconds
         self._clock = clock
         self._today = today
         # 질문한 사용자와 DB 세션. 시간표처럼 사용자마다 다른 tool에 넘긴다.
@@ -204,6 +215,13 @@ class AgentAiClient:
         *,
         location: UserLocation | None = None,
     ) -> AiReply:
+        llm = self._llm
+        async with llm if isinstance(llm, AbstractAsyncContextManager) else nullcontext():
+            return await self._respond(conversation_id, messages, location)
+
+    async def _respond(
+        self, conversation_id: int, messages: list[ChatTurn], location: UserLocation | None
+    ) -> AiReply:
         # 이 클라이언트는 요청 본문을 모르는 채 만들어지므로, 위치는 부를 때 문맥에 넣는다
         context = replace(self._context, location=location)
         # LLM에는 위경도 대신 계산해 둔 요약만 준다 (좌표를 주면 거리·장소를 지어내기 쉽다)
@@ -212,13 +230,25 @@ class AgentAiClient:
         transcript: list[TranscriptItem] = [HistoryTurn(m.role, m.content) for m in messages]
         result_ids: list[str] = []
         tool_runs = 0
-        deadline = self._clock() + self._tool_budget
+        started = self._clock()
+        tool_deadline = started + self._tool_budget
+        deadline = started + self._total_budget
 
         def out_of_budget() -> bool:
-            return tool_runs >= self._max_tool_calls or self._clock() >= deadline
+            return tool_runs >= self._max_tool_calls or self._clock() >= tool_deadline
 
         for _ in range(self._max_steps):
-            step = await self._ask(system, transcript, tools)
+            # 확인한 결과가 있으면 tool 시간까지만 기다리고, 늦으면 그 결과로 답하게 한다.
+            # 첫 질문은 끊고 다시 물어도 얻을 것이 없으므로 전체 시간을 준다.
+            has_results = tool_runs > 0
+            try:
+                step = await self._ask(
+                    system, transcript, tools, tool_deadline if has_results else deadline
+                )
+            except _OutOfTime:
+                if not has_results:
+                    raise
+                break
             if not step.tool_calls:
                 return AiReply(reply=step.text.strip() or FALLBACK_REPLY, result_ids=result_ids)
             transcript.append(step)
@@ -229,7 +259,8 @@ class AgentAiClient:
                     results.append(_not_executed(call))
                     continue
                 tool_runs += 1
-                results.append(await self._run(call, result_ids, context))
+                timeout = min(self._tool_timeout, tool_deadline - self._clock())
+                results.append(await self._run(call, result_ids, context, timeout))
             transcript.append(ToolResults(results))
             await self._release_connection()
             if out_of_budget():
@@ -240,16 +271,27 @@ class AgentAiClient:
             tool_runs,
             conversation_id,
         )
-        final = await self._ask(system, transcript, [])
+        final = await self._ask(system, transcript, [], deadline)
         return AiReply(reply=final.text.strip() or FALLBACK_REPLY, result_ids=result_ids)
 
     async def _ask(
-        self, system: str, transcript: list[TranscriptItem], tools: list[ToolSpec]
+        self,
+        system: str,
+        transcript: list[TranscriptItem],
+        tools: list[ToolSpec],
+        deadline: float,
     ) -> LlmStep:
-        """LLM을 한 번 부른다. 앞에서 이미 답한 적이 있으면 실패를 AiWorkedThenFailed로 바꾼다."""
+        """LLM을 한 번 부른다. deadline까지 답이 없으면 _OutOfTime.
+
+        앞에서 이미 답한 적이 있으면 실패를 AiWorkedThenFailed로 바꾼다.
+        """
+        limit = asyncio.timeout(deadline - self._clock())
         try:
-            return await self._llm.next_step(system, transcript, tools)
+            async with limit:
+                return await self._llm.next_step(system, transcript, tools)
         except Exception as exc:
+            if limit.expired():
+                raise _OutOfTime from exc
             if any(isinstance(item, LlmStep) for item in transcript):
                 raise AiWorkedThenFailed from exc
             raise
@@ -259,7 +301,9 @@ class AgentAiClient:
         if isinstance(self._context.session, AsyncSession):
             await self._context.session.commit()
 
-    async def _run(self, call: ToolCall, result_ids: list[str], context: ToolContext) -> ToolResult:
+    async def _run(
+        self, call: ToolCall, result_ids: list[str], context: ToolContext, timeout: float
+    ) -> ToolResult:
         if call.parse_error is not None:
             body = {
                 "status": "error",
@@ -273,7 +317,7 @@ class AgentAiClient:
                 self._store,
                 call.name,
                 call.arguments,
-                self._tool_timeout,
+                timeout,
                 context,
             )
         except NotFoundException:

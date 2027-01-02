@@ -1,12 +1,18 @@
 import asyncio
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 
 import pytest
 from httpx import AsyncClient
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError, OperationalError
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.auth.models import User
 from app.chat.ai_types import AiReply, AiWorkedThenFailed, ChatTurn
 from app.chat.dependencies import get_ai_client
+from app.chat.models import Message
 from app.core.config import Settings
+from app.core.database import get_session
 from app.main import app
 from app.programs.dependencies import get_result_store
 from app.programs.result_store import MemoryResultStore
@@ -27,6 +33,8 @@ class RecordingAi:
         self.result_ids: list[str] = []
         self.fail = False
         self.error: Exception | None = None
+        # 답변을 기다리는 동안 일어나는 일 (다른 요청이 대화를 지우는 경우 등)
+        self.meanwhile: Callable[[], Awaitable[object]] | None = None
 
     async def respond(
         self,
@@ -35,6 +43,8 @@ class RecordingAi:
         *,
         location: UserLocation | None = None,
     ) -> AiReply:
+        if self.meanwhile is not None:
+            await self.meanwhile()
         if self.fail:
             raise RuntimeError("AI down")
         if self.error is not None:
@@ -325,3 +335,124 @@ async def test_failure_after_ai_worked_uses_daily_limit(
     ]
 
     assert statuses == [502, 502, 429]
+
+
+# ---- AI 답변을 기다리는 동안 대화나 계정이 지워지거나, DB 세션이 깨진 경우 ----
+
+
+async def count_messages() -> int:
+    async for session in app.dependency_overrides[get_session]():
+        return await session.scalar(select(func.count()).select_from(Message)) or 0
+    raise AssertionError("세션이 없습니다")
+
+
+@pytest.mark.parametrize("target", ["conversation", "account"])
+async def test_deleted_while_waiting_for_ai_is_404(
+    client: AsyncClient, ai: RecordingAi, target: str
+) -> None:
+    conversation_id = await new_conversation(client)
+    urls = {
+        "conversation": f"/api/v1/conversations/{conversation_id}",
+        "account": "/api/v1/users/me",
+    }
+
+    async def delete() -> None:
+        assert (await client.delete(urls[target], headers=ALICE)).status_code == 204
+
+    ai.meanwhile = delete
+
+    response = await client.post(
+        f"/api/v1/conversations/{conversation_id}/messages", json={"content": "hi"}, headers=ALICE
+    )
+
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "CONVERSATION_NOT_FOUND"
+    assert await count_messages() == 0  # 주인 없는 메시지가 남지 않는다
+
+
+async def test_deleted_while_waiting_for_ai_still_uses_daily_limit(
+    client: AsyncClient, ai: RecordingAi, settings: Settings
+) -> None:
+    # AI가 답했으니 비용이 들었다. 돌려주면 대화를 지우면서 한도 없이 보낼 수 있다
+    settings.daily_message_limit = 1
+    conversation_id = await new_conversation(client)
+    ai.meanwhile = lambda: client.delete(f"/api/v1/conversations/{conversation_id}", headers=ALICE)
+    await client.post(
+        f"/api/v1/conversations/{conversation_id}/messages", json={"content": "1"}, headers=ALICE
+    )
+
+    ai.meanwhile = None
+    again = await client.post(
+        f"/api/v1/conversations/{await new_conversation(client)}/messages",
+        json={"content": "2"},
+        headers=ALICE,
+    )
+
+    assert again.status_code == 429
+
+
+async def test_ai_failure_with_broken_session_is_still_502(
+    client: AsyncClient, ai: RecordingAi, settings: Settings
+) -> None:
+    """tool이 채팅과 같은 세션에서 저장에 실패하면, rollback하기 전에는 세션을 쓸 수 없다."""
+    settings.daily_message_limit = 1
+    url = f"/api/v1/conversations/{await new_conversation(client)}/messages"
+    sessions: list[AsyncSession] = []
+    original = app.dependency_overrides[get_session]
+
+    async def recording_session() -> AsyncIterator[AsyncSession]:
+        async for session in original():
+            sessions.append(session)
+            yield session
+
+    async def break_session() -> None:
+        sessions[-1].add(User(firebase_uid="uid-alice@dgu.ac.kr", email="중복"))
+        with pytest.raises(IntegrityError):
+            await sessions[-1].flush()
+
+    app.dependency_overrides[get_session] = recording_session
+    ai.meanwhile, ai.fail = break_session, True
+    failed = await client.post(url, json={"content": "1"}, headers=ALICE)
+
+    ai.meanwhile, ai.fail = None, False
+    ok = await client.post(url, json={"content": "2"}, headers=ALICE)
+
+    assert failed.status_code == 502
+    assert failed.json()["error"]["code"] == "AI_UNAVAILABLE"
+    assert ok.status_code == 201  # 실패한 질문의 횟수는 돌려받았다
+
+
+async def test_ai_failure_is_502_even_if_usage_cannot_be_given_back(
+    client: AsyncClient, ai: RecordingAi, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def db_down(*args: object) -> None:
+        raise OperationalError("UPDATE daily_usage", {}, Exception("연결 끊김"))
+
+    monkeypatch.setattr("app.chat.repository.release_daily_message", db_down)
+    ai.fail = True
+
+    response = await client.post(
+        f"/api/v1/conversations/{await new_conversation(client)}/messages",
+        json={"content": "hi"},
+        headers=ALICE,
+    )
+
+    assert response.status_code == 502
+
+
+async def test_duplicate_and_excess_cards_are_dropped(
+    client: AsyncClient, ai: RecordingAi, settings: Settings
+) -> None:
+    store = MemoryResultStore(ttl_seconds=60, max_items=50)
+    app.dependency_overrides[get_result_store] = lambda: store
+    ids = [await store.put("demo_menu", {"n": n}) for n in range(12)]
+    ai.result_ids = [ids[0], *ids]
+
+    response = await client.post(
+        f"/api/v1/conversations/{await new_conversation(client)}/messages",
+        json={"content": "hi"},
+        headers=ALICE,
+    )
+
+    cards = response.json()["assistantMessage"]["cards"]
+    assert [c["ui"]["n"] for c in cards] == list(range(10))

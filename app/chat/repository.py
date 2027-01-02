@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from datetime import date
+from datetime import date, datetime
 
 from sqlalchemy import delete, select, update
 from sqlalchemy.dialects.postgresql import insert as postgresql_insert
@@ -104,14 +104,37 @@ async def release_daily_message(session: AsyncSession, user_id: int, day: date) 
 
 
 async def add_messages(
-    session: AsyncSession, conversation: Conversation, messages: list[Message]
-) -> list[Message]:
+    session: AsyncSession,
+    conversation_id: int,
+    messages: list[Message],
+    *,
+    updated_at: datetime,
+    title: str | None = None,
+) -> bool:
+    """대화가 남아 있으면 메시지를 저장하고 True. 그사이 지워졌으면 저장하지 않고 False.
+
+    대화 행을 먼저 고쳐 잠근다. 저장하는 중에 들어온 삭제는 저장이 끝난 뒤에 처리된다.
+    title은 바꿀 때만 넘긴다.
+    """
+    values: dict[str, object] = {"updated_at": updated_at}
+    if title is not None:
+        values["title"] = title
+    found = await session.scalar(
+        update(Conversation)
+        .where(Conversation.id == conversation_id)
+        .values(values)
+        .returning(Conversation.id)
+    )
+    if found is None:
+        await session.rollback()
+        return False
     session.add_all(messages)
-    session.add(conversation)
-    await session.commit()
+    await session.flush()
+    # 커밋한 뒤에 다시 읽으면 그 틈에 지워졌을 수 있어, 커밋하기 전에 읽는다
     for message in messages:
         await session.refresh(message)
-    return messages
+    await session.commit()
+    return True
 
 
 def start_daily_usage(session: AsyncSession, user_id: int, day: date, count: int) -> None:
