@@ -5,14 +5,19 @@
 어느 것을 쓸지는 `dependencies.py`가 고른다.
 """
 
+import asyncio
 from typing import Any
 
 import httpx
 from pydantic import Field
 
-from app.chat.ai_types import AiReply, AiWorkedThenFailed, ChatTurn
+from app.chat.ai_types import RESPONSE_BUDGET_SECONDS, AiReply, AiWorkedThenFailed, ChatTurn
 from app.common.schemas import CamelModel
 from app.programs.schemas import UserLocation
+
+# 연결조차 안 되면 일찍 포기한다.
+# 전체 시간이 다 되기 전에 끝나야 "AI가 일하지 않은 실패"로 알 수 있다.
+CONNECT_TIMEOUT_SECONDS = 5.0
 
 
 class FakeAiClient:
@@ -48,7 +53,11 @@ class HttpAiClient:
     ) -> None:
         self._url = base_url.rstrip("/") + "/agent/respond"
         self._headers = {"X-Service-Key": service_key} if service_key else {}
-        self._timeout = timeout_seconds
+        # httpx의 timeout은 데이터를 받는 간격이라 전체 시간은 따로 잰다
+        self._total_timeout = min(timeout_seconds, RESPONSE_BUDGET_SECONDS)
+        self._timeout = httpx.Timeout(
+            timeout_seconds, connect=min(timeout_seconds, CONNECT_TIMEOUT_SECONDS)
+        )
         self._transport = transport
 
     async def respond(
@@ -66,8 +75,12 @@ class HttpAiClient:
             payload["location"] = location.model_dump(mode="json", by_alias=True)
         async with httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client:
             try:
-                response = await client.post(self._url, json=payload, headers=self._headers)
-            except httpx.ReadTimeout as exc:  # 요청은 전달됐다. AI는 답을 만들고 있었다
+                async with asyncio.timeout(self._total_timeout):
+                    response = await client.post(self._url, json=payload, headers=self._headers)
+            except (
+                httpx.ReadTimeout,
+                TimeoutError,
+            ) as exc:  # 요청은 전달됐다. AI는 답을 만들고 있었다
                 raise AiWorkedThenFailed from exc
             response.raise_for_status()
         try:

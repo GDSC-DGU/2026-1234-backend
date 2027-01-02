@@ -26,6 +26,7 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_TITLE = "새 대화"
 TITLE_FROM_MESSAGE_LENGTH = 30
+MAX_CARDS = 10  # 답변 하나에 붙일 카드 최대 개수 (에이전트의 tool 실행 한도와 같다)
 
 
 def to_message_response(message: Message) -> MessageResponse:
@@ -47,6 +48,10 @@ def to_summary(conversation: Conversation) -> ConversationSummary:
     )
 
 
+def _conversation_not_found() -> NotFoundException:
+    return NotFoundException("CONVERSATION_NOT_FOUND", "대화를 찾을 수 없습니다.")
+
+
 async def _get_owned(
     session: AsyncSession, conversation_id: int, user: User, *, with_messages: bool = False
 ) -> Conversation:
@@ -54,7 +59,7 @@ async def _get_owned(
         session, conversation_id, user.id, with_messages=with_messages
     )
     if conversation is None:
-        raise NotFoundException("CONVERSATION_NOT_FOUND", "대화를 찾을 수 없습니다.")
+        raise _conversation_not_found()
     return conversation
 
 
@@ -88,13 +93,23 @@ async def delete_conversation(session: AsyncSession, conversation_id: int, user:
 
 async def _collect_cards(store: ResultStore, result_ids: list[str], owner_id: int) -> list[dict]:
     cards = []
-    for result_id in result_ids:
+    for result_id in list(dict.fromkeys(result_ids))[:MAX_CARDS]:  # 순서를 지키며 중복 제거
         stored = await programs_service.get_ui_result(store, result_id, owner_id)
         if stored is None:
             logger.warning("skill 결과를 찾지 못했습니다 (만료 또는 다른 사용자): %s", result_id)
             continue
         cards.append(Card(tool_name=stored.tool_name, ui=stored.ui).model_dump(by_alias=True))
     return cards
+
+
+async def _give_back_usage(session: AsyncSession, user_id: int, day: date) -> None:
+    """예약한 횟수를 되돌린다. 되돌리지 못해도 예외를 내지 않는다 (원래 오류인 502를 가린다)."""
+    try:
+        # tool이 같은 세션에서 저장에 실패했으면 rollback하기 전에는 세션을 쓸 수 없다
+        await session.rollback()
+        await repository.release_daily_message(session, user_id, day)
+    except Exception:
+        logger.exception("하루 사용량을 되돌리지 못했습니다 (user=%s)", user_id)
 
 
 async def send_message(
@@ -109,11 +124,14 @@ async def send_message(
 ) -> SendMessageResponse:
     """메시지를 AI에 보내고 답변과 함께 저장한다. location은 AI에 넘기기만 하고 저장하지 않는다."""
     conversation = await _get_owned(session, conversation_id, user)
+    # rollback하면 ORM 객체를 다시 읽어야 해서, AI를 부른 뒤에 쓸 값은 미리 꺼내 둔다.
+    user_id = user.id
+    has_default_title = conversation.title == DEFAULT_TITLE
 
     # AI를 부르기 전에 오늘 사용량을 먼저 1 예약한다 (동시 요청도 한도를 넘지 못함).
     day = today_kst()
     used = await repository.reserve_daily_message(
-        session, user.id, day, settings.daily_message_limit
+        session, user_id, day, settings.daily_message_limit
     )
     if used is None:
         raise AppException(
@@ -123,7 +141,7 @@ async def send_message(
         )
 
     history = await repository.recent_messages(
-        session, conversation.id, settings.chat_history_limit - 1
+        session, conversation_id, settings.chat_history_limit - 1
     )
     turns = [ChatTurn(role=m.role, content=m.content) for m in history]  # type: ignore[arg-type]
     turns.append(ChatTurn(role="user", content=content))
@@ -131,13 +149,13 @@ async def send_message(
     await session.commit()
 
     try:
-        reply = await ai.respond(conversation.id, turns, location=location)
+        reply = await ai.respond(conversation_id, turns, location=location)
     except Exception as exc:
         # 실패한 질문은 세지 않는다. 다만 AI가 이미 일을 했다면 비용이 들었으므로 센다
         # (돌려주면 오래 걸리는 질문을 한도 없이 보낼 수 있다).
         if not isinstance(exc, (AiWorkedThenFailed, TimeoutError)):
-            await repository.release_daily_message(session, user.id, day)
-        logger.exception("AI 서비스 호출 실패 (conversation=%s)", conversation.id)
+            await _give_back_usage(session, user_id, day)
+        logger.exception("AI 서비스 호출 실패 (conversation=%s)", conversation_id)
         raise AppException(
             status.HTTP_502_BAD_GATEWAY,
             "AI_UNAVAILABLE",
@@ -146,25 +164,33 @@ async def send_message(
 
     now = utc_now()
     user_message = Message(
-        conversation_id=conversation.id,
-        user_id=user.id,
+        conversation_id=conversation_id,
+        user_id=user_id,
         role="user",
         content=content,
         cards=[],
         created_at=now,
     )
     assistant_message = Message(
-        conversation_id=conversation.id,
-        user_id=user.id,
+        conversation_id=conversation_id,
+        user_id=user_id,
         role="assistant",
         content=reply.reply,
-        cards=await _collect_cards(store, reply.result_ids, user.id),
+        cards=await _collect_cards(store, reply.result_ids, user_id),
         created_at=now + timedelta(microseconds=1),
     )
-    if conversation.title == DEFAULT_TITLE and not history:
-        conversation.title = content.strip()[:TITLE_FROM_MESSAGE_LENGTH]
-    conversation.updated_at = now
-    await repository.add_messages(session, conversation, [user_message, assistant_message])
+    is_first = has_default_title and not history
+    saved = await repository.add_messages(
+        session,
+        conversation_id,
+        [user_message, assistant_message],
+        updated_at=now,
+        title=content.strip()[:TITLE_FROM_MESSAGE_LENGTH] if is_first else None,
+    )
+    if not saved:
+        # 답변을 기다리는 동안 대화를 지웠거나 탈퇴했다.
+        # AI는 이미 일했으므로 횟수는 돌려주지 않는다.
+        raise _conversation_not_found()
 
     return SendMessageResponse(
         user_message=to_message_response(user_message),

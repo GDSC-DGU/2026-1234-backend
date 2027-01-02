@@ -174,3 +174,74 @@ async def test_concurrent_misses_load_once(clock: Clock) -> None:
 
     assert calls == 1
     assert all(r.value == "a" for r in results)
+
+
+# ---- 외부 사이트 장애가 이어질 때: 잠깐 동안은 다시 읽지 않는다 ----
+
+
+async def outage(clock: Clock) -> tuple[TtlCache[str], Loader]:
+    """0초에 저장하고, 11초에 만료된 뒤 다시 읽기에 한 번 실패한 캐시."""
+    cache: TtlCache[str] = TtlCache(
+        fresh_seconds=10, stale_seconds=100, retry_seconds=30, clock=clock
+    )
+    loader = Loader()
+    await cache.get_or_load("k", loader)
+    clock.now = 11
+    loader.error = RuntimeError("down")
+    await cache.get_or_load("k", loader)
+    assert loader.calls == 2
+    return cache, loader
+
+
+async def test_no_retry_during_cooldown(clock: Clock) -> None:
+    cache, loader = await outage(clock)
+
+    clock.now = 40
+    result = await cache.get_or_load("k", loader)
+
+    assert result == CacheResult("a", stale=True)
+    assert loader.calls == 2
+
+
+async def test_retry_after_cooldown(clock: Clock) -> None:
+    cache, loader = await outage(clock)
+
+    clock.now = 41
+    loader.error, loader.value = None, "b"
+    result = await cache.get_or_load("k", loader)
+
+    assert result == CacheResult("b", stale=False)
+    assert loader.calls == 3
+
+
+async def test_cooldown_is_per_key(clock: Clock) -> None:
+    cache, loader = await outage(clock)
+
+    loader.error = None
+    result = await cache.get_or_load("other", loader)
+
+    assert result == CacheResult("a", stale=False)
+
+
+async def test_cooldown_does_not_return_too_old_value(clock: Clock) -> None:
+    cache, loader = await outage(clock)
+    clock.now = 99
+    await cache.get_or_load("k", loader)  # 다시 실패해 쿨다운이 새로 시작된다
+
+    clock.now = 101  # 쿨다운 중이지만 stale_seconds(100)를 넘었다
+    with pytest.raises(RuntimeError):
+        await cache.get_or_load("k", loader)
+
+    assert loader.calls == 4
+
+
+async def test_cooldown_restarts_after_recovery(clock: Clock) -> None:
+    cache, loader = await outage(clock)
+    clock.now = 41
+    loader.error = None
+    await cache.get_or_load("k", loader)
+
+    clock.now = 52  # 회복한 값이 만료됐다. 예전 실패는 잊고 바로 다시 읽는다
+    await cache.get_or_load("k", loader)
+
+    assert loader.calls == 4

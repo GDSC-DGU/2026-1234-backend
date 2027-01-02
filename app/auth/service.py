@@ -165,5 +165,6 @@ async def delete_account(session: AsyncSession, user: User) -> None:
     await repository.add_withdrawn(
         session, user.firebase_uid, withdrawn_at=now, day=today, used=used
     )
-    await repository.delete(session, user)
+    # 사용자 행은 마지막에 지운다. 먼저 잠그면 메시지를 저장 중인 채팅과 서로 기다릴 수 있다.
+    await repository.delete(session, user_id)
     await session.commit()

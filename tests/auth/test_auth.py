@@ -1,13 +1,21 @@
-from datetime import UTC, datetime, timedelta
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, date, datetime, timedelta
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Barrier, Thread
+from typing import Any
 
 import pytest
+import requests
 from google.auth.exceptions import TransportError
 from httpx import AsyncClient
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import firebase
 from app.auth.dependencies import get_identity
-from app.auth.models import WithdrawnAccount
+from app.auth.models import User, WithdrawnAccount
+from app.chat import service as chat_service
 from app.common.exceptions import AppException, UnauthorizedException
 from app.common.time import utc_now
 from app.core.config import Settings
@@ -129,6 +137,75 @@ async def test_google_key_server_down_is_503(
     with pytest.raises(AppException) as caught:
         await firebase.verify_id_token("token")
     assert (caught.value.status_code, caught.value.code) == (503, "AUTH_UNAVAILABLE")
+
+
+@pytest.mark.parametrize("claims", [fake_claims(auth_time=None), fake_claims(auth_time=0)])
+async def test_empty_auth_time_is_treated_as_oldest(
+    monkeypatch: pytest.MonkeyPatch, project_settings: None, claims: dict[str, object]
+) -> None:
+    monkeypatch.setattr(firebase, "_verify", lambda token, project_id: claims)
+
+    identity = await firebase.verify_id_token("token")
+
+    assert identity.auth_time == datetime.fromtimestamp(0, UTC)
+
+
+async def test_slow_google_key_server_is_503_after_short_timeout(
+    monkeypatch: pytest.MonkeyPatch, project_settings: None
+) -> None:
+    timeouts: list[object] = []
+
+    def too_slow(
+        self: object, request: object, stream: bool = False, timeout: object = None, *args: object
+    ) -> None:
+        timeouts.append(timeout)
+        raise requests.ConnectTimeout("too slow")
+
+    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", too_slow)
+
+    with pytest.raises(AppException) as caught:
+        await firebase.verify_id_token("token")
+
+    assert (caught.value.status_code, caught.value.code) == (503, "AUTH_UNAVAILABLE")
+    assert timeouts == [5.0]
+
+
+def test_threads_share_google_keys_but_not_connections() -> None:
+    # 토큰은 여러 스레드에서 동시에 검증한다. requests.Session은 스레드끼리 나눠 쓰면 안 된다
+    fetched: list[str] = []
+
+    class KeyServer(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            fetched.append(self.path)
+            self.send_response(200)
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, format: str, *args: object) -> None:
+            pass
+
+    both_running = Barrier(2, timeout=5)
+
+    def get_request(_: int) -> Callable[..., Any]:
+        both_running.wait()
+        return firebase._cached_request()
+
+    with ThreadPoolExecutor(2) as pool:
+        first, second = pool.map(get_request, range(2))
+    assert first is not second
+
+    with HTTPServer(("127.0.0.1", 0), KeyServer) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_port}/certs"
+        try:
+            keys = [request(url, method="GET").data for request in (first, second)]
+        finally:
+            server.shutdown()
+
+    assert keys == [b"{}", b"{}"]
+    assert fetched == ["/certs"]  # 두 번째는 첫 번째가 받은 키를 다시 쓴다
 
 
 def test_small_clock_difference_is_allowed(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -312,3 +389,29 @@ async def test_withdrawal_record_has_no_personal_data_and_expires(client: AsyncC
     assert len(records) == 1
     assert len(records[0].uid_hash) == 64
     assert "uid-alice" not in records[0].uid_hash
+
+
+@pytest.mark.filterwarnings("error::sqlalchemy.exc.SAWarning")
+async def test_overlapping_withdrawals_both_succeed(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """탈퇴 버튼을 두 번 누른 경우: 한 요청이 지우기 직전에 다른 요청이 먼저 탈퇴를 끝낸다."""
+    log_in_at(utc_now() + timedelta(seconds=1))
+    await send(client)
+    original = chat_service.delete_user_data
+    first_done: list[int] = []
+
+    async def finish_other_first(session: AsyncSession, user_id: int, day: date) -> int:
+        monkeypatch.setattr(chat_service, "delete_user_data", original)
+        first_done.append((await client.delete("/api/v1/users/me")).status_code)
+        return await original(session, user_id, day)
+
+    monkeypatch.setattr(chat_service, "delete_user_data", finish_other_first)
+
+    second = await client.delete("/api/v1/users/me")
+
+    assert (first_done, second.status_code) == ([204], 204)
+    async for session in app.dependency_overrides[get_session]():
+        assert (await session.execute(select(User))).scalars().all() == []
+        record = (await session.execute(select(WithdrawnAccount))).scalars().one()
+    assert record.used == 1  # 나중 요청이 읽은 0으로 덮어쓰지 않는다
