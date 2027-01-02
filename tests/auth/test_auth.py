@@ -357,9 +357,10 @@ async def test_usage_before_withdrawal_is_not_counted_next_day(
     client: AsyncClient, settings: Settings, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     settings.daily_message_limit = 3
-    log_in_at(utc_now() + timedelta(seconds=1))
+    log_in_at(utc_now())
     await send(client)
-    await client.delete("/api/v1/users/me")
+    assert (await client.delete("/api/v1/users/me")).status_code == 204
+    log_in_at(utc_now() + timedelta(seconds=1))  # 탈퇴한 뒤에 다시 로그인
 
     tomorrow = (datetime.now(UTC) + timedelta(days=1, hours=9)).date()
     monkeypatch.setattr("app.auth.service.today_kst", lambda: tomorrow)

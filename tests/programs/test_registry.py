@@ -3,10 +3,9 @@ import asyncio
 import pytest
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.models import User
-from app.core.database import Base
 from app.programs import service
 from app.programs.registry import ToolRegistry, load_programs
 from app.programs.result_store import MemoryResultStore
@@ -193,27 +192,24 @@ async def slow_writer(args: HelloInput, ctx: ToolContext) -> ToolOk:
 @pytest.mark.parametrize(
     ("tool", "code"), [(add_duplicate_user, "TOOL_FAILED"), (slow_writer, "TOOL_TIMEOUT")]
 )
-async def test_failed_context_tool_leaves_chat_session_usable(tool: object, code: str) -> None:
-    engine = create_async_engine("sqlite+aiosqlite://")
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+async def test_failed_context_tool_leaves_chat_session_usable(
+    session: AsyncSession, tool: object, code: str
+) -> None:
     registry = ToolRegistry()
     registry.register("demo_ctx", "문맥 쓰기", tool)  # type: ignore[arg-type]
     store = MemoryResultStore(ttl_seconds=60, max_items=10)
 
-    async with async_sessionmaker(engine, expire_on_commit=False)() as session:
-        owner = User(firebase_uid="uid-dup", email="owner@dgu.ac.kr")
-        session.add(owner)
-        await session.flush()
-        context = ToolContext(user=owner, session=session)
+    owner = User(firebase_uid="uid-dup", email="owner@dgu.ac.kr")
+    session.add(owner)
+    await session.flush()
+    context = ToolContext(user=owner, session=session)
 
-        result = await service.invoke_tool(registry, store, "demo_ctx", {"name": "a"}, 0.2, context)
+    result = await service.invoke_tool(registry, store, "demo_ctx", {"name": "a"}, 0.2, context)
 
-        assert isinstance(result, InvokeErrorResponse) and result.error.code == code
-        # tool 작업만 되돌아가고, 채팅이 하던 작업(owner)은 남아 이어서 저장할 수 있다
-        session.add(User(firebase_uid="uid-after", email="after@dgu.ac.kr"))
-        await session.commit()
-        emails = set(await session.scalars(select(User.email)))
-        assert emails == {"owner@dgu.ac.kr", "after@dgu.ac.kr"}
-        assert await session.scalar(select(func.count()).select_from(User)) == 2
-    await engine.dispose()
+    assert isinstance(result, InvokeErrorResponse) and result.error.code == code
+    # tool 작업만 되돌아가고, 채팅이 하던 작업(owner)은 남아 이어서 저장할 수 있다
+    session.add(User(firebase_uid="uid-after", email="after@dgu.ac.kr"))
+    await session.commit()
+    emails = set(await session.scalars(select(User.email)))
+    assert emails == {"owner@dgu.ac.kr", "after@dgu.ac.kr"}
+    assert await session.scalar(select(func.count()).select_from(User)) == 2
