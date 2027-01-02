@@ -9,6 +9,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query, status
 
 from app.auth.dependencies import CurrentUser, SessionDep
+from app.common.ids import DbId
 from app.common.schemas import ItemsResponse
 from app.programs.navigation import saved_route_service, service
 from app.programs.navigation.engine import Engine
@@ -152,7 +153,7 @@ async def save_route(
     tags=["saved-routes"],
     summary="저장한 경로 삭제 (공유 링크도 닫힌다)",
 )
-async def delete_saved_route(route_id: int, user: CurrentUser, session: SessionDep) -> None:
+async def delete_saved_route(route_id: DbId, user: CurrentUser, session: SessionDep) -> None:
     await saved_route_service.delete_route(session, user, route_id)
 
 
@@ -164,7 +165,7 @@ async def delete_saved_route(route_id: int, user: CurrentUser, session: SessionD
     summary="공유 시작 (응답의 shareToken으로 링크를 만든다)",
 )
 async def share_saved_route(
-    route_id: int, user: CurrentUser, session: SessionDep
+    route_id: DbId, user: CurrentUser, session: SessionDep
 ) -> SavedRouteResponse:
     return await saved_route_service.start_sharing(session, user, route_id)
 
@@ -175,7 +176,7 @@ async def share_saved_route(
     tags=["saved-routes"],
     summary="공유 끄기 (전에 보낸 링크는 열리지 않는다)",
 )
-async def unshare_saved_route(route_id: int, user: CurrentUser, session: SessionDep) -> None:
+async def unshare_saved_route(route_id: DbId, user: CurrentUser, session: SessionDep) -> None:
     await saved_route_service.stop_sharing(session, user, route_id)
 
 

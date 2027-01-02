@@ -4,6 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query, status
 
 from app.auth.dependencies import CurrentUser, SessionDep
+from app.common.ids import DbId
 from app.programs.navigation.schemas import RouteMode
 from app.timetable import service, transfer_service
 from app.timetable.schemas import (
@@ -87,7 +88,7 @@ async def add_course(body: CourseInput, user: CurrentUser, session: SessionDep) 
     summary="수업 하나 수정",
 )
 async def update_course(
-    course_id: int, body: CourseInput, user: CurrentUser, session: SessionDep
+    course_id: DbId, body: CourseInput, user: CurrentUser, session: SessionDep
 ) -> Course:
     return await service.update_course(session, user, course_id, body)
 
@@ -97,7 +98,7 @@ async def update_course(
     status_code=status.HTTP_204_NO_CONTENT,
     summary="수업 하나 삭제",
 )
-async def delete_course(course_id: int, user: CurrentUser, session: SessionDep) -> None:
+async def delete_course(course_id: DbId, user: CurrentUser, session: SessionDep) -> None:
     await service.delete_course(session, user, course_id)
 
 
