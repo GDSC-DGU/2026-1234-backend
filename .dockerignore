@@ -6,6 +6,8 @@
 .github
 .idea
 .vscode
+.claude
+.superpowers
 __pycache__
 .ruff_cache
 .pytest_cache
