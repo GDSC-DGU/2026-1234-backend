@@ -52,6 +52,23 @@ async def test_one_topic(client: AsyncClient) -> None:
     assert any("nDRIMS" in item for item in sections[0]["items"])
 
 
+async def test_timetable_guide_explains_transfer_check(client: AsyncClient) -> None:
+    body = await invoke(client, topic="TIMETABLE")
+
+    assert any(
+        "연강" in item and "쉬는 시간" in item for item in body["llm"]["sections"][0]["items"]
+    )
+    assert "연강 이동 괜찮아?" in body["llm"]["examples"]
+
+
+async def test_navigation_guide_explains_saving_and_sharing(client: AsyncClient) -> None:
+    body = await invoke(client, topic="NAVIGATION")
+
+    items = body["llm"]["sections"][0]["items"]
+    assert any("저장" in item and "로그인 필요" in item for item in items)
+    assert any("공유" in item and "로그인 없이" in item for item in items)
+
+
 async def test_daily_limit_follows_settings(client: AsyncClient) -> None:
     body = await invoke(client, topic="CHAT")
 

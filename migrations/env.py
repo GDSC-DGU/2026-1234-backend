@@ -2,7 +2,7 @@ import asyncio
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import pool
+from sqlalchemy import pool, text
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
@@ -27,6 +27,10 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 # DB 주소는 alembic.ini가 아니라 DATABASE_URL(app/core/config.py)에서 읽는다.
 database_url = get_settings().database_url
+
+# 서버 여러 대가 동시에 켜져도 마이그레이션은 한 대씩 실행하게 하는 lock 번호.
+# 아무 숫자나 되지만, 바꾸면 이전 버전 서버와 서로 기다리지 않게 된다.
+MIGRATION_LOCK_ID = 1234_0001
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
@@ -62,6 +66,11 @@ def do_run_migrations(connection: Connection) -> None:
     context.configure(connection=connection, target_metadata=target_metadata)
 
     with context.begin_transaction():
+        if connection.dialect.name == "postgresql":
+            # 먼저 온 서버가 끝날 때까지 기다린다. 트랜잭션이 끝나면 저절로 풀린다.
+            connection.execute(
+                text("SELECT pg_advisory_xact_lock(:lock_id)"), {"lock_id": MIGRATION_LOCK_ID}
+            )
         context.run_migrations()
 
 
