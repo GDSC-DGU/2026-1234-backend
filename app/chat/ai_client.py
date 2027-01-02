@@ -10,7 +10,7 @@ from typing import Any
 import httpx
 from pydantic import Field
 
-from app.chat.ai_types import AiReply, ChatTurn
+from app.chat.ai_types import AiReply, AiWorkedThenFailed, ChatTurn
 from app.common.schemas import CamelModel
 from app.programs.schemas import UserLocation
 
@@ -65,7 +65,10 @@ class HttpAiClient:
         if location is not None:
             payload["location"] = location.model_dump(mode="json", by_alias=True)
         async with httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client:
-            response = await client.post(self._url, json=payload, headers=self._headers)
+            try:
+                response = await client.post(self._url, json=payload, headers=self._headers)
+            except httpx.ReadTimeout as exc:  # 요청은 전달됐다. AI는 답을 만들고 있었다
+                raise AiWorkedThenFailed from exc
             response.raise_for_status()
         body = AgentRespondResponse.model_validate(response.json())
         return AiReply(reply=body.reply, result_ids=body.result_ids)

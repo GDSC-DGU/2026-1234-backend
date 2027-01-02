@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 
 from app.chat.agent import HistoryTurn, LlmStep, ToolCall, ToolResults, ToolSpec, TranscriptItem
+from app.chat.ai_types import AiWorkedThenFailed
 
 # 생각(reasoning) 토큰도 여기에 포함되는 모델이 있어 넉넉히 둔다 (쓴 만큼만 과금된다)
 DEFAULT_MAX_TOKENS = 8192
@@ -137,6 +138,9 @@ class OpenAiCompatibleLlm:
             payload["tools"] = to_openai_tools(tools)
             payload["tool_choice"] = "auto"
         async with httpx.AsyncClient(timeout=self._timeout, transport=self._transport) as client:
-            response = await client.post(self._url, json=payload, headers=self._headers)
+            try:
+                response = await client.post(self._url, json=payload, headers=self._headers)
+            except httpx.ReadTimeout as exc:  # 요청은 전달됐다. AI는 답을 만들고 있었다
+                raise AiWorkedThenFailed from exc
             response.raise_for_status()
         return parse_step(response.json())

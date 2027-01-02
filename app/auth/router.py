@@ -24,6 +24,10 @@ async def read_me(user: CurrentUser, settings: SettingsDep) -> UserResponse:
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["users"],
     summary="회원 탈퇴 (내 대화·시간표 등 모든 데이터 삭제)",
+    description=(
+        "탈퇴 시각과 오늘 보낸 메시지 수만 하루 동안 남긴다 (이메일·이름은 남기지 않는다). "
+        "탈퇴 전에 받은 토큰은 401이고, Google로 다시 로그인하면 새로 가입된다."
+    ),
 )
 async def delete_me(user: CurrentUser, session: SessionDep) -> None:
     await service.delete_account(session, user)

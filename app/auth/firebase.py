@@ -1,15 +1,21 @@
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from functools import lru_cache
 from typing import Any
 
 import cachecontrol
 import google.auth.transport.requests
 import requests
+from fastapi import status
+from google.auth.exceptions import TransportError
 from google.oauth2 import id_token
 from starlette.concurrency import run_in_threadpool
 
-from app.common.exceptions import UnauthorizedException
+from app.common.exceptions import AppException, UnauthorizedException
 from app.core.config import get_settings
+
+# 서버 시계가 Google보다 조금 느려도 막 발급된 토큰을 거절하지 않게 한다
+CLOCK_SKEW_SECONDS = 10
 
 
 @dataclass(frozen=True)
@@ -20,6 +26,7 @@ class FirebaseIdentity:
     email: str
     name: str | None
     picture_url: str | None
+    auth_time: datetime  # 마지막으로 직접 로그인한 시각. 토큰을 자동으로 갱신해도 바뀌지 않는다
 
 
 @lru_cache
@@ -30,13 +37,20 @@ def _cached_request() -> google.auth.transport.requests.Request:
 
 
 def _verify(token: str, project_id: str) -> dict[str, Any]:
-    return id_token.verify_firebase_token(token, _cached_request(), audience=project_id)
+    return id_token.verify_firebase_token(
+        token,
+        _cached_request(),
+        audience=project_id,
+        clock_skew_in_seconds=CLOCK_SKEW_SECONDS,
+    )
 
 
 async def verify_id_token(token: str) -> FirebaseIdentity:
     """프론트가 보낸 Firebase ID 토큰을 검증한다. 잘못되거나 만료되면 401.
 
-    서명·만료·audience(프로젝트 ID)·issuer를 확인한다. 서비스 계정 키는 필요 없다.
+    Google 공개키를 받아 오지 못하면 토큰 잘못이 아니므로 503.
+
+    서명·만료·audience(프로젝트 ID)·issuer·이메일 인증 여부를 확인한다. 서비스 계정 키는 필요 없다.
     """
     project_id = get_settings().firebase_project_id
     if not project_id:
@@ -44,6 +58,12 @@ async def verify_id_token(token: str) -> FirebaseIdentity:
 
     try:
         claims = await run_in_threadpool(_verify, token, project_id)
+    except TransportError as exc:
+        raise AppException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "AUTH_UNAVAILABLE",
+            "로그인 확인 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+        ) from exc
     except ValueError as exc:
         raise UnauthorizedException("유효하지 않은 로그인 토큰입니다.") from exc
 
@@ -53,9 +73,13 @@ async def verify_id_token(token: str) -> FirebaseIdentity:
     email = claims.get("email")
     if not email:
         raise UnauthorizedException("이메일 정보가 없는 계정입니다.")
+    # 관리자와 허용 도메인을 이메일로 판단하므로, 본인 것으로 확인된 이메일만 믿는다
+    if claims.get("email_verified") is not True:
+        raise UnauthorizedException("이메일 인증이 끝나지 않은 계정입니다.")
     return FirebaseIdentity(
         uid=claims["sub"],
         email=email.lower(),
         name=claims.get("name"),
         picture_url=claims.get("picture"),
+        auth_time=datetime.fromtimestamp(claims.get("auth_time", 0), UTC),
     )

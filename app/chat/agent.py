@@ -16,7 +16,7 @@ from typing import Any, Protocol
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.chat.ai_types import AiReply, ChatTurn
+from app.chat.ai_types import AiReply, AiWorkedThenFailed, ChatTurn
 from app.chat.schemas import MessageRole
 from app.common.exceptions import NotFoundException
 from app.common.time import today_kst
@@ -188,7 +188,7 @@ class AgentAiClient:
         result_ids: list[str] = []
 
         for _ in range(self._max_steps):
-            step = await self._llm.next_step(system, transcript, tools)
+            step = await self._ask(system, transcript, tools)
             if not step.tool_calls:
                 return AiReply(reply=step.text.strip() or FALLBACK_REPLY, result_ids=result_ids)
             transcript.append(step)
@@ -200,8 +200,19 @@ class AgentAiClient:
         logger.warning(
             "tool 왕복이 %s번을 넘어 답변만 요청합니다 (대화 %s)", self._max_steps, conversation_id
         )
-        final = await self._llm.next_step(system, transcript, [])
+        final = await self._ask(system, transcript, [])
         return AiReply(reply=final.text.strip() or FALLBACK_REPLY, result_ids=result_ids)
+
+    async def _ask(
+        self, system: str, transcript: list[TranscriptItem], tools: list[ToolSpec]
+    ) -> LlmStep:
+        """LLM을 한 번 부른다. 앞에서 이미 답한 적이 있으면 실패를 AiWorkedThenFailed로 바꾼다."""
+        try:
+            return await self._llm.next_step(system, transcript, tools)
+        except Exception as exc:
+            if any(isinstance(item, LlmStep) for item in transcript):
+                raise AiWorkedThenFailed from exc
+            raise
 
     async def _release_connection(self) -> None:
         """tool이 연 트랜잭션을 끝내, 다음 LLM 답변을 기다리는 동안 DB 연결을 붙잡지 않게 한다."""

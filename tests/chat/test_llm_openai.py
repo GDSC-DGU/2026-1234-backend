@@ -16,7 +16,7 @@ from app.chat.agent import (
     ToolResults,
     ToolSpec,
 )
-from app.chat.ai_types import ChatTurn
+from app.chat.ai_types import AiWorkedThenFailed, ChatTurn
 from app.chat.llm_openai import OpenAiCompatibleLlm, inline_refs, parse_step, to_openai_tools
 from app.programs.notice.schemas import DetailInput
 from app.programs.registry import ToolRegistry
@@ -163,6 +163,30 @@ def test_unexpected_response_raises() -> None:
 async def test_http_error_raises() -> None:
     with pytest.raises(httpx.HTTPStatusError):
         await make_llm(Gateway([{}], status=401)).next_step("s", [HistoryTurn("user", "q")], [])
+
+
+async def test_read_timeout_means_ai_worked() -> None:
+    def too_slow(request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("too slow", request=request)
+
+    llm = OpenAiCompatibleLlm(
+        "https://gw.test/v1/", "key", "model", 5, transport=httpx.MockTransport(too_slow)
+    )
+
+    with pytest.raises(AiWorkedThenFailed):
+        await llm.next_step("s", [HistoryTurn("user", "q")], [])
+
+
+async def test_connect_failure_is_not_marked_as_worked() -> None:
+    def refused(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectTimeout("no answer", request=request)
+
+    llm = OpenAiCompatibleLlm(
+        "https://gw.test/v1/", "key", "model", 5, transport=httpx.MockTransport(refused)
+    )
+
+    with pytest.raises(httpx.ConnectTimeout):
+        await llm.next_step("s", [HistoryTurn("user", "q")], [])
 
 
 def test_inline_refs_for_real_tool_schema() -> None:

@@ -5,7 +5,7 @@ import pytest
 
 from app.chat.agent import AgentAiClient
 from app.chat.ai_client import FakeAiClient, HttpAiClient
-from app.chat.ai_types import ChatTurn
+from app.chat.ai_types import AiWorkedThenFailed, ChatTurn
 from app.chat.dependencies import get_ai_client
 from app.core.config import Settings
 from app.programs.registry import ToolRegistry
@@ -58,6 +58,14 @@ async def test_http_client_raises_on_error(response: httpx.Response) -> None:
 
     with pytest.raises(Exception):  # noqa: B017  채팅이 어떤 예외든 502로 바꾼다
         await client_with(transport).respond(1, TURNS)
+
+
+async def test_http_client_read_timeout_means_ai_worked() -> None:
+    def too_slow(request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("too slow", request=request)
+
+    with pytest.raises(AiWorkedThenFailed):
+        await client_with(httpx.MockTransport(too_slow)).respond(1, TURNS)
 
 
 def pick(**values: str) -> object:

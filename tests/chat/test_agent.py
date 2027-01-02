@@ -16,7 +16,7 @@ from app.chat.agent import (
     ToolSpec,
     TranscriptItem,
 )
-from app.chat.ai_types import ChatTurn
+from app.chat.ai_types import AiWorkedThenFailed, ChatTurn
 from app.programs.registry import ToolRegistry
 from app.programs.result_store import MemoryResultStore
 from app.programs.schemas import (
@@ -262,3 +262,31 @@ async def test_empty_answer_uses_fallback(registry: ToolRegistry, store: MemoryR
     reply = await make_agent(llm, registry, store).respond(1, [ChatTurn("user", "?")])
 
     assert reply.reply == FALLBACK_REPLY
+
+
+class FailingLlm(ScriptedLlm):
+    """정해 둔 답을 모두 돌려준 뒤에는 실패한다."""
+
+    async def next_step(
+        self, system: str, transcript: list[TranscriptItem], tools: list[ToolSpec]
+    ) -> LlmStep:
+        if not self._steps:
+            raise RuntimeError("LLM down")
+        return await super().next_step(system, transcript, tools)
+
+
+@pytest.mark.parametrize("max_steps", [1, 5], ids=["final-answer", "next-step"])
+async def test_failure_after_first_answer_is_marked(
+    registry: ToolRegistry, store: MemoryResultStore, max_steps: int
+) -> None:
+    llm = FailingLlm([LlmStep(text="", tool_calls=[ToolCall("c1", "demo_no_ui", {})])])
+
+    with pytest.raises(AiWorkedThenFailed):
+        await make_agent(llm, registry, store, max_steps).respond(1, [ChatTurn("user", "질문")])
+
+
+async def test_failure_on_first_call_is_not_marked(
+    registry: ToolRegistry, store: MemoryResultStore
+) -> None:
+    with pytest.raises(RuntimeError, match="LLM down"):
+        await make_agent(FailingLlm([]), registry, store).respond(1, [ChatTurn("user", "질문")])

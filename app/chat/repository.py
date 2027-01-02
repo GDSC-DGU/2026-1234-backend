@@ -114,12 +114,25 @@ async def add_messages(
     return messages
 
 
-async def delete_user_data(session: AsyncSession, user_id: int) -> None:
-    """회원 탈퇴: 사용자의 메시지·대화·하루 사용량을 지운다 (커밋은 부른 쪽이 한다).
+def start_daily_usage(session: AsyncSession, user_id: int, day: date, count: int) -> None:
+    """새 사용자의 하루 사용량을 count에서 시작한다 (커밋은 부른 쪽이 한다)."""
+    session.add(DailyUsage(user_id=user_id, day=day, count=count))
+
+
+async def delete_user_data(session: AsyncSession, user_id: int, day: date) -> int:
+    """회원 탈퇴: 사용자의 메시지·대화·하루 사용량을 지우고, day에 쓴 횟수를 돌려준다.
+
+    커밋은 부른 쪽이 한다.
 
     PostgreSQL은 FK의 ON DELETE CASCADE로도 지워지지만, 로컬 SQLite는 FK 검사가 꺼져 있어
     직접 지운다.
     """
     await session.execute(delete(Message).where(Message.user_id == user_id))
     await session.execute(delete(Conversation).where(Conversation.user_id == user_id))
-    await session.execute(delete(DailyUsage).where(DailyUsage.user_id == user_id))
+    # 읽기와 지우기를 한 번에 해서, 그 사이에 들어온 메시지를 빠뜨리지 않는다
+    deleted = await session.execute(
+        delete(DailyUsage)
+        .where(DailyUsage.user_id == user_id)
+        .returning(DailyUsage.day, DailyUsage.count)
+    )
+    return next((count for used_day, count in deleted if used_day == day), 0)
