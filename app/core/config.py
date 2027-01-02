@@ -2,7 +2,7 @@ from functools import lru_cache
 from typing import Annotated
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 CommaList = Annotated[list[str], NoDecode]
@@ -22,17 +22,19 @@ class Settings(BaseSettings):
 
     # skill(프로그램) 공통 틀
     service_api_key: str = ""
-    tool_timeout_seconds: float = 10
-    result_ttl_seconds: float = 1800
+    tool_timeout_seconds: float = Field(default=10, gt=0)
+    result_ttl_seconds: float = Field(default=1800, gt=0)
 
     # 채팅
-    daily_message_limit: int = 50  # 1인당 하루(한국 시간) 보낼 수 있는 메시지 수
-    chat_history_limit: int = 20  # AI에 넘길 최근 메시지 수 (새 메시지 포함)
+    # 1인당 하루(한국 시간) 보낼 수 있는 메시지 수. 0이면 AI 채팅을 막는다
+    daily_message_limit: int = Field(default=50, ge=0)
+    # AI에 넘길 최근 메시지 수 (새 메시지 포함)
+    chat_history_limit: int = Field(default=20, ge=1)
 
     # AI 서비스 (비워 두면 임시 답변을 쓴다)
     ai_service_url: str = ""  # 예: https://agent.example.com → POST {url}/agent/respond
     ai_service_key: str = ""  # 백엔드 → AI 서비스 호출에 붙이는 X-Service-Key
-    ai_timeout_seconds: float = 30
+    ai_timeout_seconds: float = Field(default=30, gt=0)
 
     # 백엔드 안 에이전트가 부를 LLM (OpenAI 호환 API). 셋 다 있어야 켜진다.
     llm_base_url: str = ""  # 예: https://factchat-cloud.mindlogic.ai/v1/gateway

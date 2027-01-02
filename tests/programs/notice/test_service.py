@@ -97,3 +97,8 @@ async def test_search_slow_board_is_reported_failed(
 
     assert result.llm["failedBoards"] == ["academic"]
     assert result.llm["items"] != []
+
+
+@pytest.mark.parametrize(("typed", "used"), [("   ", None), ("", None), (" 국가 ", "국가")])
+def test_keyword_spaces_are_removed(typed: str, used: str | None) -> None:
+    assert SearchInput(keyword=typed).keyword == used

@@ -9,6 +9,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query, status
 
 from app.auth.dependencies import CurrentUser, SessionDep
+from app.common.ids import DbId
 from app.common.schemas import ItemsResponse
 from app.programs.navigation import saved_route_service, service
 from app.programs.navigation.engine import Engine
@@ -68,6 +69,12 @@ async def search_places(
     return service.search_places(engine, q, category, building_id, limit)
 
 
+# 지도 밖을 클릭해도 되지만, 거리를 계산할 수 없는 값(NaN, 무한대, 너무 큰 수)은 받지 않는다
+MapCoordinate = Annotated[
+    float, Query(ge=-1_000_000, le=1_000_000, allow_inf_nan=False, description="지도 픽셀 좌표")
+]
+
+
 @router.get(
     "/places/nearest",
     response_model=NearestPlaceResponse,
@@ -77,8 +84,8 @@ async def search_places(
 )
 async def read_nearest_place(
     engine: EngineDep,
-    x: float,
-    y: float,
+    x: MapCoordinate,
+    y: MapCoordinate,
     floor: int = 0,
 ) -> NearestPlaceResponse:
     return service.nearest_place(engine, x, y, floor)
@@ -152,7 +159,7 @@ async def save_route(
     tags=["saved-routes"],
     summary="저장한 경로 삭제 (공유 링크도 닫힌다)",
 )
-async def delete_saved_route(route_id: int, user: CurrentUser, session: SessionDep) -> None:
+async def delete_saved_route(route_id: DbId, user: CurrentUser, session: SessionDep) -> None:
     await saved_route_service.delete_route(session, user, route_id)
 
 
@@ -164,7 +171,7 @@ async def delete_saved_route(route_id: int, user: CurrentUser, session: SessionD
     summary="공유 시작 (응답의 shareToken으로 링크를 만든다)",
 )
 async def share_saved_route(
-    route_id: int, user: CurrentUser, session: SessionDep
+    route_id: DbId, user: CurrentUser, session: SessionDep
 ) -> SavedRouteResponse:
     return await saved_route_service.start_sharing(session, user, route_id)
 
@@ -175,7 +182,7 @@ async def share_saved_route(
     tags=["saved-routes"],
     summary="공유 끄기 (전에 보낸 링크는 열리지 않는다)",
 )
-async def unshare_saved_route(route_id: int, user: CurrentUser, session: SessionDep) -> None:
+async def unshare_saved_route(route_id: DbId, user: CurrentUser, session: SessionDep) -> None:
     await saved_route_service.stop_sharing(session, user, route_id)
 
 

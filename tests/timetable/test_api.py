@@ -4,7 +4,10 @@ from typing import Any
 import pytest
 from httpx import AsyncClient
 
+from app.core.database import get_session
+from app.main import app
 from app.programs.navigation.service import locate_room
+from app.timetable.models import TimetableCourse
 from app.timetable.schemas import MAX_COURSES, MAX_PASTE_LENGTH
 from tests.conftest import auth
 
@@ -376,3 +379,31 @@ def test_locate_room_keeps_wing_name(building: str, floor: int, place: str, prec
     assert location is not None
     assert (location.place_name, location.precision) == (place, precision)
     assert location.building_name == "사회과학관·경영관"
+
+
+async def test_blank_name_is_rejected(client: AsyncClient) -> None:
+    blank = {**MANUAL, "name": "   "}
+
+    one = await client.post(COURSES, json=blank, headers=ALICE)
+    many = await client.put(MINE, json={"courses": [blank]}, headers=ALICE)
+
+    assert [one.status_code, many.status_code] == [400, 400]
+    assert (await client.get(MINE, headers=ALICE)).json()["courses"] == []
+
+
+async def test_name_spaces_are_removed(client: AsyncClient) -> None:
+    assert (await add(client, {**MANUAL, "name": "  인공지능 "}))["name"] == "인공지능"
+
+
+async def test_blank_name_saved_before_can_still_be_read(client: AsyncClient) -> None:
+    # 이름을 검증하기 전에 저장된 수업이 있어도 시간표는 열려야 한다
+    course = await add(client, MANUAL)
+    async for session in app.dependency_overrides[get_session]():
+        saved = await session.get(TimetableCourse, course["id"])
+        saved.name = "   "
+        await session.commit()
+
+    response = await client.get(MINE, headers=ALICE)
+
+    assert response.status_code == 200
+    assert [c["name"] for c in response.json()["courses"]] == ["   "]
