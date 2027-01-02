@@ -286,6 +286,17 @@ async def test_manhae_first_floor_links_to_hyehwa_fourth_floor(
     assert all(seg["floor"] in (0, 1) for seg in route["segments"] if seg["buildingId"] == 7)
 
 
+async def test_floor_changes_ignore_floor_difference_across_outdoors(client: AsyncClient) -> None:
+    # 문화관 1층(47) → 만해관 2층(127). 가는 길에 건물 안에서 층을 옮기는 것은 1→3, 1→2 두 번뿐이다.
+    # 밖으로 나갔다가 다른 건물의 다른 층으로 들어가는 것은 세지 않는다
+    response = await client.post(
+        "/api/v1/routes", json={"from": {"placeId": 47}, "to": {"placeId": 127}}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["summary"]["floorChanges"] == 2
+
+
 async def test_hyehwa_103_from_fourth_floor_entrance_uses_central_stairs(
     client: AsyncClient,
 ) -> None:

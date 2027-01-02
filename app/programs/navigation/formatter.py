@@ -359,6 +359,15 @@ def _build_steps(
     return steps
 
 
+def _count_floor_changes(graph: CampusGraph, edges: list[GraphEdge]) -> int:
+    """건물 안에서 층이 바뀐 횟수.
+
+    밖(floor 0)으로 나갔다가 다른 층으로 들어가는 것은 세지 않는다.
+    """
+    floors = ((graph.nodes[e.from_node_id].floor, graph.nodes[e.to_node_id].floor) for e in edges)
+    return sum(1 for start, end in floors if start != 0 and end != 0 and start != end)
+
+
 def format_route_response(
     graph: CampusGraph,
     src: PlaceRecord,
@@ -388,27 +397,13 @@ def format_route_response(
     segments, annotated = _build_segments(graph, drawn_edges, src, dst)
     steps = _build_steps(graph, annotated, src, dst)
 
-    indoor_floors = (
-        [
-            fl
-            for fl in [
-                graph.nodes[drawn_edges[0].from_node_id].floor,
-                *(graph.nodes[e.to_node_id].floor for e in drawn_edges),
-            ]
-            if fl != 0
-        ]
-        if drawn_edges
-        else []
-    )
-    floor_changes = sum(1 for a, b in zip(indoor_floors, indoor_floors[1:], strict=False) if a != b)
-
     return {
         "summary": {
             "from": {"id": src.id, "name": src.name},
             "to": {"id": dst.id, "name": dst.name},
             "totalSeconds": total_seconds,
             "totalKcal": total_kcal,
-            "floorChanges": floor_changes,
+            "floorChanges": _count_floor_changes(graph, drawn_edges),
             "usesRoad": any(e.is_road for e in path_edges),
             "usesShortcut": any(e.is_shortcut for e in path_edges),
             "savedSeconds": saved_seconds,
