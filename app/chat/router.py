@@ -13,6 +13,7 @@ from app.chat.schemas import (
     SendMessageRequest,
     SendMessageResponse,
 )
+from app.common.ids import DbId
 from app.common.schemas import ItemsResponse
 from app.programs.dependencies import get_result_store
 from app.programs.result_store import ResultStore
@@ -51,7 +52,7 @@ async def list_conversations(
     summary="대화 하나와 메시지 전체",
 )
 async def read_conversation(
-    conversation_id: int, user: CurrentUser, session: SessionDep
+    conversation_id: DbId, user: CurrentUser, session: SessionDep
 ) -> ConversationDetail:
     return await service.get_conversation(session, conversation_id, user)
 
@@ -62,7 +63,9 @@ async def read_conversation(
     response_model=None,
     summary="대화 삭제",
 )
-async def delete_conversation(conversation_id: int, user: CurrentUser, session: SessionDep) -> None:
+async def delete_conversation(
+    conversation_id: DbId, user: CurrentUser, session: SessionDep
+) -> None:
     await service.delete_conversation(session, conversation_id, user)
 
 
@@ -73,7 +76,7 @@ async def delete_conversation(conversation_id: int, user: CurrentUser, session: 
     summary="메시지 보내기 → AI 답변 (하루 보낼 수 있는 수 제한)",
 )
 async def send_message(
-    conversation_id: int,
+    conversation_id: DbId,
     body: SendMessageRequest,
     user: CurrentUser,
     session: SessionDep,
