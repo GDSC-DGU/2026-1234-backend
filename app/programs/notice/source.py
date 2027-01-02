@@ -155,7 +155,7 @@ def parse_detail(html: str, board: NoticeBoard, article_id: int) -> NoticeDetail
         name, path, real_name = match.groups()
         url = (
             f"{BASE_URL}/cmmn/fileDown.do?filename={quote(name, safe='')}"
-            f"&filepath={path}&filerealname={real_name}"
+            f"&filepath={quote(path)}&filerealname={quote(real_name, safe='')}"
         )
         attachments.append(Attachment(name=name, url=url))
 

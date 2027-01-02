@@ -1,7 +1,7 @@
 import datetime as dt
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.common.schemas import CamelModel
 
@@ -46,6 +46,12 @@ class SearchInput(BaseModel):
     )
     keyword: str | None = Field(None, min_length=1, max_length=50, description="제목 검색어")
     limit: int = Field(5, ge=1, le=10, description="가져올 개수")
+
+    @field_validator("keyword", mode="before")
+    @classmethod
+    def blank_is_none(cls, value: object) -> object:
+        """앞뒤 공백을 지운다. 남는 글자가 없으면 검색어가 없는 것으로 본다."""
+        return (value.strip() or None) if isinstance(value, str) else value
 
 
 class DetailInput(BaseModel):

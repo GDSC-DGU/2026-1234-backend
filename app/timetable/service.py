@@ -20,6 +20,7 @@ from app.timetable.parser import parse_pasted_timetable, parse_room
 from app.timetable.schemas import (
     MAX_COURSES,
     Course,
+    CourseFields,
     CourseInput,
     GetCoursesInput,
     GetNextCourseInput,
@@ -101,7 +102,7 @@ def _checked(course: CourseInput, label: str = "") -> CourseInput:
         ) from exc
 
 
-def _to_course(course: CourseInput, course_id: int | None = None) -> Course:
+def _to_course(course: CourseFields, course_id: int | None = None) -> Course:
     floor = guess_floor(course.room_number)
     return Course(
         **course.model_dump(),
@@ -112,7 +113,7 @@ def _to_course(course: CourseInput, course_id: int | None = None) -> Course:
 
 
 def _from_model(model: TimetableCourse) -> Course:
-    course = CourseInput.model_validate(model, from_attributes=True)
+    course = CourseFields.model_validate(model, from_attributes=True)
     return _to_course(course, model.id)
 
 
@@ -365,7 +366,11 @@ def _route_text(
             "층 사이 길안내 데이터는 아직 없습니다"
         ]
     if route_error == "SAME_PLACE":
-        return [f"이미 {building} 인근입니다" if from_here else "같은 곳에서 이어지는 수업입니다"]
+        if from_here:
+            return [f"이미 {building} 인근입니다"]
+        if origin is not None and origin.source == "REQUEST":
+            return ["출발지와 수업 장소가 같은 곳입니다"]
+        return ["같은 곳에서 이어지는 수업입니다"]
     if route_error == "NO_LOCATION":
         return ["강의실 건물을 몰라 길안내를 할 수 없습니다"]
     if origin is None:

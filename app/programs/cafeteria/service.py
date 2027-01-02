@@ -30,6 +30,8 @@ def _normalize(text: str) -> str:
 
 def match_cafeterias(query: str, names: list[str]) -> list[str]:
     q = _normalize(query)
+    if not q:  # 빈 글자는 모든 식당 이름에 들어 있다
+        return []
     return [
         name
         for name in names

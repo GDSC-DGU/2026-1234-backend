@@ -135,11 +135,18 @@ def _to_transfer(before: Course, after: Course, break_minutes: int, avoid_stairs
 def _summary(transfers: list[Transfer]) -> str:
     if not transfers:
         return f"쉬는 시간이 {MAX_BREAK_MINUTES}분 이하인 연강이 없어요."
-    risky = sum(t.status in ("TIGHT", "LATE") for t in transfers)
+    late = sum(t.status == "LATE" for t in transfers)
+    tight = sum(t.status == "TIGHT" for t in transfers)
     unknown = sum(t.status == "UNKNOWN" for t in transfers)
     parts = []
-    if risky:
-        parts.append(f"연강 {len(transfers)}개 중 {risky}개는 이동 시간이 빠듯해요.")
+    if late and tight:
+        parts.append(
+            f"연강 {len(transfers)}개 중 {late}개는 늦을 수 있고, {tight}개는 이동 시간이 빠듯해요."
+        )
+    elif late:
+        parts.append(f"연강 {len(transfers)}개 중 {late}개는 늦을 수 있어요.")
+    elif tight:
+        parts.append(f"연강 {len(transfers)}개 중 {tight}개는 이동 시간이 빠듯해요.")
     elif unknown < len(transfers):
         parts.append(f"연강 {len(transfers) - unknown}개는 이동 시간이 넉넉해요.")
     if unknown:

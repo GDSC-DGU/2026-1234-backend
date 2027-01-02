@@ -25,6 +25,8 @@ def test_match_cafeterias() -> None:
     assert match_cafeterias("솥앤누들", NAMES) == ["상록원1층식당(솥앤누들)"]
     assert match_cafeterias("상록원", NAMES) == NAMES
     assert match_cafeterias("그루터기", NAMES) == []
+    assert match_cafeterias("  ", NAMES) == []
+    assert match_cafeterias("()", NAMES) == []
 
 
 pytestmark = pytest.mark.anyio

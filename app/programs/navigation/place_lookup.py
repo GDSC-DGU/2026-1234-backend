@@ -76,6 +76,8 @@ def resolve_place(engine: Engine, query: str, field: str) -> PlaceSummary | Tool
 def resolve_building(engine: Engine, query: str) -> BuildingRecord | ToolNeedClarification:
     """건물 이름이나 별칭으로 건물 하나를 정한다. 애매하면 후보를 돌려준다."""
     q = normalize_name(query)
+    if not q:  # 빈 글자는 모든 건물 이름에 들어 있어, 그대로 찾으면 전부 후보가 된다
+        raise ToolError("BUILDING_NOT_FOUND", "건물 이름이 비어 있습니다.")
     buildings = engine.graph.buildings.values()
     exact = [b for b in buildings if q in {normalize_name(n) for n in (b.name, *b.aliases)}]
     if len(exact) == 1:

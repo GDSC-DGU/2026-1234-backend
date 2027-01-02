@@ -238,3 +238,17 @@ async def test_course_without_building(client: AsyncClient, set_now: Callable) -
     assert body["routeError"] == "NO_LOCATION"
     assert body["route"] is None
     assert "강의실 건물을 몰라" in body["message"]
+
+
+async def test_requested_origin_is_same_place(
+    client: AsyncClient, timetable: None, set_now: Callable
+) -> None:
+    set_now(kst(23, 9))
+    place_id = (await get_next(client))["next"]["location"]["placeId"]
+
+    body = await get_next(client, fromPlaceId=place_id)
+
+    assert body["origin"]["source"] == "REQUEST"
+    assert body["routeError"] == "SAME_PLACE"
+    assert "출발지와 수업 장소가 같은 곳입니다" in body["message"]
+    assert "이어지는 수업" not in body["message"]

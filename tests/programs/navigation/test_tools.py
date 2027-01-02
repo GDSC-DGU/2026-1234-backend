@@ -235,3 +235,11 @@ def test_get_building_ui_is_building_detail() -> None:
         for f in result.ui["floors"]
         if f["floorImageUrl"]
     )
+
+
+@pytest.mark.parametrize("query", ["  ", "·_"])
+async def test_get_building_without_a_name(client: AsyncClient, query: str) -> None:
+    body = await invoke(client, "navigation_get_building", building=query)
+
+    assert body["status"] == "error"
+    assert body["error"]["code"] == "BUILDING_NOT_FOUND"

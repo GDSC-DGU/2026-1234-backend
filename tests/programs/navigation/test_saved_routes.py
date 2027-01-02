@@ -1,5 +1,6 @@
 """경로 저장·공유 테스트. 실제 길안내 데이터를 쓴다 (정문 22, 중앙도서관 16)."""
 
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 import pytest
@@ -217,3 +218,74 @@ async def test_link_closes_when_route_or_account_is_deleted(client: AsyncClient)
     assert (await client.delete("/api/v1/users/me", headers=ALICE)).status_code == 204
     assert (await client.get(f"/api/v1/shared-routes/{second_token}")).status_code == 404
     assert await items(client) == []
+
+
+# ---- 입력 정리, 동시 요청 ----
+
+
+async def test_title_spaces_are_removed(client: AsyncClient) -> None:
+    saved = await save(client, title="  집 가는 길 ")
+
+    assert saved["title"] == "집 가는 길"
+
+
+def run_after_first_read(
+    monkeypatch: pytest.MonkeyPatch, meanwhile: Callable[[], Awaitable[None]]
+) -> None:
+    """요청이 경로를 처음 읽은 직후에, 다른 요청(meanwhile)이 먼저 끝나게 한다."""
+    original = saved_route_repository.get
+
+    async def read(session: AsyncSession, user_id: int, route_id: int) -> SavedRoute | None:
+        route = await original(session, user_id, route_id)
+        monkeypatch.setattr(saved_route_repository, "get", original)
+        await meanwhile()
+        return route
+
+    monkeypatch.setattr(saved_route_repository, "get", read)
+
+
+async def test_sharing_twice_at_once_gives_one_link(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = f"{URL}/{(await save(client))['id']}/share"
+    tokens: list[str] = []
+
+    async def share() -> None:
+        tokens.append((await client.post(url, headers=ALICE)).json()["shareToken"])
+
+    run_after_first_read(monkeypatch, share)
+    await share()
+
+    assert len(tokens) == 2
+    assert tokens[0] == tokens[1]
+    assert (await client.get(f"/api/v1/shared-routes/{tokens[0]}")).status_code == 200
+
+
+async def test_sharing_a_route_deleted_meanwhile_is_404(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = f"{URL}/{(await save(client))['id']}"
+
+    async def delete() -> None:
+        assert (await client.delete(url, headers=ALICE)).status_code == 204
+
+    run_after_first_read(monkeypatch, delete)
+    response = await client.post(f"{url}/share", headers=ALICE)
+
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "SAVED_ROUTE_NOT_FOUND"
+
+
+async def test_stop_sharing_a_route_deleted_meanwhile_does_not_fail(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = f"{URL}/{(await save(client))['id']}"
+    await client.post(f"{url}/share", headers=ALICE)
+
+    async def delete() -> None:
+        assert (await client.delete(url, headers=ALICE)).status_code == 204
+
+    run_after_first_read(monkeypatch, delete)
+    response = await client.delete(f"{url}/share", headers=ALICE)
+
+    assert response.status_code in (204, 404)  # 어느 요청이 먼저 끝났는지에 따라 다르다

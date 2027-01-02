@@ -1,4 +1,6 @@
 import logging
+from collections.abc import Sequence
+from typing import Any
 
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
@@ -48,6 +50,53 @@ def error_response(status_code: int, code: str, message: str) -> JSONResponse:
     )
 
 
+# Pydantic 오류 종류별 안내 문구. {}에는 오류에 담긴 제한값이 들어간다.
+# 여기에 없는 종류는 Pydantic의 영어 문구를 그대로 쓴다.
+VALIDATION_TEXT = {
+    "missing": "꼭 필요한 값입니다",
+    "int_type": "정수를 입력해 주세요",
+    "int_parsing": "정수를 입력해 주세요",
+    "int_from_float": "정수를 입력해 주세요",
+    "float_type": "숫자를 입력해 주세요",
+    "float_parsing": "숫자를 입력해 주세요",
+    "finite_number": "유한한 숫자를 입력해 주세요",
+    "string_type": "글자를 입력해 주세요",
+    "string_too_short": "{min_length}자 이상 입력해 주세요",
+    "string_too_long": "{max_length}자 이하로 입력해 주세요",
+    "string_pattern_mismatch": "형식이 올바르지 않습니다",
+    "too_long": "{max_length}개 이하여야 합니다",
+    "greater_than": "{gt}보다 커야 합니다",
+    "greater_than_equal": "{ge} 이상이어야 합니다",
+    "less_than": "{lt}보다 작아야 합니다",
+    "less_than_equal": "{le} 이하여야 합니다",
+    "literal_error": "{expected} 중 하나여야 합니다",
+    "enum": "{expected} 중 하나여야 합니다",
+}
+
+
+def _limit_text(value: object) -> str:
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))  # 10.0 → 10
+    return str(value).replace(" or ", ", ")  # "'A' or 'B'" → "'A', 'B'"
+
+
+def validation_message(errors: Sequence[Any]) -> str:
+    """검증 오류를 `필드: 이유` 문장으로 바꾼다. 사용자가 보낸 값은 넣지 않는다."""
+    parts = []
+    for error in errors:
+        if error["type"] == "json_invalid":
+            return "JSON 형식이 올바르지 않습니다"
+        template = VALIDATION_TEXT.get(error["type"])
+        if template is None:
+            text = str(error["msg"]).removeprefix("Value error, ")
+        else:
+            limits = {key: _limit_text(value) for key, value in (error.get("ctx") or {}).items()}
+            text = template.format(**limits)
+        field = ".".join(str(part) for part in error["loc"][1:])  # 맨 앞은 body, query 같은 위치
+        parts.append(f"{field}: {text}" if field else text)
+    return ", ".join(parts)
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppException)
     async def handle_app_exception(_: Request, exc: AppException) -> JSONResponse:
@@ -55,7 +104,9 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
-        return error_response(status.HTTP_400_BAD_REQUEST, "VALIDATION_ERROR", str(exc.errors()))
+        return error_response(
+            status.HTTP_400_BAD_REQUEST, "VALIDATION_ERROR", validation_message(exc.errors())
+        )
 
     @app.exception_handler(StarletteHTTPException)
     async def handle_http_exception(_: Request, exc: StarletteHTTPException) -> JSONResponse:

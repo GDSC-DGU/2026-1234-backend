@@ -237,3 +237,19 @@ async def test_missing_static_image_is_404(client: AsyncClient) -> None:
     response = await client.get("/api/static/map/nothing.png")
 
     assert response.status_code == 404
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf", "1.7e308", "-1000001"])
+async def test_nearest_rejects_impossible_coordinates(client: AsyncClient, value: str) -> None:
+    for params in ({"x": value, "y": 0}, {"x": 0, "y": value}):
+        response = await client.get("/api/v1/places/nearest", params=params)
+
+        assert response.status_code == 400
+        assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+async def test_nearest_accepts_click_outside_map(client: AsyncClient) -> None:
+    response = await client.get("/api/v1/places/nearest", params={"x": -500, "y": 5000})
+
+    assert response.status_code == 200
+    assert response.json()["distancePx"] > 0
