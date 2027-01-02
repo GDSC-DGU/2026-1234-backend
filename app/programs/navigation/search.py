@@ -18,11 +18,15 @@ from typing import Any
 from app.programs.navigation.graph import CampusGraph, NavigationError, PlaceRecord
 
 COMPACT_STRIP_RE = re.compile(r"[\s·_()-]+")
+# bldg는 공백이 아닌 글자로 끝낸다. `.+?\s*`로 쓰면 둘 다 공백을 먹을 수 있어서
+# 공백이 길게 이어질 때 시간이 길이의 제곱으로 늘어난다.
 ROOM_QUERY_RE = re.compile(
-    r"^(?P<bldg>.+?)\s*(?P<bsmt>B?)(?P<floor>[1-9])(?P<rest>\d{2,3})호?$", re.I
+    r"^(?P<bldg>.*?\S)\s*(?P<bsmt>B?)(?P<floor>[1-9])(?P<rest>\d{2,3})호?$", re.I
 )
 # '신공학관 5층', '혜화관 B1층', '혜화관 지하1층'
-FLOOR_QUERY_RE = re.compile(r"^(?P<bldg>.+?)\s*(?P<bsmt>B|지하\s*)?(?P<floor>[1-9]\d?)\s*층$", re.I)
+FLOOR_QUERY_RE = re.compile(
+    r"^(?P<bldg>.*?\S)\s*(?P<bsmt>B|지하\s*)?(?P<floor>[1-9]\d?)\s*층$", re.I
+)
 
 
 def normalize_token(text: str) -> str:

@@ -230,6 +230,10 @@ class RoomLocation(CamelModel, frozen=True):
     precision: Literal["FLOOR", "BUILDING"]
 
 
+# 장소 검색 API의 q 최대 길이
+MAX_SEARCH_QUERY_LENGTH = 100
+
+
 # ---- AI tool 입력 (LLM이 보는 JSON Schema라 BaseModel을 쓴다) ----
 
 PLACE_EXAMPLES = "예: 정문, 중도, 신공학관 4층, 혜화관 1층, 학식"

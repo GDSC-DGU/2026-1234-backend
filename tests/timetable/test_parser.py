@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 import pytest
@@ -253,3 +254,25 @@ def test_warning_line_number_counts_blank_lines() -> None:
     result = parse_pasted_timetable(text)
 
     assert result.warnings[0].startswith("4번째 줄")
+
+
+# ---- 긴 입력 ----
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "월," * 10_000,
+        "월 , " * 5_000,
+        f'09:00-09:30\t"과목\n301(가{" " * 20_000}x)"',
+        f'09:00-09:30\t"과목\n301({"(" * 20_000}가 1-1)"',
+    ],
+    ids=["days", "days-spaced", "room-spaces", "room-parens"],
+)
+def test_long_input_is_fast(text: str) -> None:
+    # 정규식이 실패하면서 같은 곳을 되풀이해 읽지 않아야 한다 (고치기 전에는 몇 초씩 걸림)
+    started = time.perf_counter()
+
+    parse_pasted_timetable(text)
+
+    assert time.perf_counter() - started < 1

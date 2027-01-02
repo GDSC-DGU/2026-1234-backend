@@ -5,7 +5,7 @@ import pytest
 from httpx import AsyncClient
 
 from app.programs.navigation.service import locate_room
-from app.timetable.schemas import MAX_COURSES
+from app.timetable.schemas import MAX_COURSES, MAX_PASTE_LENGTH
 from tests.conftest import auth
 
 pytestmark = pytest.mark.anyio
@@ -42,6 +42,15 @@ async def parse(client: AsyncClient, text: str = EXCEL_GRID) -> dict:
     response = await client.post("/api/v1/timetables/parse", json={"text": text}, headers=ALICE)
     assert response.status_code == 200
     return response.json()
+
+
+async def test_parse_text_over_limit_is_400(client: AsyncClient) -> None:
+    response = await client.post(
+        "/api/v1/timetables/parse", json={"text": "가" * (MAX_PASTE_LENGTH + 1)}, headers=ALICE
+    )
+
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
 # ---- 직접 입력 (기본) ----
