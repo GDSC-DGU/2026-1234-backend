@@ -90,8 +90,10 @@ async def _sign_up(
     return await repository.save(session, user)
 
 
-async def list_users(session: AsyncSession) -> list[User]:
-    return list(await repository.list_all(session))
+async def list_users(
+    session: AsyncSession, *, limit: int | None = None, offset: int = 0
+) -> list[User]:
+    return list(await repository.list_all(session, limit=limit, offset=offset))
 
 
 def to_response(user: User, settings: Settings) -> UserResponse:

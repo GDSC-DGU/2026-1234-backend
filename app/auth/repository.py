@@ -28,8 +28,11 @@ async def save(session: AsyncSession, user: User) -> User:
     return user
 
 
-async def list_all(session: AsyncSession) -> Sequence[User]:
-    result = await session.execute(select(User).order_by(User.id))
+async def list_all(
+    session: AsyncSession, *, limit: int | None = None, offset: int = 0
+) -> Sequence[User]:
+    """가입 순서대로 offset명을 건너뛰고 limit명. limit이 없으면 나머지 전부."""
+    result = await session.execute(select(User).order_by(User.id).limit(limit).offset(offset))
     return result.scalars().all()
 
 
