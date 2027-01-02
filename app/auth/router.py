@@ -1,4 +1,6 @@
-from fastapi import APIRouter, status
+from typing import Annotated
+
+from fastapi import APIRouter, Query, status
 
 from app.auth import service
 from app.auth.dependencies import AdminUser, CurrentUser, SessionDep, SettingsDep
@@ -65,7 +67,12 @@ async def update_my_settings(
     summary="전체 사용자 목록 (관리자 전용)",
 )
 async def list_users(
-    _: AdminUser, session: SessionDep, settings: SettingsDep
+    _: AdminUser,
+    session: SessionDep,
+    settings: SettingsDep,
+    limit: Annotated[int | None, Query(ge=1, le=100, description="최대 인원. 없으면 전체")] = None,
+    # 최댓값은 PostgreSQL INTEGER 범위다
+    offset: Annotated[int, Query(ge=0, le=2**31 - 1, description="건너뛸 인원")] = 0,
 ) -> ItemsResponse[UserResponse]:
-    users = await service.list_users(session)
+    users = await service.list_users(session, limit=limit, offset=offset)
     return ItemsResponse(items=[service.to_response(user, settings) for user in users])

@@ -5,7 +5,6 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from app.chat.models import Conversation, DailyUsage, Message
 
@@ -18,25 +17,29 @@ async def create_conversation(session: AsyncSession, user_id: int, title: str) -
     return conversation
 
 
-async def list_conversations(session: AsyncSession, user_id: int) -> Sequence[Conversation]:
+async def list_conversations(
+    session: AsyncSession, user_id: int, *, limit: int | None = None, offset: int = 0
+) -> Sequence[Conversation]:
+    """최근 대화부터 offset개를 건너뛰고 limit개. limit이 없으면 나머지 전부."""
     result = await session.execute(
         select(Conversation)
         .where(Conversation.user_id == user_id)
         .order_by(Conversation.updated_at.desc(), Conversation.id.desc())
+        .limit(limit)
+        .offset(offset)
     )
     return result.scalars().all()
 
 
 async def get_conversation(
-    session: AsyncSession, conversation_id: int, user_id: int, *, with_messages: bool = False
+    session: AsyncSession, conversation_id: int, user_id: int
 ) -> Conversation | None:
     """남의 대화는 없는 것으로 본다 (user_id까지 맞아야 찾는다)."""
-    query = select(Conversation).where(
-        Conversation.id == conversation_id, Conversation.user_id == user_id
+    result = await session.execute(
+        select(Conversation).where(
+            Conversation.id == conversation_id, Conversation.user_id == user_id
+        )
     )
-    if with_messages:
-        query = query.options(selectinload(Conversation.messages))
-    result = await session.execute(query)
     return result.scalar_one_or_none()
 
 
@@ -48,14 +51,21 @@ async def delete_conversation(session: AsyncSession, conversation: Conversation)
     await session.commit()
 
 
-async def recent_messages(session: AsyncSession, conversation_id: int, limit: int) -> list[Message]:
-    """최근 메시지 limit개를 오래된 것부터 돌려준다 (AI에 넘길 대화 맥락)."""
-    result = await session.execute(
-        select(Message)
-        .where(Message.conversation_id == conversation_id)
-        .order_by(Message.id.desc())
-        .limit(limit)
-    )
+async def recent_messages(
+    session: AsyncSession,
+    conversation_id: int,
+    limit: int | None = None,
+    *,
+    before_id: int | None = None,
+) -> list[Message]:
+    """최근 메시지 limit개를 오래된 것부터 돌려준다. limit이 없으면 전부.
+
+    before_id를 주면 그 메시지보다 앞의 것만 본다.
+    """
+    query = select(Message).where(Message.conversation_id == conversation_id)
+    if before_id is not None:
+        query = query.where(Message.id < before_id)
+    result = await session.execute(query.order_by(Message.id.desc()).limit(limit))
     return list(reversed(result.scalars().all()))
 
 

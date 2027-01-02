@@ -62,6 +62,33 @@ async def test_admin_can_list_users(client: AsyncClient) -> None:
     assert emails == ["alice@dgu.ac.kr", ADMIN_EMAIL]
 
 
+async def test_admin_can_list_users_by_page(client: AsyncClient) -> None:
+    for name in ("a", "b", "c"):
+        await client.get("/api/v1/users/me", headers=auth(f"{name}@dgu.ac.kr"))
+
+    async def page(**params: int) -> list[str]:
+        response = await client.get("/api/v1/admin/users", params=params, headers=auth(ADMIN_EMAIL))
+        assert response.status_code == 200
+        return [user["email"] for user in response.json()["items"]]
+
+    assert await page(limit=2) == ["a@dgu.ac.kr", "b@dgu.ac.kr"]
+    assert await page(limit=3, offset=2) == ["c@dgu.ac.kr", ADMIN_EMAIL]
+    assert await page(limit=3, offset=5) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "value"), [("limit", 0), ("limit", 101), ("offset", -1), ("offset", 2**31)]
+)
+async def test_out_of_range_user_page_is_rejected(
+    client: AsyncClient, name: str, value: int
+) -> None:
+    response = await client.get(
+        "/api/v1/admin/users", params={name: value}, headers=auth(ADMIN_EMAIL)
+    )
+
+    assert response.status_code == 400
+
+
 async def test_non_admin_cannot_list_users(client: AsyncClient) -> None:
     response = await client.get("/api/v1/admin/users", headers=auth("alice@dgu.ac.kr"))
 

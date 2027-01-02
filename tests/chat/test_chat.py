@@ -98,6 +98,91 @@ async def test_create_and_list_conversations(client: AsyncClient) -> None:
     assert {"createdAt", "updatedAt"} <= items[0].keys()
 
 
+async def test_list_conversations_by_page(client: AsyncClient) -> None:
+    ids = [await new_conversation(client) for _ in range(5)]
+    await new_conversation(client, BOB)
+    newest_first = ids[::-1]
+
+    async def page(**params: int) -> list[int]:
+        response = await client.get("/api/v1/conversations", params=params, headers=ALICE)
+        assert response.status_code == 200
+        return [c["id"] for c in response.json()["items"]]
+
+    assert await page(limit=2) == newest_first[:2]
+    assert await page(limit=2, offset=2) == newest_first[2:4]
+    assert await page(limit=2, offset=4) == newest_first[4:]  # limit보다 적으면 마지막 쪽
+    assert await page(limit=2, offset=6) == []
+    assert await page(offset=3) == newest_first[3:]
+    assert await page() == newest_first  # 안 보내면 전체
+
+
+async def test_read_messages_by_page(client: AsyncClient) -> None:
+    conversation_id = await new_conversation(client)
+    url = f"/api/v1/conversations/{conversation_id}"
+    for number in range(3):
+        await client.post(f"{url}/messages", json={"content": f"질문 {number}"}, headers=ALICE)
+
+    async def page(**params: int) -> list[int]:
+        response = await client.get(url, params=params, headers=ALICE)
+        assert response.status_code == 200
+        assert response.json()["title"] == "질문 0"
+        return [m["id"] for m in response.json()["messages"]]
+
+    everything = await page()
+    assert len(everything) == 6 and everything == sorted(everything)
+    # 가장 최근 것부터 나눠 받되, 한 쪽 안에서는 오래된 것부터다
+    assert await page(limit=4) == everything[2:]
+    assert await page(limit=4, beforeId=everything[2]) == everything[:2]
+    assert await page(limit=4, beforeId=everything[0]) == []
+    assert await page(beforeId=everything[3]) == everything[:3]
+
+
+async def test_new_message_does_not_shift_older_page(client: AsyncClient) -> None:
+    conversation_id = await new_conversation(client)
+    url = f"/api/v1/conversations/{conversation_id}"
+    for number in range(2):
+        await client.post(f"{url}/messages", json={"content": f"질문 {number}"}, headers=ALICE)
+    latest = (await client.get(url, params={"limit": 2}, headers=ALICE)).json()["messages"]
+
+    await client.post(f"{url}/messages", json={"content": "그사이 온 질문"}, headers=ALICE)
+    params = {"limit": 2, "beforeId": latest[0]["id"]}
+    older = (await client.get(url, params=params, headers=ALICE)).json()["messages"]
+
+    assert [m["content"] for m in older + latest] == ["질문 0", "답변 1", "질문 1", "답변 2"]
+
+
+async def test_cannot_page_other_users_conversation(client: AsyncClient) -> None:
+    conversation_id = await new_conversation(client)
+
+    response = await client.get(
+        f"/api/v1/conversations/{conversation_id}", params={"limit": 10}, headers=BOB
+    )
+
+    assert response.status_code == 404
+
+
+@pytest.mark.parametrize(
+    ("path", "name", "value"),
+    [
+        ("", "limit", 0),
+        ("", "limit", 101),
+        ("", "offset", -1),
+        ("", "offset", 2**31),
+        ("/1", "limit", 0),
+        ("/1", "limit", 101),
+        ("/1", "beforeId", 0),
+        ("/1", "beforeId", 2**31),  # DB의 정수 범위를 넘는다
+    ],
+)
+async def test_out_of_range_page_is_rejected(
+    client: AsyncClient, path: str, name: str, value: int
+) -> None:
+    response = await client.get(f"/api/v1/conversations{path}", params={name: value}, headers=ALICE)
+
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
 async def test_send_message_saves_both_and_sets_title(client: AsyncClient, ai: RecordingAi) -> None:
     conversation_id = await new_conversation(client)
 

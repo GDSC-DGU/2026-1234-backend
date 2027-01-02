@@ -52,12 +52,8 @@ def _conversation_not_found() -> NotFoundException:
     return NotFoundException("CONVERSATION_NOT_FOUND", "대화를 찾을 수 없습니다.")
 
 
-async def _get_owned(
-    session: AsyncSession, conversation_id: int, user: User, *, with_messages: bool = False
-) -> Conversation:
-    conversation = await repository.get_conversation(
-        session, conversation_id, user.id, with_messages=with_messages
-    )
+async def _get_owned(session: AsyncSession, conversation_id: int, user: User) -> Conversation:
+    conversation = await repository.get_conversation(session, conversation_id, user.id)
     if conversation is None:
         raise _conversation_not_found()
     return conversation
@@ -72,17 +68,30 @@ async def create_conversation(
     return to_summary(conversation)
 
 
-async def list_conversations(session: AsyncSession, user: User) -> list[ConversationSummary]:
-    return [to_summary(c) for c in await repository.list_conversations(session, user.id)]
+async def list_conversations(
+    session: AsyncSession, user: User, *, limit: int | None = None, offset: int = 0
+) -> list[ConversationSummary]:
+    conversations = await repository.list_conversations(
+        session, user.id, limit=limit, offset=offset
+    )
+    return [to_summary(c) for c in conversations]
 
 
 async def get_conversation(
-    session: AsyncSession, conversation_id: int, user: User
+    session: AsyncSession,
+    conversation_id: int,
+    user: User,
+    *,
+    limit: int | None = None,
+    before_id: int | None = None,
 ) -> ConversationDetail:
-    conversation = await _get_owned(session, conversation_id, user, with_messages=True)
+    conversation = await _get_owned(session, conversation_id, user)
+    messages = await repository.recent_messages(
+        session, conversation_id, limit, before_id=before_id
+    )
     return ConversationDetail(
         **to_summary(conversation).model_dump(),
-        messages=[to_message_response(m) for m in conversation.messages],
+        messages=[to_message_response(m) for m in messages],
     )
 
 
